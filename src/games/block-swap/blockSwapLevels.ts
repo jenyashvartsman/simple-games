@@ -21,3 +21,9 @@ export const blockSwapLevels: readonly [BlockSwapLevel, ...BlockSwapLevel[]] = [
   boardSizeLevel(9),
   boardSizeLevel(10),
 ];
+
+/** The app shell passes plain Levels around, so this looks up the size of their Board. */
+export function findBoardSize(level: Level): number {
+  const { boardSize } = blockSwapLevels.find(({ id }) => id === level.id) ?? blockSwapLevels[0];
+  return boardSize;
+}

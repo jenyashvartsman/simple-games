@@ -1,6 +1,7 @@
-import { Platform, Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Body } from '@/shared/components/AppText';
+import { chosenState } from '@/shared/components/chosenState';
 import { StarIcon } from '@/shared/components/icons/StarIcon';
 import { useFocusRing } from '@/shared/components/useFocusRing';
 import { appText } from '@/shared/text/appText';
@@ -15,10 +16,6 @@ type LevelButtonProps = {
   isSelected: boolean;
   onPress: () => void;
 };
-
-// Browsers announce a chosen button as "pressed"; phones announce it as "selected".
-const chosenState = (isSelected: boolean) =>
-  Platform.OS === 'web' ? { 'aria-pressed': isSelected } : { 'aria-selected': isSelected };
 
 export function LevelButton({ name, bestResult, isSelected, onPress }: LevelButtonProps) {
   const isWide = useWideLayout();

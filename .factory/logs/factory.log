@@ -9,3 +9,4 @@
 [2026-12-22] TASK-001 | STATUS: done | Expo SDK 58 app created with theme, fonts, shared buttons, motion rules, crash screen and placeholder routes
 [2026-12-22] TASK-002 | STATUS: done | Games Directory, Game Details and About screens, saved progress and the Game contract; Block Swap registered with placeholder art and play
 [2026-12-22] TASK-003 | STATUS: done | Ten block faces, Block Swap and About pictures, how-to-play example, and the shuffle, swap, touching and solved rules
+[2026-12-22] TASK-004 | STATUS: done | Block Swap playable from 3x3 to 10x10: board, swaps, moves, hints, Start over, win screen, best results and next level

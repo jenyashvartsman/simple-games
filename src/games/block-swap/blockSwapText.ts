@@ -9,4 +9,20 @@ export const blockSwapText = {
     or: 'or',
     columns: 'Columns',
   },
+  play: {
+    moves: (moves: number) => `Moves ${moves}`,
+    board: (size: number) => `${size} by ${size} board`,
+    block: (color: string, row: number, column: number) => `${color}, row ${row}, column ${column}`,
+    title: 'Line up the colors',
+    pickUpHint: 'Tap a block to pick it up.',
+    swapHint: 'Now tap a block that touches it.',
+    startOver: 'Start over',
+  },
+  solved: {
+    title: 'You did it!',
+    result: (moves: number) => `Solved in ${moves} ${moves === 1 ? 'move' : 'moves'}`,
+    nextLevel: (levelName: string) => `Next: ${levelName}`,
+    allGames: 'All games',
+    playAgain: 'Play again',
+  },
 } as const;

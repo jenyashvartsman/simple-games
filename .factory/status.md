@@ -6,12 +6,12 @@
 Current: **EXECUTE**
 
 ## Current Task
-**004 — Block Swap: Play**
+**005 — Offline Web and Release**
 
 ## Factory Phase (execution)
 `INIT` → `SCAFFOLD` → `CORE` → `FEATURES` → `POLISH`
 
-Current: **FEATURES**
+Current: **POLISH**
 
 ## Completed Tasks
 
@@ -23,16 +23,16 @@ Current: **FEATURES**
 | 001 | Project Setup and Foundation | 2026-12-22 |
 | 002 | App Shell | 2026-12-22 |
 | 003 | Block Swap: Art and Rules | 2026-12-22 |
+| 004 | Block Swap: Play | 2026-12-22 |
 
 ## Pending Tasks
 
 | Task | Title | Phase |
 |------|-------|-------|
-| 004 | Block Swap: Play | FEATURES |
 | 005 | Offline Web and Release | POLISH |
 
 ## Blockers
 _None_
 
 ## Last Note
-Task 003 is done: the ten approved block faces, the pictures and the Block Swap rules are in place, checked on the web only. Task 004 makes the game playable; the About screen still needs a contact email.
+Task 004 is done: Block Swap is playable at every size, checked in Chrome only. Device Back and screen readers still need a try on a real phone; the About screen still needs a contact email.

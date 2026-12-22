@@ -49,9 +49,11 @@ src/
 │       └── components/
 │           ├── BlockSwapPlay.tsx         ← the whole play area
 │           ├── Board.tsx
-│           ├── Block.tsx
+│           ├── Block.tsx                 ← what a block looks like, and how it moves
+│           ├── BlockButton.tsx           ← invisible button over one place on the board
 │           ├── BlockFace.tsx             ← picks the face for a Block Color
 │           ├── faces/                    ← one SVG component per Block Color
+│           ├── useBlockSwapLayout.ts     ← board size and spacing for the window
 │           ├── PlayingPanel.tsx          ← title, hint, Start over
 │           ├── SolvedPanel.tsx           ← result, Next, Play again
 │           ├── BlockSwapPicture.tsx      ← picture for the card and details
@@ -66,6 +68,7 @@ src/
     │   ├── RoundIconButton.tsx           ← Back and Stop
     │   ├── PrimaryButton.tsx             ← Start and Next
     │   ├── GameTopBar.tsx                ← Stop button and game status
+    │   ├── chosenState.ts                ← tells screen readers which button is chosen
     │   └── icons/                        ← Back, Stop, Start, Star
     ├── motion/
     │   ├── FadeIn.tsx                    ← fades a screen in

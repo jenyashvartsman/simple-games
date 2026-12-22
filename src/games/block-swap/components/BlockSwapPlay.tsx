@@ -1,34 +1,102 @@
-import { StyleSheet, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { useEffect, useRef, type ComponentRef } from 'react';
+import { AccessibilityInfo, Platform, ScrollView, StyleSheet, View } from 'react-native';
 
 import { GameTopBar } from '@/shared/components/GameTopBar';
-import { colors, layout, radii, spaceUnit } from '@/shared/theme/theme';
+import { useGameMotion } from '@/shared/motion/useGameMotion';
+import { colors, spaceUnit } from '@/shared/theme/theme';
 
 import type { PlayProps } from '../../game.types';
+import { findBoardSize } from '../blockSwapLevels';
+import { blockSwapText } from '../blockSwapText';
+import { useBlockSwapSession } from '../state/useBlockSwapSession';
+import { Board } from './Board';
+import { PlayingPanel } from './PlayingPanel';
+import { SolvedPanel } from './SolvedPanel';
+import { useBlockSwapLayout } from './useBlockSwapLayout';
 
-/** Placeholder: an empty board. Task 004 makes the game playable. */
-export function BlockSwapPlay({ level, onStop }: PlayProps) {
+export function BlockSwapPlay({
+  level,
+  nextLevel,
+  onFinish,
+  onNextLevel,
+  onStop,
+  onAllGames,
+}: PlayProps) {
+  const boardSize = findBoardSize(level);
+  const { board, pickedPosition, moves, isSolved, tapBlock, startOver, playAgain } =
+    useBlockSwapSession(boardSize, onFinish);
+  const { isWide, isRoomy, boardWidth, columnGap, topBarPadding, contentPadding } =
+    useBlockSwapLayout(boardSize);
+  const { enter } = useGameMotion();
+  const scrollArea = useRef<ComponentRef<typeof ScrollView>>(null);
+
+  const { play, solved } = blockSwapText;
+  const hint = pickedPosition === null ? play.pickUpHint : play.swapHint;
+  const announcement = isSolved ? `${solved.title} ${solved.result(moves)}` : hint;
+
+  // Android and browsers announce the live region below; iPhones have no live regions.
+  useEffect(() => {
+    if (Platform.OS !== 'ios') return;
+    AccessibilityInfo.announceForAccessibilityWithOptions(announcement, { queue: true });
+  }, [announcement]);
+
+  // On a short screen the result is below the board, so bring it into view.
+  useEffect(() => {
+    const animated = enter > 0;
+    if (isSolved) scrollArea.current?.scrollToEnd({ animated });
+    else scrollArea.current?.scrollTo({ y: 0, animated });
+  }, [isSolved, enter]);
+
   return (
-    <SafeAreaView style={styles.playArea}>
-      <GameTopBar status={level.name} onStop={onStop} />
-      <View style={styles.board} />
-    </SafeAreaView>
+    <View style={styles.playArea}>
+      <View style={topBarPadding}>
+        <GameTopBar status={play.moves(moves)} onStop={onStop} />
+      </View>
+      <ScrollView
+        ref={scrollArea}
+        alwaysBounceVertical={false}
+        contentContainerStyle={[
+          styles.content,
+          contentPadding,
+          isWide && [styles.contentWide, { columnGap }],
+        ]}
+      >
+        <Board
+          board={board}
+          pickedPosition={pickedPosition}
+          isSolved={isSolved}
+          width={boardWidth}
+          isWide={isWide}
+          onTapBlock={tapBlock}
+        />
+        <View
+          accessibilityLiveRegion="polite"
+          style={[styles.panel, isWide ? styles.panelWide : styles.panelStacked]}
+        >
+          {isSolved ? (
+            <SolvedPanel
+              moves={moves}
+              isRoomy={isRoomy}
+              nextLevel={nextLevel}
+              onNextLevel={onNextLevel}
+              onAllGames={onAllGames}
+              onPlayAgain={playAgain}
+            />
+          ) : (
+            <PlayingPanel hint={hint} onStartOver={startOver} />
+          )}
+        </View>
+      </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  playArea: {
-    flex: 1,
-    padding: spaceUnit * 4,
-    gap: spaceUnit * 9,
-    backgroundColor: colors.ink,
-  },
-  board: {
-    flex: 1,
-    width: '100%',
-    maxWidth: layout.gameMaxWidth,
-    alignSelf: 'center',
-    borderRadius: radii.lg,
-    backgroundColor: colors.board,
-  },
+  playArea: { flex: 1, backgroundColor: colors.ink },
+  content: { flexGrow: 1, alignItems: 'center', gap: spaceUnit * 3 },
+  contentWide: { flexDirection: 'row', justifyContent: 'center' },
+  panel: { justifyContent: 'center' },
+  panelStacked: { flexGrow: 1, alignSelf: 'stretch' },
+  // With the widest board and gap, this fills the 1100 the Game screen may use.
+  panelWide: { flexShrink: 1, flexGrow: 1, maxWidth: 480 },
 });
