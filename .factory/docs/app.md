@@ -1,0 +1,98 @@
+# App Design — Simple Games
+
+## Vision
+Simple Games is a small collection of simple games for kids aged 4–10, on the web, Android and iPhone. It exists because a child should be able to open an app and just play: no subscription, no ads, no unsafe clicks, no sign-up and no data tracking. Once installed, it works without internet. The first game is **Block Swap**, a color-sorting puzzle; the app is built so more games can be added later.
+
+## Target User
+**Primary: kids aged 4–10**, playing on their own on a phone, tablet or desktop. The youngest cannot read yet, so pictures, color and icons must carry the meaning, and text only supports them. They want to start playing at once and feel they succeeded.
+
+**Secondary: the grown-ups who install it.** They want something they can hand to a child without supervising every tap. The About screen is written for them.
+
+Today these families use free games that come with ads, subscriptions, purchases and tracking.
+
+## Problem Statement
+**Before:** Kids' games interrupt play with ads and subscription prompts, include links that lead out of the app, and collect data. A child can easily tap something unsafe, so a grown-up has to stay close.
+
+**After:** The child opens the app, picks a game and plays. Nothing can be bought, nothing leads out of the app, and nothing about the child is collected.
+
+## Core User Journey
+1. The child opens the app and sees "Pick a game" with a large picture card per game.
+2. They tap a game and see its picture, a short how-to with a visual example, and its levels.
+3. They pick a level (for Block Swap, a board size from 3×3 to 10×10).
+4. They tap Start and the game fills the screen.
+5. They play. They can start over, or tap X to go back to the game details, at any time.
+6. They finish and see a result, such as "You did it! Solved in 4 moves".
+7. They go to the next level, play the same one again, or, after the last level, return to all games.
+
+## Domain Model
+- The **Games Directory** lists many **Games**.
+- A **Game** has a name, picture, short description, how-to-play content and an ordered list of **Levels**.
+- A **Level** belongs to one Game. **Each Game defines its own kind of levels**: Block Swap uses board sizes, another game might use Easy / Medium / Hard. Shared code must not assume a fixed set.
+- A **Play Session** is one Game played at one Level. It ends in a **Result**, or is stopped early with no Result.
+- A **Result** belongs to one Play Session. Its measure depends on the Game (Block Swap counts moves; fewer is better).
+- **Saved Progress** is kept on the device per Game: the last Level picked and the best Result for each Level.
+
+### Block Swap
+- A **Board** is an N×N grid of **Blocks**, with N from 3 to 10.
+- A board of size N uses N **Block Colors**, with N Blocks of each. Each color has its own face, so colors can be told apart without color vision.
+- Color order: Red, Yellow, Blue, Green, Purple, Pink, Orange, White, Navy, Brown. Size N uses the first N.
+- A **Swap** exchanges two Blocks that touch horizontally or vertically. Each Swap counts as one **Move**.
+- Tap a Block to pick it up; tap it again to put it down. Tapping a touching Block swaps them. Tapping a Block that does not touch picks up that one instead.
+- Each new Board is **shuffled** at random. It must never start solved. Any arrangement can be solved, because swapping touching Blocks can reach every other arrangement.
+- **Start over** returns the current Board to its starting arrangement. **Play again** and opening a level both create a new shuffle.
+- The Board is **solved** when every row is a single color, or every column is a single color.
+
+## Core Features (v1)
+1. A child can browse all games in the Games Directory.
+2. A child can view a game's details: picture, how to play and levels.
+3. A child can choose a level from the set that game defines.
+4. A child can play Block Swap at any board size from 3×3 to 10×10.
+5. A child can start a level over, or stop playing, at any time.
+6. A child sees a result after finishing and can go to the next level or play again.
+7. The app remembers the last level picked and the best result per level, on the device only.
+8. A child can see the best result for each level they have finished.
+9. A grown-up can read the About screen.
+10. The app works without internet once installed.
+
+## Out of Scope (v1)
+- Any game other than Block Swap
+- Accounts, sign-up or profiles
+- Ads, purchases or subscriptions
+- Analytics, tracking or any data leaving the device
+- Links that take a child out of the app
+- Online multiplayer, leaderboards or chat
+- Admin panel or remote content management
+- Languages other than English, and a language switch (planned for later)
+- Sound and music
+- Win celebration effects such as confetti (possible later)
+
+## Success Criteria
+- A child who cannot read can start a game within three taps, without help.
+- Block Swap is fully playable in airplane mode once the app is installed.
+- Every screen works on phone, tablet and desktop.
+- No tap in the app leads to an ad, a purchase or an outside page.
+- The app sends no data about the child or their play to any server.
+- Last level and best results are still there after the app is closed and reopened.
+
+## Constraints
+
+| Constraint | Decision |
+|-----------|---------|
+| Single user or multi-user? | Single user — one player per device |
+| Auth required? | No |
+| Online only or offline capable? | Offline capable |
+| Desktop, mobile, or both? | Both — phone, tablet and desktop |
+| Real-time, event-driven, or CRUD-only? | Turn-based; all game logic runs on the device |
+| Persistent data or ephemeral? | Persistent, stored on the device only |
+
+## Design Sources
+- `mockups/Init.html` — app shell: directory, details, game and About screens
+- `mockups/game-1.html` — Block Swap at all board sizes, including the solved state. Where the two differ, this one wins.
+
+## Open Questions
+- [x] Languages: English only in v1. More will be added later.
+- [x] Starting boards: a new shuffle each time. Best results are therefore a rough guide, since some shuffles need fewer moves than others.
+- [x] Best result: shown on the level buttons in Game Details.
+- [ ] "Start over" keeps the same board and "Play again" makes a new one. This is a default; confirm.
+- [ ] Which contact email goes on the About screen? The mockup has a placeholder. It should be plain text, not a link, to keep the "no unsafe clicks" promise.
+- [ ] On a phone, 10×10 blocks are about 36 px wide, which is small for the youngest kids. Default: keep all sizes, since the child starts at 3×3.

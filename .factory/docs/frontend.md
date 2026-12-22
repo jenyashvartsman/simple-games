@@ -1,0 +1,140 @@
+# Frontend — Simple Games
+
+## Folder Structure
+
+This tree is the layout contract. Task files use these exact paths.
+
+```
+src/
+├── app/                                  ← Expo Router routes only, no logic or styling
+│   ├── _layout.tsx                       ← fonts, splash screen, SavedProgressProvider, crash screen
+│   ├── index.tsx                         ← Games Directory
+│   ├── about.tsx
+│   ├── +not-found.tsx                    ← redirects to the Games Directory
+│   └── games/
+│       └── [gameId]/
+│           ├── index.tsx                 ← Game Details
+│           └── play/
+│               └── [levelId].tsx         ← Game
+├── screens/                              ← app shell UI, knows no game rules
+│   ├── games-directory/
+│   │   ├── GamesDirectoryScreen.tsx
+│   │   ├── GameFeatureCard.tsx           ← used while there is one game
+│   │   └── GameCard.tsx                  ← grid card, used from two games up
+│   ├── game-details/
+│   │   ├── GameDetailsScreen.tsx
+│   │   ├── LevelPicker.tsx
+│   │   └── LevelButton.tsx               ← level name, star and best result
+│   ├── about/
+│   │   ├── AboutScreen.tsx
+│   │   └── AboutPicture.tsx
+│   └── crash/
+│       └── CrashScreen.tsx
+├── games/
+│   ├── game.types.ts                     ← Game, Level and Result contract
+│   ├── gamesDirectory.ts                 ← ordered list of games, findGame, findLevel
+│   └── block-swap/
+│       ├── blockSwapGame.ts              ← implements the Game contract
+│       ├── blockSwapText.ts
+│       ├── blockSwapLevels.ts            ← 3×3 to 10×10
+│       ├── logic/                        ← pure functions, no React
+│       │   ├── board.types.ts
+│       │   ├── shuffleBoard.ts
+│       │   ├── swapBlocks.ts
+│       │   ├── areTouching.ts
+│       │   └── isBoardSolved.ts
+│       ├── state/
+│       │   ├── blockSwapReducer.ts
+│       │   └── useBlockSwapSession.ts
+│       └── components/
+│           ├── BlockSwapPlay.tsx         ← the whole play area
+│           ├── Board.tsx
+│           ├── Block.tsx
+│           ├── BlockFace.tsx             ← picks the face for a Block Color
+│           ├── faces/                    ← one SVG component per Block Color
+│           ├── PlayingPanel.tsx          ← title, hint, Start over
+│           ├── SolvedPanel.tsx           ← result, Next, Play again
+│           ├── BlockSwapPicture.tsx      ← picture for the card and details
+│           └── BlockSwapHowToPlay.tsx    ← rows and columns example
+└── shared/                               ← not specific to any game
+    ├── theme/
+    │   ├── theme.ts                      ← copied from .factory/ux/theme.ts
+    │   └── useWideLayout.ts              ← true from 700 wide
+    ├── components/
+    │   ├── AppText.tsx                   ← Heading and Body text
+    │   ├── RoundIconButton.tsx           ← Back and Stop
+    │   ├── PrimaryButton.tsx             ← Start and Next
+    │   ├── GameTopBar.tsx                ← Stop button and game status
+    │   └── icons/                        ← Back, Stop, Start, Star
+    ├── motion/
+    │   └── useGameMotion.ts              ← durations and the reduced-motion guard
+    ├── saved-progress/
+    │   ├── savedProgress.types.ts
+    │   ├── savedProgressStorage.ts       ← the only file that imports AsyncStorage
+    │   └── SavedProgressContext.tsx      ← provider and useSavedProgress
+    └── text/
+        └── appText.ts                    ← English text for the app shell
+```
+
+## File Naming Conventions
+- Components: `PascalCase.tsx`, one component per file, named after the file
+- Hooks: `useSomething.ts`
+- Everything else: `camelCase.ts`; types in `something.types.ts`
+- Folders: `kebab-case`
+- Route files follow Expo Router's rules
+- Named exports everywhere, except routes, which need a default export
+
+## Domain Boundaries
+- `src/app` imports screens and `gamesDirectory`. It reads route parameters and passes them on.
+- `src/screens` uses the Game contract only. It never imports from a specific game's folder.
+- `src/games/<game>` imports from `shared` and `game.types.ts`. Games never import each other or screens.
+- `src/shared` imports nothing from `app`, `screens` or `games`.
+- `logic/` has no React, storage or timers. This keeps the rules easy to read and change.
+
+### The Game contract
+Every game provides:
+
+| Field | Meaning |
+|---|---|
+| `id` | Used in web addresses and saved progress, such as `block-swap`. Never change it after release |
+| `name`, `shortDescription` | Text for the card and details |
+| `Picture`, `pictureLabel` | Picture component and its screen-reader label |
+| `HowToPlay` | Component shown on Game Details |
+| `levels` | Ordered list; each has an `id` (such as `3x3`) and a `name` (such as `3×3`) |
+| `isBetterResult(next, best)` | Compares two results; for Block Swap, fewer moves wins |
+| `formatBestResult(result)` | Short text for the level button |
+| `Play` | Component that plays one level |
+
+`Play` receives the level, the next level if there is one, and callbacks: `onFinish(result)`, `onNextLevel`, `onStop` and `onAllGames`. A game never navigates or saves by itself.
+
+### Adding a game
+1. Create `src/games/<new-game>/` that implements the contract.
+2. Add one line to `gamesDirectory.ts`.
+
+No changes to `screens` or `app` should be needed.
+
+## State Management
+React only, no state library.
+
+- **Play Session:** `useReducer` inside the game. For Block Swap it holds the starting arrangement, the current arrangement, the picked block and the move count. Solved is computed from the board, never stored.
+- **Saved Progress:** one context, loaded once at startup. Updates change memory first, then write to storage.
+- **Selected level:** local state in Game Details, starting from saved progress.
+- `onFinish` is called exactly once per solved board.
+
+## API Layer
+None. The app makes no network requests.
+
+## Testing
+No automated tests: no test files, test libraries or test scripts. Each task is checked by the type check, build and lint, and by running the app.
+
+## Styling
+- React Native `StyleSheet`, declared at the bottom of the component file.
+- Colors, fonts, radii and durations come from `theme.ts`; no raw color values in components, except inside block faces and pictures.
+- Wide and stacked layouts use `useWideLayout`, not platform checks.
+
+## Text
+- App shell text lives in `appText.ts`; each game keeps its own text file.
+- No user-facing text inside components, so languages can be added later.
+
+## Open Questions
+_None._

@@ -1,0 +1,8 @@
+# Factory Log — Simple Games
+# Format: [YYYY-MM-DD] TASK-NNN | STATUS: done/skipped/blocked | <summary>
+# This file is append-only. Do not edit existing entries.
+
+[2026-12-22] FACTORY-INIT | STATUS: done | Project scaffold created — docs, tasks, skills stub, log, status
+[2026-12-22] FACTORY-DISCOVERY | STATUS: done | User: no accounts, one player per device | Data: one set of progress per device | Interaction: turn-based | Persistence: on device only, no sync
+[2026-12-22] FACTORY-TASKS | STATUS: done | Generated 14 tasks — ready to execute
+[2026-12-22] FACTORY-TASKS | STATUS: done | Replanned: 14 tasks reduced to 5, automated testing removed, 1-3 tasks per game

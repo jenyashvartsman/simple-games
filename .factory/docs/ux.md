@@ -1,0 +1,156 @@
+# UX Design — Simple Games
+
+## Design Language
+Bright, chunky and playful, like a box of toy blocks. Big rounded shapes, flat strong colors, and smiling blocks with faces. Each screen has very few things to tap, and all of them are large. Pictures and icons carry the meaning so a child who cannot read can still play.
+
+## Theme
+One light theme, no dark mode. The Game screen has a dark purple background to focus attention on the board; it looks the same whatever the device setting.
+
+## Responsive Strategy
+Fully responsive, based on window width, not device type.
+
+| Window width | Layout |
+|---|---|
+| Below 700 | Stacked: picture or board on top, text and buttons below |
+| 700 and up | Side by side: picture or board on the left, text and buttons on the right |
+
+- Page content is at most 1240 wide; the Game screen content is at most 1100.
+- Both orientations work. Respect safe areas (notches, home indicator).
+- If a screen is too short for its content, it scrolls. The board itself always fits fully on screen.
+
+## Libraries
+
+| Concern | Choice |
+|---------|--------|
+| UI components | None — custom components |
+| Animation | `react-native-reanimated` |
+| Vector art | `react-native-svg` |
+| Data visualization | None |
+
+## Core Screens
+
+1. **Games Directory** — "Pick a game" on yellow, with one large picture card per game and an About button
+2. **Game Details** — game picture, how to play with a visual example, level buttons with best results, and Start
+3. **Game** — full-screen play area with a Stop button and a game status at the top; includes the solved state
+4. **About** — for grown-ups: no ads, no sign-up, plays offline, contact email and version
+
+### Games Directory
+- The mockups show two layouts: one large feature card (`game-1.html`) and a card grid (`Init.html`). Use the feature card while there is one game, and the grid from two games up.
+- Grid: 2 columns on phones, 3 on wide windows.
+
+### Game Details
+- Back button at the top left, over the picture.
+- How to play: "Swap two blocks that touch. You win when the colors line up in:" followed by small Rows and Columns example boards.
+- Block Swap has 8 level buttons in 4 columns, 3×3 to 10×10. The last level picked is selected; on a first visit, the first level is.
+- **Best result:** a finished level shows a small star and its best move count under the level name. Unfinished levels show only the name. This is not in the mockups.
+- Start is the largest button on the screen.
+
+### Game (Block Swap)
+- Top bar: Stop (X) on the left, "Moves N" in the center.
+- Playing: "Line up the colors", a hint, and Start over.
+  - Nothing picked: "Tap a block to pick it up."
+  - A block picked: "Now tap a block that touches it."
+- A picked block grows to 112%. Blocks it cannot swap with fade to 35%.
+- Solved: "You did it!", "Solved in N moves" ("1 move" for one), a large "Next: 4×4" button and a "Play again" button. After 10×10, the large button is "All games".
+- The mockup labels the second button "Play this one again". It is shortened because it deals a new shuffle.
+- No celebration effect and no sound in v1.
+
+### Board sizing
+| | Stacked | Side by side |
+|---|---|---|
+| Board width | Window width minus side padding | Smaller of 620 and 76% of window height |
+| Side padding | 16, down to 8 for 10×10 | 16–32 |
+| Board padding | 10 at 3×3, down to 5 at 10×10 | 14 at 3×3, shrinking with size |
+| Gap around each block | 4 at 3×3, down to 1 at 10×10 | 6 at 3×3, shrinking with size |
+
+Read exact values for sizes in between from `mockups/game-1.html`.
+
+## Color & Typography
+
+### Palette
+| Token | Value | Usage |
+|-------|-------|-------|
+| primary | #FFD23F | Directory background, Start and Next buttons, "You did it!" |
+| ink | #35193E | Text on light, selected level, About button, Game background |
+| inkHover | #6B3A7A | Hovered links (web) |
+| surface | #FFFFFF | Cards, Details and About backgrounds, round buttons |
+| surfaceMuted | #F1ECF3 | Unselected level buttons |
+| board | #54305F | Board, moves counter, Start over button |
+| textOnDark | #FFFFFF | Text on ink and board |
+| textMuted | #6A5272 | Contact and version text |
+| about | #FF9CC6 | About header, focus ring on the Game screen |
+
+There are no danger or success colors: v1 has no destructive actions, and winning uses `primary`.
+
+Card picture backgrounds, for future games: #8FD3F7, #FF9CC6, #8FDDA8, #C3ACFF, #FFB27A, #FF938A.
+
+### Block Colors
+Each block has a face color, a darker bottom edge, and its own face.
+
+| Order | Color | Face | Edge | Art |
+|---|---|---|---|---|
+| 1 | Red | #F0433A | #C22A22 | In mockup |
+| 2 | Yellow | #FFD23F | #E0A800 | In mockup |
+| 3 | Blue | #1B9AD6 | #0F76B3 | In mockup |
+| 4 | Green | #3DBE6C | #2A9650 | To draw |
+| 5 | Purple | #A585FF | #7B55D9 | In mockup |
+| 6 | Pink | #FF9CC6 | #E0709F | To draw |
+| 7 | Orange | #FF8A2A | #D96A10 | To draw |
+| 8 | White | #FFFFFF | #D5CCDA | To draw |
+| 9 | Navy | #2F4A9E | #1F3375 | To draw |
+| 10 | Brown | #9A6240 | #744629 | To draw |
+
+Colors for the "To draw" blocks are proposals. Rules for the new faces:
+- Use the same 100×100 frame, 22 corner radius and line weights as the existing art.
+- Give each a clearly different expression or eye count, so blocks can be told apart without color and at 36 px.
+- Dark features do not show on Navy; use white or light ones there.
+
+### Typography
+| Token | Value |
+|-------|-------|
+| heading | Grandstander, 700 and 800 |
+| body | Nunito, 600, 700 and 800 |
+| Base size | 17–19 on phones, 22 on wide windows; never below 15 |
+
+Main sizes, phone / wide: page title 42 / 64, details title 42 / 68, win title 46 / 72, Start button 32 / 38.
+
+### Spacing & Shape
+| Token | Value |
+|-------|-------|
+| spaceUnit | 4 |
+| radiusSm | 18 — level buttons |
+| radiusMd | 28 — main buttons, panels |
+| radiusLg | 36 — cards |
+| radiusRound | Half the height — round and pill buttons |
+
+## Touch Targets
+- Main controls are at least 56 tall. The About and Play again buttons are 48.
+- Blocks are the exception: at 10×10 on a phone they are about 36 wide. The whole cell is tappable, including the gap.
+
+## Motion
+- Block swap: 220 ms ease. Pick up and fade: 150 ms ease.
+- Screens and cards: a short fade in, at most 200 ms. It must never delay a tap.
+- When the device asks for reduced motion, all of these become instant.
+
+## Accessibility
+- Every block has a label such as "Red, row 1, column 2" and reports whether it is picked.
+- Hint and win messages are announced to screen readers.
+- Icon-only buttons have labels: "Back to all games", "Stop playing".
+- On the web, everything works by keyboard with a visible 4 px focus ring.
+
+## Empty, Error and Loading States
+The app loads nothing from a network, so these are rare:
+- **Loading:** the splash screen stays until fonts and saved progress are ready. No skeletons.
+- **Storage failure:** play continues with no saved progress and no error message.
+- **Unknown game or level in a web address:** go to the Games Directory.
+- **Unexpected crash:** a friendly full-screen message with one button back to the Games Directory.
+
+## References
+- `mockups/Init.html` — app shell with placeholder games, phone and web
+- `mockups/game-1.html` — Block Swap, phone and web, all board sizes. Wins where the two differ.
+
+Both are bundled exports: open them in a browser to view. Six of the ten block faces are missing from the export.
+
+## Open Questions
+- [ ] Review the six new block faces once drawn.
+- [ ] Which contact email goes on the About screen?
