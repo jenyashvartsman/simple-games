@@ -73,6 +73,8 @@ src/
     ├── motion/
     │   ├── FadeIn.tsx                    ← fades a screen in
     │   └── useGameMotion.ts              ← durations and the reduced-motion guard
+    ├── offline/
+    │   └── keepWebAppOffline.ts          ← registers the service worker, web only
     ├── saved-progress/
     │   ├── savedProgress.types.ts
     │   ├── savedProgressStorage.ts       ← the only file that imports AsyncStorage
@@ -128,7 +130,7 @@ React only, no state library.
 - `onFinish` is called exactly once per solved board.
 
 ## API Layer
-None. The app makes no network requests.
+None. The app makes no network requests, apart from the web version loading its own files.
 
 ## Testing
 No automated tests: no test files, test libraries or test scripts. Each task is checked by the type check, build and lint, and by running the app.

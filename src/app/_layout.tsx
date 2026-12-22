@@ -11,6 +11,7 @@ import { useEffect, useState } from 'react';
 
 import { gamesDirectory } from '@/games/gamesDirectory';
 import { CrashScreen } from '@/screens/crash/CrashScreen';
+import { keepWebAppOffline } from '@/shared/offline/keepWebAppOffline';
 import type { SavedProgressByGame } from '@/shared/saved-progress/savedProgress.types';
 import { SavedProgressProvider } from '@/shared/saved-progress/SavedProgressContext';
 import { loadSavedProgress } from '@/shared/saved-progress/savedProgressStorage';
@@ -50,7 +51,9 @@ export default function RootLayout() {
   const isReady = (areFontsLoaded || fontError !== null) && loadedProgress !== null;
 
   useEffect(() => {
-    if (isReady) SplashScreen.hide();
+    if (!isReady) return;
+    SplashScreen.hide();
+    keepWebAppOffline();
   }, [isReady]);
 
   if (!isReady) return null;

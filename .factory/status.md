@@ -3,10 +3,10 @@
 ## Current Phase
 `BOOTSTRAP` → `FILL DOCS` → `DISCOVERY` → `SKILLS` → `TASKS` → `EXECUTE` → `EXTRACT`
 
-Current: **EXECUTE**
+Current: **EXTRACT**
 
 ## Current Task
-**005 — Offline Web and Release**
+_None — all tasks are done_
 
 ## Factory Phase (execution)
 `INIT` → `SCAFFOLD` → `CORE` → `FEATURES` → `POLISH`
@@ -24,15 +24,16 @@ Current: **POLISH**
 | 002 | App Shell | 2026-12-22 |
 | 003 | Block Swap: Art and Rules | 2026-12-22 |
 | 004 | Block Swap: Play | 2026-12-22 |
+| 005 | Offline Web and Release | 2026-12-22 |
 
 ## Pending Tasks
 
 | Task | Title | Phase |
 |------|-------|-------|
-| 005 | Offline Web and Release | POLISH |
+| — | _None_ | — |
 
 ## Blockers
 _None_
 
 ## Last Note
-Task 004 is done: Block Swap is playable at every size, checked in Chrome only. Device Back and screen readers still need a try on a real phone; the About screen still needs a contact email.
+Task 005 is done: the web version installs and plays offline, checked in Chrome. Before a store release, choose the app ids, add a contact, and try the app on a real Android phone and iPhone.

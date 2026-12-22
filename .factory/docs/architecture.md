@@ -43,6 +43,7 @@ Install native libraries with `npx expo install` so versions match the SDK.
 | Type check | `npx tsc --noEmit` |
 | Lint | `npx expo lint` |
 | Build check (all platforms, JavaScript bundle) | `npx expo export` |
+| Web release build, with offline support | `npm run build:web` |
 | Native build | `npx eas-cli build --platform <android or ios>` — requires developer approval |
 
 `npx expo export` is the build step of the task cycle. It proves the code bundles for every platform, but it does not compile the native apps.
@@ -56,13 +57,14 @@ Install native libraries with `npx expo install` so versions match the SDK.
 
 ## Offline
 - **Android and iOS:** offline by default, because code, fonts and art ship inside the app.
-- **Web:** needs a service worker and web app manifest. Expo does not generate a service worker, so Workbox runs as a step after the web export.
+- **Web:** needs a service worker and web app manifest. Expo does not generate a service worker, so Workbox runs as a step after the web export (`npm run build:web`). All files are saved on the first visit. A new release waits until the app is fully closed, so it never reloads during play.
 
 ## Privacy Rules
 - No analytics, advertising, crash-reporting or tracking libraries.
 - No runtime network requests, apart from the web version loading its own files.
 - Do not add `expo-updates`: it contacts a server when the app starts.
-- Request no device permissions.
+- Request no device permissions. On Android, `app.json` also blocks the ones Expo adds by default, including internet access.
+- Keep saved progress out of device backups (`allowBackup` is off; AsyncStorage does this itself on iPhone).
 - No links that leave the app.
 
 ## Project Structure
@@ -72,13 +74,15 @@ simple-games/
 ├── CLAUDE.md
 ├── .factory/            ← factory docs, tasks, skills, logs
 ├── mockups/             ← design source files, not shipped
-├── assets/              ← icons, splash screen, fonts
+├── assets/              ← icons, splash screen
+├── public/              ← web page template, manifest and icons
 ├── src/
 │   ├── app/             ← Expo Router routes only, kept thin
 │   ├── games/           ← one folder per game
 │   └── shared/          ← theme, components, saved progress, text
 ├── app.json             ← Expo config
 ├── eas.json             ← native build profiles
+├── workbox-config.js    ← offline web build
 └── package.json
 ```
 
@@ -87,5 +91,6 @@ The full tree is defined in frontend.md.
 ## Open Questions
 - [ ] Are store releases part of v1, or is v1 done when it runs on all platforms? Default: v1 is store-ready, and publishing is a separate step.
 - [ ] Store releases need paid Apple and Google developer accounts and must meet both stores' rules for kids' apps, including a privacy policy.
+- [ ] App ids are not chosen yet. They are needed for the first store build and cannot change after release.
 - [ ] Where will the web version be hosted? Any static host works.
 - [ ] "Local storage between devices" was read as one library for all device types, not syncing. Confirm.

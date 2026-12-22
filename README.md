@@ -12,6 +12,7 @@ Block Swap is playable from 3×3 to 10×10. The app is not released yet, and has
 - **Best results:** finished levels show a star and the best result
 - **About:** a page for grown-ups, with the app version and an optional contact email
 - **Saved progress:** kept on the device only. Missing or damaged data never stops play
+- **Offline web version:** can be installed from the browser, and works without internet after one visit
 
 To show a contact email on the About page, set `about.contactEmail` in `src/shared/text/appText.ts`.
 
@@ -34,6 +35,7 @@ Press `w` to open the web version, or scan the QR code with Expo Go on a phone.
 | Start the web version only | `npx expo start --web` |
 | Type check | `npx tsc --noEmit` |
 | Build check for all platforms | `npx expo export` |
+| Build the web version for release | `npm run build:web` |
 | Lint | `npx expo lint` |
 | Check formatting | `npx prettier --check src` |
 | Fix formatting | `npm run format` |
@@ -51,10 +53,47 @@ One React Native app built with Expo and TypeScript. There is no backend: everyt
 | `src/games/` | One self-contained folder per game, and the list of games |
 | `src/shared/` | Theme, components, motion, text and saved progress |
 | `assets/` | App icon and splash image |
+| `public/` | Web page template, web app manifest and web icons |
 | `mockups/` | Design source files, not shipped |
 | `.factory/` | Product and technical docs, tasks and progress log |
 
 `shared` imports from none of the others, screens never import a specific game, and games never import each other.
+
+## Releasing
+
+Raise `version` in `app.json` for each release. The About screen shows it.
+
+### Web
+
+```
+npm run build:web
+```
+
+This exports the site to `dist/` and adds `sw.js`, the service worker that makes it work offline. `npx expo export` alone does not add it, and neither does the dev server. Upload all of `dist/` to a static host that:
+
+- serves it over HTTPS, at the root of its own address, not in a subfolder
+- returns `index.html` for addresses that are not files, such as `/games/block-swap`
+- serves every file, including folders named `_expo` and `node_modules`. Some hosts skip these, and if a single file is missing, offline play does not work
+- does not add analytics or other scripts
+
+Players get a new release after they fully close the app and open it again. It never reloads during play.
+
+### Android and iPhone
+
+Not released yet. Before the first store build:
+
+1. Choose the app ids and add them to `app.json` as `android.package` and `ios.bundleIdentifier`. They cannot change after release.
+2. Add a contact to `PRIVACY.md` and to the About screen, and publish `PRIVACY.md` at a public web address.
+3. Open Expo, Apple and Google developer accounts. Check the current store rules for kids' apps.
+
+Then build with the profiles in `eas.json`. This uses an online account and may cost money:
+
+| Purpose | Command |
+|---|---|
+| Android test build (APK) | `npx eas-cli build --platform android --profile preview` |
+| Store build | `npx eas-cli build --platform <android or ios> --profile production` |
+
+The Android app removes even the internet permission, so check a test build on a real phone first. See [PRIVACY.md](PRIVACY.md) for what the app stores.
 
 ## Adding a game
 
