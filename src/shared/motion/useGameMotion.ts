@@ -1,0 +1,12 @@
+import { useReducedMotion } from 'react-native-reanimated';
+
+import { durations } from '../theme/theme';
+
+type GameMotion = Record<keyof typeof durations, number>;
+
+const instant: GameMotion = { swap: 0, pickUp: 0, enter: 0 };
+
+/** Animation durations in ms. All are 0 when the device asks for reduced motion. */
+export function useGameMotion(): GameMotion {
+  return useReducedMotion() ? instant : durations;
+}

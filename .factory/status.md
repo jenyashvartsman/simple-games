@@ -6,12 +6,12 @@
 Current: **EXECUTE**
 
 ## Current Task
-**001 — Project Setup and Foundation**
+**002 — App Shell**
 
 ## Factory Phase (execution)
 `INIT` → `SCAFFOLD` → `CORE` → `FEATURES` → `POLISH`
 
-Current: **SCAFFOLD**
+Current: **CORE**
 
 ## Completed Tasks
 
@@ -20,12 +20,12 @@ Current: **SCAFFOLD**
 | FACTORY-INIT | Project scaffold created | 2026-12-22 |
 | FACTORY-DISCOVERY | Scope decisions locked | 2026-12-22 |
 | FACTORY-TASKS | Skills and task list generated | 2026-12-22 |
+| 001 | Project Setup and Foundation | 2026-12-22 |
 
 ## Pending Tasks
 
 | Task | Title | Phase |
 |------|-------|-------|
-| 001 | Project Setup and Foundation | SCAFFOLD |
 | 002 | App Shell | CORE |
 | 003 | Block Swap: Art and Rules | FEATURES |
 | 004 | Block Swap: Play | FEATURES |
@@ -35,4 +35,4 @@ Current: **SCAFFOLD**
 _None_
 
 ## Last Note
-Task list reduced from 14 to 5 and automated testing removed. Start with Task 001. The About screen needs a contact email by Task 002.
+Task 001 is done: the app runs on the web with placeholder screens and has not been tried on a phone yet. Task 002 is next; the About screen needs a contact email.
