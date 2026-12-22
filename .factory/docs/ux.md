@@ -152,5 +152,5 @@ The app loads nothing from a network, so these are rare:
 Both are bundled exports: open them in a browser to view. Six of the ten block faces are missing from the export.
 
 ## Open Questions
-- [ ] Review the six new block faces once drawn.
+- [x] Review the six new block faces once drawn. Approved 2026-12-22.
 - [ ] Which contact email goes on the About screen?

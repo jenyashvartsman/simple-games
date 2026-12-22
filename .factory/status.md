@@ -6,7 +6,7 @@
 Current: **EXECUTE**
 
 ## Current Task
-**003 — Block Swap: Art and Rules**
+**004 — Block Swap: Play**
 
 ## Factory Phase (execution)
 `INIT` → `SCAFFOLD` → `CORE` → `FEATURES` → `POLISH`
@@ -22,12 +22,12 @@ Current: **FEATURES**
 | FACTORY-TASKS | Skills and task list generated | 2026-12-22 |
 | 001 | Project Setup and Foundation | 2026-12-22 |
 | 002 | App Shell | 2026-12-22 |
+| 003 | Block Swap: Art and Rules | 2026-12-22 |
 
 ## Pending Tasks
 
 | Task | Title | Phase |
 |------|-------|-------|
-| 003 | Block Swap: Art and Rules | FEATURES |
 | 004 | Block Swap: Play | FEATURES |
 | 005 | Offline Web and Release | POLISH |
 
@@ -35,4 +35,4 @@ Current: **FEATURES**
 _None_
 
 ## Last Note
-Task 002 is done: the menus and saved progress work on the web, with placeholder art, and have not been tried on a phone yet. Task 003 is next; the About screen still needs a contact email.
+Task 003 is done: the ten approved block faces, the pictures and the Block Swap rules are in place, checked on the web only. Task 004 makes the game playable; the About screen still needs a contact email.

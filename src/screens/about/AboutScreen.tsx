@@ -6,9 +6,11 @@ import { BackIcon } from '@/shared/components/icons/BackIcon';
 import { RoundIconButton } from '@/shared/components/RoundIconButton';
 import { FadeIn } from '@/shared/motion/FadeIn';
 import { appText } from '@/shared/text/appText';
-import { colors, layout, radii, spaceUnit } from '@/shared/theme/theme';
+import { colors, layout, spaceUnit } from '@/shared/theme/theme';
 import { useFluidSize } from '@/shared/theme/useFluidSize';
 import { useWideLayout } from '@/shared/theme/useWideLayout';
+
+import { AboutPicture } from './AboutPicture';
 
 type AboutScreenProps = {
   version?: string;
@@ -40,8 +42,14 @@ export function AboutScreen({ version, contactEmail, onBack }: AboutScreenProps)
             ]}
           >
             <RoundIconButton label={appText.about.back} icon={<BackIcon />} onPress={onBack} />
-            {/* Keeps the space for the picture until Task 003 draws it. */}
-            <View style={[styles.picture, isWide && styles.pictureWide]} />
+            <View
+              accessible
+              accessibilityRole="image"
+              accessibilityLabel={appText.about.pictureLabel}
+              style={[styles.picture, isWide && styles.pictureWide]}
+            >
+              <AboutPicture />
+            </View>
           </View>
 
           <View
@@ -81,12 +89,12 @@ export function AboutScreen({ version, contactEmail, onBack }: AboutScreenProps)
             </View>
 
             <View style={styles.contact}>
-              {contactEmail && (
+              {!!contactEmail && (
                 <Body weight="bold" style={styles.contactText}>
                   {appText.about.contact(contactEmail)}
                 </Body>
               )}
-              {version && (
+              {!!version && (
                 <Body weight="bold" style={styles.contactText}>
                   {appText.about.version(version)}
                 </Body>
@@ -110,12 +118,8 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     marginTop: spaceUnit * 3,
     marginBottom: spaceUnit * 5,
-    borderRadius: radii.md,
-    backgroundColor: colors.surface,
-    opacity: 0.4,
   },
   pictureWide: {
-    width: '80%',
     maxWidth: 760,
     marginTop: spaceUnit * -6,
     marginBottom: spaceUnit * 6,

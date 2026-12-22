@@ -17,6 +17,7 @@ export const appText = {
   },
   about: {
     back: 'Back to all games',
+    pictureLabel: 'Four smiling blocks from the game',
     title: 'About Simple Games',
     intro: 'Simple games made for kids, on the web, Android and iPhone.',
     promises: [
