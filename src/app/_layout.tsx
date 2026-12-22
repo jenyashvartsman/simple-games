@@ -7,9 +7,13 @@ import { useFonts } from 'expo-font';
 import { router, Stack, type ErrorBoundaryProps } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
+import { gamesDirectory } from '@/games/gamesDirectory';
 import { CrashScreen } from '@/screens/crash/CrashScreen';
+import type { SavedProgressByGame } from '@/shared/saved-progress/savedProgress.types';
+import { SavedProgressProvider } from '@/shared/saved-progress/SavedProgressContext';
+import { loadSavedProgress } from '@/shared/saved-progress/savedProgressStorage';
 import { appText } from '@/shared/text/appText';
 
 SplashScreen.preventAutoHideAsync();
@@ -36,8 +40,14 @@ export default function RootLayout() {
     Nunito_700Bold,
     Nunito_800ExtraBold,
   });
+  const [loadedProgress, setLoadedProgress] = useState<SavedProgressByGame | null>(null);
+
+  useEffect(() => {
+    loadSavedProgress(gamesDirectory.map((game) => game.id)).then(setLoadedProgress);
+  }, []);
+
   // If the fonts fail, open anyway with the system font.
-  const isReady = areFontsLoaded || fontError !== null;
+  const isReady = (areFontsLoaded || fontError !== null) && loadedProgress !== null;
 
   useEffect(() => {
     if (isReady) SplashScreen.hide();
@@ -46,9 +56,9 @@ export default function RootLayout() {
   if (!isReady) return null;
 
   return (
-    <>
+    <SavedProgressProvider loadedProgress={loadedProgress}>
       <StatusBar style="dark" />
       <Stack screenOptions={{ headerShown: false, title: appText.appName, animation: 'none' }} />
-    </>
+    </SavedProgressProvider>
   );
 }

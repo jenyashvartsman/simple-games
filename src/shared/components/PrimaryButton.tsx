@@ -23,7 +23,7 @@ export function PrimaryButton({ label, icon, onPress, onDark }: PrimaryButtonPro
       accessibilityLabel={label}
       onPress={onPress}
       {...focusHandlers}
-      style={[styles.button, focusRingStyle]}
+      style={[styles.button, isWide && styles.buttonWide, focusRingStyle]}
     >
       {icon}
       <Heading accessibilityRole="none" style={isWide ? styles.labelWide : styles.label}>
@@ -45,6 +45,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: spaceUnit * 4,
   },
-  label: { fontSize: 32 },
-  labelWide: { fontSize: 38 },
+  buttonWide: { minHeight: 88 },
+  // Grandstander sits high in its line, so this centers it.
+  label: { fontSize: 32, paddingTop: 6 },
+  labelWide: { fontSize: 38, paddingTop: 6 },
 });

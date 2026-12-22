@@ -7,3 +7,4 @@
 [2026-12-22] FACTORY-TASKS | STATUS: done | Generated 14 tasks — ready to execute
 [2026-12-22] FACTORY-TASKS | STATUS: done | Replanned: 14 tasks reduced to 5, automated testing removed, 1-3 tasks per game
 [2026-12-22] TASK-001 | STATUS: done | Expo SDK 58 app created with theme, fonts, shared buttons, motion rules, crash screen and placeholder routes
+[2026-12-22] TASK-002 | STATUS: done | Games Directory, Game Details and About screens, saved progress and the Game contract; Block Swap registered with placeholder art and play

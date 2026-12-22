@@ -1,19 +1,15 @@
+import Constants from 'expo-constants';
 import { router } from 'expo-router';
 
-import { PlaceholderScreen } from '@/screens/PlaceholderScreen';
-import { BackIcon } from '@/shared/components/icons/BackIcon';
-import { RoundIconButton } from '@/shared/components/RoundIconButton';
+import { AboutScreen } from '@/screens/about/AboutScreen';
 import { appText } from '@/shared/text/appText';
-import { colors } from '@/shared/theme/theme';
 
 export default function AboutRoute() {
   return (
-    <PlaceholderScreen title={appText.about.title} backgroundColor={colors.about}>
-      <RoundIconButton
-        label={appText.gameDetails.back}
-        icon={<BackIcon />}
-        onPress={() => router.replace('/')}
-      />
-    </PlaceholderScreen>
+    <AboutScreen
+      version={Constants.expoConfig?.version}
+      contactEmail={appText.about.contactEmail}
+      onBack={() => router.dismissTo('/')}
+    />
   );
 }

@@ -1,0 +1,61 @@
+import { StyleSheet, View } from 'react-native';
+
+import type { Level, Result } from '@/games/game.types';
+import { appText } from '@/shared/text/appText';
+import { spaceUnit } from '@/shared/theme/theme';
+
+import { LevelButton } from './LevelButton';
+
+const maxColumns = 4;
+
+type LevelPickerProps = {
+  levels: readonly Level[];
+  selectedLevel: Level;
+  bestResults: Readonly<Record<string, Result>>;
+  formatBestResult: (result: Result) => string;
+  onPickLevel: (level: Level) => void;
+};
+
+export function LevelPicker({
+  levels,
+  selectedLevel,
+  bestResults,
+  formatBestResult,
+  onPickLevel,
+}: LevelPickerProps) {
+  const columns = Math.min(levels.length, maxColumns);
+  const rows = Array.from({ length: Math.ceil(levels.length / columns) }, (_, row) =>
+    levels.slice(row * columns, (row + 1) * columns),
+  );
+
+  return (
+    <View role="group" aria-label={appText.gameDetails.levels} style={styles.levels}>
+      {rows.map((rowLevels) => (
+        <View key={rowLevels[0].id} style={styles.row}>
+          {rowLevels.map((level) => {
+            const bestResult = bestResults[level.id];
+            return (
+              <LevelButton
+                key={level.id}
+                name={level.name}
+                bestResult={bestResult === undefined ? undefined : formatBestResult(bestResult)}
+                isSelected={level.id === selectedLevel.id}
+                onPress={() => onPickLevel(level)}
+              />
+            );
+          })}
+          {/* Keeps the buttons of a short last row as wide as the others. */}
+          {Array.from({ length: columns - rowLevels.length }, (_, space) => (
+            <View key={space} style={styles.emptySpace} />
+          ))}
+        </View>
+      ))}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  levels: { gap: spaceUnit * 2 },
+  row: { flexDirection: 'row', gap: spaceUnit * 2 },
+  emptySpace: { flex: 1 },
+});

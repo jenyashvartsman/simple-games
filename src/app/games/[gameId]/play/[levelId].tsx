@@ -1,20 +1,42 @@
-import { router, useLocalSearchParams } from 'expo-router';
+import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 
-import { PlaceholderScreen } from '@/screens/PlaceholderScreen';
-import { GameTopBar } from '@/shared/components/GameTopBar';
-import { colors } from '@/shared/theme/theme';
+import { findGame, findLevel } from '@/games/gamesDirectory';
+import { FadeIn } from '@/shared/motion/FadeIn';
+import { useSavedProgress } from '@/shared/saved-progress/SavedProgressContext';
 
 export default function GameRoute() {
   const { gameId, levelId } = useLocalSearchParams<{ gameId: string; levelId: string }>();
+  const { rememberLastLevel, recordResult } = useSavedProgress(gameId);
+  const game = findGame(gameId);
+  const level = game && findLevel(game, levelId);
+
+  if (!game || !level) return <Redirect href="/" />;
+
+  const { Play } = game;
+  const nextLevel = game.levels.at(game.levels.indexOf(level) + 1);
+
+  const openNextLevel = () => {
+    if (!nextLevel) return;
+    rememberLastLevel(nextLevel.id);
+    router.replace({
+      pathname: '/games/[gameId]/play/[levelId]',
+      params: { gameId, levelId: nextLevel.id },
+    });
+  };
 
   return (
-    <PlaceholderScreen backgroundColor={colors.ink}>
+    <FadeIn>
       <StatusBar style="light" />
-      <GameTopBar
-        status={levelId}
-        onStop={() => router.replace({ pathname: '/games/[gameId]', params: { gameId } })}
+      <Play
+        key={level.id}
+        level={level}
+        nextLevel={nextLevel}
+        onFinish={(result) => recordResult(level.id, result, game.isBetterResult)}
+        onNextLevel={openNextLevel}
+        onStop={() => router.dismissTo({ pathname: '/games/[gameId]', params: { gameId } })}
+        onAllGames={() => router.dismissTo('/')}
       />
-    </PlaceholderScreen>
+    </FadeIn>
   );
 }

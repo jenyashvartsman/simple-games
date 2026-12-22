@@ -59,6 +59,7 @@ src/
 └── shared/                               ← not specific to any game
     ├── theme/
     │   ├── theme.ts                      ← copied from .factory/ux/theme.ts
+    │   ├── useFluidSize.ts               ← sizes that grow with the window, between two limits
     │   └── useWideLayout.ts              ← true from 700 wide
     ├── components/
     │   ├── AppText.tsx                   ← Heading and Body text
@@ -67,6 +68,7 @@ src/
     │   ├── GameTopBar.tsx                ← Stop button and game status
     │   └── icons/                        ← Back, Stop, Start, Star
     ├── motion/
+    │   ├── FadeIn.tsx                    ← fades a screen in
     │   └── useGameMotion.ts              ← durations and the reduced-motion guard
     ├── saved-progress/
     │   ├── savedProgress.types.ts
@@ -99,6 +101,7 @@ Every game provides:
 | `id` | Used in web addresses and saved progress, such as `block-swap`. Never change it after release |
 | `name`, `shortDescription` | Text for the card and details |
 | `Picture`, `pictureLabel` | Picture component and its screen-reader label |
+| `isPictureDark` | Whether the picture's background is dark, so the status bar stays readable over it |
 | `HowToPlay` | Component shown on Game Details |
 | `levels` | Ordered list; each has an `id` (such as `3x3`) and a `name` (such as `3×3`) |
 | `isBetterResult(next, best)` | Compares two results; for Block Swap, fewer moves wins |
@@ -118,7 +121,7 @@ React only, no state library.
 
 - **Play Session:** `useReducer` inside the game. For Block Swap it holds the starting arrangement, the current arrangement, the picked block and the move count. Solved is computed from the board, never stored.
 - **Saved Progress:** one context, loaded once at startup. Updates change memory first, then write to storage.
-- **Selected level:** local state in Game Details, starting from saved progress.
+- **Selected level:** read directly from saved progress, so it is also right after Next. The first level if there is none.
 - `onFinish` is called exactly once per solved board.
 
 ## API Layer
