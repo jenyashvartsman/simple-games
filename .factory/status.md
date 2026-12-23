@@ -3,10 +3,10 @@
 ## Current Phase
 `BOOTSTRAP` → `FILL DOCS` → `DISCOVERY` → `SKILLS` → `TASKS` → `EXECUTE` → `EXTRACT`
 
-Current: **EXTRACT**
+Current: **EXECUTE**
 
 ## Current Task
-_None — all tasks are done_
+_None — next is Task 008_
 
 ## Factory Phase (execution)
 `INIT` → `SCAFFOLD` → `CORE` → `FEATURES` → `POLISH`
@@ -30,7 +30,10 @@ Current: **FEATURES**
 
 ## Pending Tasks
 
-_None_
+| Task | Title | Phase |
+|------|-------|-------|
+| 008 | Word Mix: Art and Rules | FEATURES |
+| 009 | Word Mix: Play | FEATURES |
 
 ## Blockers
 _None_
