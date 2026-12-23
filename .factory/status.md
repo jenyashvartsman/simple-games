@@ -6,7 +6,7 @@
 Current: **EXECUTE**
 
 ## Current Task
-**012** — Finish the Picture: Art and Rules
+**013** — Finish the Picture: Play
 
 ## Factory Phase (execution)
 `INIT` → `SCAFFOLD` → `CORE` → `FEATURES` → `POLISH`
@@ -31,16 +31,16 @@ Current: **FEATURES**
 | 009 | Word Mix: Play | 2026-12-23 |
 | 010 | Make the Number: Art and Rules | 2026-12-23 |
 | 011 | Make the Number: Play | 2026-12-23 |
+| 012 | Finish the Picture: Art and Rules | 2026-12-23 |
 
 ## Pending Tasks
 
 | Task | Title | Phase |
 |------|-------|-------|
-| 012 | Finish the Picture: Art and Rules | FEATURES |
 | 013 | Finish the Picture: Play | FEATURES |
 
 ## Blockers
 _None_
 
 ## Last Note
-Task 011 is done: all four games are playable at every level, checked on the web only. Before a store release, choose the app ids, add a contact, and try the games on a real Android phone and iPhone, including the Back button and a screen reader.
+Task 012 is done: Finish the Picture has its art, rules and Game Details. Task 013 makes it playable.

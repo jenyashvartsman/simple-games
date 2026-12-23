@@ -123,40 +123,78 @@ src/
 │   │       ├── SolvedPanel.tsx           ← Next word, or Next and Play again
 │   │       ├── WordMixPicture.tsx        ← picture for the card and details
 │   │       └── WordMixHowToPlay.tsx
-│   └── make-the-number/
-│       ├── makeTheNumberGame.ts          ← implements the Game contract
-│       ├── makeTheNumberText.ts
-│       ├── makeTheNumberLevels.ts        ← Easy to Master, with their Puzzle rules
-│       ├── makeTheNumberColors.ts        ← tile colors and level button colors
+│   ├── make-the-number/
+│   │   ├── makeTheNumberGame.ts          ← implements the Game contract
+│   │   ├── makeTheNumberText.ts
+│   │   ├── makeTheNumberLevels.ts        ← Easy to Master, with their Puzzle rules
+│   │   ├── makeTheNumberColors.ts        ← tile colors and level button colors
+│   │   ├── logic/                        ← pure functions, no React
+│   │   │   ├── puzzle.types.ts
+│   │   │   ├── makePuzzle.ts             ← one random Puzzle that can be solved
+│   │   │   ├── pickPuzzles.ts            ← 5 Puzzles with different Targets
+│   │   │   ├── workOut.ts                ← what an Answer makes, with × first
+│   │   │   ├── workLeftToRight.ts        ← what it makes without that rule
+│   │   │   ├── placeNumber.ts
+│   │   │   ├── placeSign.ts
+│   │   │   ├── takeBack.ts               ← takes back a Number or a Sign
+│   │   │   ├── giveHint.ts
+│   │   │   ├── isAnswerFull.ts
+│   │   │   └── isPuzzleSolved.ts
+│   │   ├── state/
+│   │   │   ├── makeTheNumberReducer.ts
+│   │   │   └── useMakeTheNumberSession.ts
+│   │   └── components/
+│   │       ├── MakeTheNumberPlay.tsx     ← the whole play area
+│   │       ├── Target.tsx                ← the big number to make
+│   │       ├── AnswerRow.tsx             ← the Answer in one or two lines, and its shake
+│   │       ├── NumberTiles.tsx           ← the Numbers to pick from, with gaps for used ones
+│   │       ├── NumberTile.tsx            ← one Number, as a button until the Puzzle is solved
+│   │       ├── SignButtons.tsx           ← the Signs to pick from
+│   │       ├── SignButton.tsx            ← one Sign
+│   │       ├── useAnswerFocus.ts         ← keeps keyboard focus when a Number or Sign moves, web only
+│   │       ├── useMakeTheNumberLayout.ts ← sizes and spacing for the window
+│   │       ├── PlayingPanel.tsx          ← Signs, message, Hint
+│   │       ├── SolvedPanel.tsx           ← Next number, or Next and Play again
+│   │       ├── MakeTheNumberPicture.tsx  ← picture for the card and details
+│   │       └── MakeTheNumberHowToPlay.tsx
+│   └── finish-the-picture/
+│       ├── finishThePictureGame.ts       ← implements the Game contract
+│       ├── finishThePictureText.ts
+│       ├── finishThePictureLevels.ts     ← Easy, Medium and Hard, with their Guide and Pictures
+│       ├── finishThePictureColors.ts     ← Sheet colors and level button colors
+│       ├── pictures/                     ← the art: one file per Picture, and shapes they share
+│       │   ├── picture.types.ts
+│       │   ├── heartPicture.tsx          ← also house, tree, butterfly, rocket, cat, owl, robot, castle
+│       │   ├── Mirrored.tsx              ← shows left half shapes on the right half
+│       │   ├── Eye.tsx
+│       │   └── Stroke.tsx                ← a line with round ends
 │       ├── logic/                        ← pure functions, no React
-│       │   ├── puzzle.types.ts
-│       │   ├── makePuzzle.ts             ← one random Puzzle that can be solved
-│       │   ├── pickPuzzles.ts            ← 5 Puzzles with different Targets
-│       │   ├── workOut.ts                ← what an Answer makes, with × first
-│       │   ├── workLeftToRight.ts        ← what it makes without that rule
-│       │   ├── placeNumber.ts
-│       │   ├── placeSign.ts
-│       │   ├── takeBack.ts               ← takes back a Number or a Sign
-│       │   ├── giveHint.ts
-│       │   ├── isAnswerFull.ts
-│       │   └── isPuzzleSolved.ts
+│       │   ├── drawing.types.ts
+│       │   ├── sheet.ts                  ← size of the Sheet, and its middle
+│       │   ├── startLine.ts              ← keeps Lines on the Missing Half
+│       │   ├── extendLine.ts
+│       │   ├── findOutlinePoints.ts      ← points along the Missing Half
+│       │   └── countStars.ts
 │       ├── state/
-│       │   ├── makeTheNumberReducer.ts
-│       │   └── useMakeTheNumberSession.ts
+│       │   ├── finishThePictureReducer.ts
+│       │   └── useFinishThePictureSession.ts
 │       └── components/
-│           ├── MakeTheNumberPlay.tsx     ← the whole play area
-│           ├── Target.tsx                ← the big number to make
-│           ├── AnswerRow.tsx             ← the Answer in one or two lines, and its shake
-│           ├── NumberTiles.tsx           ← the Numbers to pick from, with gaps for used ones
-│           ├── NumberTile.tsx            ← one Number, as a button until the Puzzle is solved
-│           ├── SignButtons.tsx           ← the Signs to pick from
-│           ├── SignButton.tsx            ← one Sign
-│           ├── useAnswerFocus.ts         ← keeps keyboard focus when a Number or Sign moves, web only
-│           ├── useMakeTheNumberLayout.ts ← sizes and spacing for the window
-│           ├── PlayingPanel.tsx          ← Signs, message, Hint
-│           ├── SolvedPanel.tsx           ← Next number, or Next and Play again
-│           ├── MakeTheNumberPicture.tsx  ← picture for the card and details
-│           └── MakeTheNumberHowToPlay.tsx
+│           ├── FinishThePicturePlay.tsx  ← the whole play area
+│           ├── Sheet.tsx                 ← the paper, and drawing on it
+│           ├── HalfPicture.tsx           ← left half and Guide
+│           ├── WholePicture.tsx          ← both halves, colored in
+│           ├── FinishedDetails.tsx       ← the face and other Details, and how they appear
+│           ├── DrawnLine.tsx             ← one of the child's Lines
+│           ├── MiddleLine.tsx            ← shapes only, for use inside an Svg, like the next four
+│           ├── ColoredShapes.tsx
+│           ├── Outlines.tsx
+│           ├── DottedOutlines.tsx
+│           ├── GuideDots.tsx
+│           ├── useFinishThePictureLayout.ts ← Sheet size and spacing for the window
+│           ├── PlayingPanel.tsx          ← title, instruction, Undo, Done
+│           ├── FinishedPanel.tsx         ← Stars, Next, Draw it again or Play again
+│           ├── FinishThePicturePicture.tsx ← picture for the card and details
+│           └── FinishThePictureHowToPlay.tsx
 └── shared/                               ← not specific to any game
     ├── theme/
     │   ├── theme.ts                      ← copied from .factory/ux/theme.ts
@@ -227,10 +265,10 @@ No changes to `screens` or `app` should be needed.
 ## State Management
 React only, no state library.
 
-- **Play Session:** `useReducer` inside the game. For Block Swap it holds the starting arrangement, the current arrangement, the picked block and the move count. Solved is computed from the board, never stored. For Garden Maze it holds the Maze and the trail of Squares the Mouse has been in. What is visible, and whether the Cheese is found, are computed. For Word Mix it holds the 5 Words with their Mixes and Places, and which one is current. Solved and wrong are computed. Make the Number does the same with its 5 Puzzles and their Answers; what an Answer makes is also computed.
+- **Play Session:** `useReducer` inside the game. For Block Swap it holds the starting arrangement, the current arrangement, the picked block and the move count. Solved is computed from the board, never stored. For Garden Maze it holds the Maze and the trail of Squares the Mouse has been in. What is visible, and whether the Cheese is found, are computed. For Word Mix it holds the 5 Words with their Mixes and Places, and which one is current. Solved and wrong are computed. Make the Number does the same with its 5 Puzzles and their Answers; what an Answer makes is also computed. Finish the Picture holds the Lines of the current Picture, whether it is finished, and the best Stars of each Picture so far.
 - **Saved Progress:** one context, loaded once at startup. Updates change memory first, then write to storage.
 - **Selected level:** read directly from saved progress, so it is also right after Next. The first level if there is none.
-- `onFinish` is called exactly once per solved board, finished Maze, fifth solved Word or fifth solved Puzzle.
+- `onFinish` is called exactly once per solved board, finished Maze, fifth solved Word, fifth solved Puzzle or third finished Picture.
 
 ## API Layer
 None. The app makes no network requests, apart from the web version loading its own files.

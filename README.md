@@ -1,8 +1,8 @@
 # Simple Games
 
-A small collection of simple games for kids aged 4–10, on Android, iPhone, tablets and the web. No ads, no sign-up, no tracking, and it works offline. It has four games: Block Swap, a color-sorting puzzle; Garden Maze, where a mouse looks for cheese in the dark; Word Mix, where the letters of a word go back in order; and Make the Number, where a child adds, subtracts and multiplies to reach a big number.
+A small collection of simple games for kids aged 4–10, on Android, iPhone, tablets and the web. No ads, no sign-up, no tracking, and it works offline. It has five games: Block Swap, a color-sorting puzzle; Garden Maze, where a mouse looks for cheese in the dark; Word Mix, where the letters of a word go back in order; Make the Number, where a child adds, subtracts and multiplies to reach a big number; and Finish the Picture, where a child draws the missing half of a picture.
 
-All four games are playable at every level. The app is not released yet, and has been checked on the web only. See [.factory/status.md](.factory/status.md) for progress.
+The first four games are playable at every level. Finish the Picture cannot be played yet. The app is not released yet, and has been checked on the web only. See [.factory/status.md](.factory/status.md) for progress.
 
 ## Features
 

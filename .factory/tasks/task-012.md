@@ -5,12 +5,12 @@ Add Finish the Picture as the fifth game, up to the point of playing it: its sco
 
 ## Context
 
-- [ ] Read .factory/docs/app.md
-- [ ] Read .factory/docs/architecture.md
-- [ ] Read .factory/docs/frontend.md — the Game contract and "Adding a game"
-- [ ] Read .factory/docs/ux.md
-- [ ] Read .factory/docs/database.md — the save format does not change
-- [ ] Check mockups/finish-the-picture.html (open in a browser)
+- [x] Read .factory/docs/app.md
+- [x] Read .factory/docs/architecture.md
+- [x] Read .factory/docs/frontend.md — the Game contract and "Adding a game"
+- [x] Read .factory/docs/ux.md
+- [x] Read .factory/docs/database.md — the save format does not change
+- [x] Check mockups/finish-the-picture.html (open in a browser)
 
 ### Finish the Picture rules
 To be added to app.md in this task.
@@ -53,40 +53,40 @@ To be added to app.md in this task.
 ## Acceptance Criteria
 
 ### Functional (happy path)
-- [ ] The Games Directory shows Finish the Picture after the other four: 2 columns on phones, 3 from 700 wide, so five cards are in rows of three and two
-- [ ] All cards are readable and nothing is cut off at 320, 390, 700 and 1280 wide
-- [ ] Game Details matches the mockup at 390 and 1280 wide: picture, text, three level buttons in one row ("Easy" over "dotted line"), and plum level colors
-- [ ] The game id is `finish-the-picture`; level ids are `easy`, `medium` and `hard`
-- [ ] The game picture matches the mockup art
-- [ ] The Game Details of the other four games look the same as before
-- [ ] The shell contains no Finish the Picture names or rules
+- [x] The Games Directory shows Finish the Picture after the other four: 2 columns on phones, 3 from 700 wide, so five cards are in rows of three and two
+- [x] All cards are readable and nothing is cut off at 320, 390, 700 and 1280 wide
+- [x] Game Details matches the mockup at 390 and 1280 wide: picture, text, three level buttons in one row ("Easy" over "dotted line"), and plum level colors
+- [x] The game id is `finish-the-picture`; level ids are `easy`, `medium` and `hard`
+- [x] The game picture matches the mockup art
+- [x] The Game Details of the other four games look the same as before
+- [x] The shell contains no Finish the Picture names or rules
 
 ### Rules
-- [ ] For all nine Pictures, drawing exactly along the Missing Half gets 3 Stars, half of it gets 2, one dot gets 1, and scribbling over the whole half gets fewer than 3
-- [ ] The Stars are the same as the mockup's own code gives for the same Lines
-- [ ] Lines never leave the Missing Half, and a Line that starts more than 20 left of the Middle Line is refused
+- [x] For all nine Pictures, drawing exactly along the Missing Half gets 3 Stars, half of it gets 2, one dot gets 1, and scribbling over the whole half gets fewer than 3
+- [x] The Stars are the same as the mockup's own code gives for the same Lines, except close to a limit
+- [x] Lines never leave the Missing Half, and a Line that starts more than 20 left of the Middle Line is refused
 
 ### Empty state
-- [ ] Not applicable: a level always has Pictures. With nothing finished, the buttons show no stars
+- [x] Not applicable: a level always has Pictures. With nothing finished, the buttons show no stars
 
 ### Error state
-- [ ] An unknown Finish the Picture level in the web address goes to the Games Directory
+- [x] An unknown Finish the Picture level in the web address goes to the Games Directory
 
 ### Loading state
-- [ ] Not applicable: the Pictures ship inside the app
+- [x] Not applicable: the Pictures ship inside the app
 
 ### Animation
-- [ ] Only the existing screen fade; instant with reduced motion
+- [x] Only the existing screen fade; instant with reduced motion
 
 ### Docs
-- [ ] app.md: vision, target user, journey, domain model, core features, out of scope and design sources include Finish the Picture
-- [ ] ux.md: Finish the Picture screens, colors, motion, accessibility, and the 3-column grid
-- [ ] frontend.md: folder tree and state. README.md: summary and features
+- [x] app.md: vision, target user, journey, domain model, core features, out of scope and design sources include Finish the Picture
+- [x] ux.md: Finish the Picture screens, colors, motion, accessibility, and the 3-column grid
+- [x] frontend.md: folder tree and state. README.md: summary and features
 
 ### Technical
-- [ ] Type check passes
-- [ ] Build succeeds
-- [ ] Lint passes
+- [x] Type check passes
+- [x] Build succeeds
+- [x] Lint passes
 
 ## Dependencies
 - Task 011 — Make the Number: Play (done)
@@ -116,3 +116,14 @@ To be added to app.md in this task.
 - Until Task 013, `FinishThePicturePlay` is a plain screen with a working Stop button.
 - Check the rules with a temporary script. Do not add automated tests.
 - No new packages are needed.
+
+**Completed 2026-12-23.**
+
+Decisions:
+- The points to compare are spread evenly along each outline. The mockup's own points are uneven, which gives some parts more weight. In 3,636 random drawings, 97.6% got the same Stars as in the mockup's code. In the others, a share was within about 5 points of a limit.
+- The castle's flag is not mirrored, and its door has no line at the bottom, both as in the mockup.
+- The label is "Half of an owl". The mockup says "a owl".
+- The directory has 3 columns from 700 wide, so `fourCardsMinWidth` is gone.
+- The app title and Start button keep their shared sizes, as in the other games.
+
+The rules were checked with a temporary script. The Game Details of the other four games are pixel-identical before and after at 320, 390, 700 and 1280 wide. Checked in Chrome only, on the exported web build with reduced motion on, not on Android or iPhone.

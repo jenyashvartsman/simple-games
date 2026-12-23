@@ -48,7 +48,6 @@ export const radii = {
 
 export const layout = {
   sideBySideMinWidth: 700,
-  fourCardsMinWidth: 1100,
   pageMaxWidth: 1240,
   gameMaxWidth: 1100,
   boardMaxWidth: 620,

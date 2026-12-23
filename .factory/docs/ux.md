@@ -36,7 +36,7 @@ Fully responsive, based on window width, not device type.
 
 ### Games Directory
 - The mockups show two layouts: one large feature card (`block-swap.html`) and a card grid (`app-shell.html`). Use the feature card while there is one game, and the grid from two games up.
-- Grid: 2 columns on phones, 3 on wide windows, 4 from 1100 wide.
+- Grid: 2 columns on phones, 3 on wide windows.
 
 ### Game Details
 - Back button at the top left, over the picture.
@@ -47,6 +47,7 @@ Fully responsive, based on window width, not device type.
 - **Garden Maze:** how to play is text only, because the picture already shows the mouse, the arrows and the cheese. Three level buttons in one row, 72 tall, with the size as a smaller second line: "Easy" over "5×5". A finished level shows a star and no number.
 - **Word Mix:** how to play is text only, because the picture already shows a letter going into its place. The level buttons are as in Garden Maze, with "Easy" over "3 letters".
 - **Make the Number:** how to play is text only, and says what the selected level needs, such as "Use four numbers and three signs to make the big number at the top." Five level buttons in rows of three and two, with "Easy" over "+". The mockup has one row, numbered 1 to 5.
+- **Finish the Picture:** how to play is text only, because the picture already shows a half being drawn. The level buttons are as in Garden Maze, with "Easy" over "dotted line". A finished level shows a star and the best total of Stars, such as 8 of 9.
 
 ### Game (Block Swap)
 - Top bar: Stop (X) on the left, "Moves N" in the center.
@@ -89,6 +90,16 @@ Fully responsive, based on window width, not device type.
 - Largest sizes, phone / wide: Target text 104 / 120; Answer Numbers 78 / 112 and Signs 44 / 60; Numbers to pick 76 with four, 64 with five or six / 96; Signs to pick 64. Phones break the Answer after the third Number, and show six Numbers in two rows.
 - Everything fits without scrolling from 320×568 and 568×320 up. On short screens "Make" moves in front of the Target, Hint moves next to the Signs, and sizes shrink. In phone landscape the Target and Answer are on the left and the rest on the right.
 - The gaps beside Numbers and Signs can be tapped too.
+
+### Game (Finish the Picture)
+- Top bar as in Word Mix: Stop, the level name and the count, such as "1/3".
+- The Sheet is a white square with round corners. The left half of the Picture is drawn on it, next to a dashed Middle Line. The Guide is on the right half: a dotted line at Easy, a few dots at Medium, nothing at Hard.
+- Drawing: "Draw the other half", a short instruction such as "Follow the dotted line.", and two buttons, Undo and a wider Done. Both are at 45% until something is drawn. There is no Start over.
+- Lines are 10 thick on the Sheet's 400, in the color of the Picture. They stay on the right half.
+- Finished: the whole Picture is colored in under the child's Lines, its face and other Details appear, and there are 1 to 3 Stars with "Nice drawing!", "Great drawing!" or "What a match!". Below is a large "Next picture" button and a smaller "Draw it again".
+- After the third Picture they are "Next: Medium", or "All games" after Hard, and "Play again". The mockup keeps "Draw it again" there.
+- The Sheet uses the board width below, with corner radius 30, or 44 on wide windows at least 700 tall. Everything fits without scrolling from 320×568 and 568×320 up. On short screens the Sheet and the texts shrink, and in phone landscape the Sheet is on the left and the rest on the right.
+- Stopping before the third Picture saves nothing. Drawings are never saved.
 
 ### Board sizing
 | | Stacked | Side by side |
@@ -153,6 +164,20 @@ There are no danger or success colors: v1 has no destructive actions, and winnin
 | Level, selected | #123F75, white text | Level buttons |
 | Level, unselected | #E5EEF8, #123F75 text | Level buttons |
 
+### Finish the Picture Colors
+| Color | Value | Usage |
+|---|---|---|
+| Background | #9A2A74 | Picture and Game background |
+| Sheet | #FFFDF8 | The paper to draw on |
+| Middle Line | #E3DAE6 | Dashed line between the halves |
+| Guide | #A596AD | Dotted line and dots |
+| Undo | #6B1850 | Undo button |
+| Star | primary, #6B1850 when empty | Stars of a finished Picture |
+| Level, selected | #6B1850, white text | Level buttons |
+| Level, unselected | #F9E6F2, #6B1850 text | Level buttons |
+
+Each Picture has its own colors, in `src/games/finish-the-picture/pictures/`.
+
 Card picture backgrounds, for future games: #8FD3F7, #FF9CC6, #8FDDA8, #C3ACFF, #FFB27A, #FF938A.
 
 ### Block Colors
@@ -203,6 +228,7 @@ Main sizes, phone / wide: page title 42 / 64, details title 42 / 68, win title 4
 - Garden Maze: the Mouse moves one Square in 180 ms, always along its path, also when the child taps quickly. Start over puts it back at once. Its other screens use only the fade below.
 - Word Mix: the row of Places shakes for 400 ms when the Word is wrong. Letters move at once. Its other screens use only the fade below.
 - Make the Number: the Answer shakes for 400 ms when it is wrong. Numbers and Signs move at once. Its other screens use only the fade below.
+- Finish the Picture: Lines follow the finger at once. When the Picture is finished, its Details appear in 350 ms, growing slightly. Its other screens use only the fade below.
 - Screens and cards: a short fade in, at most 200 ms. It must never delay a tap.
 - When the device asks for reduced motion, all of these become instant.
 
@@ -215,8 +241,10 @@ Main sizes, phone / wide: page title 42 / 64, details title 42 / 68, win title 4
 - Word Mix by keyboard: after a Letter is placed, focus goes to the next Letter in the Mix, or to the one just placed when the Mix is empty. A Letter taken back keeps the focus. When the Word is solved, focus goes to the row, just before the Next button; a new Word starts at its first Letter.
 - Make the Number: buttons such as "Number 3", "plus" and "Take back times", and the count reads "Number 1 of 5". After a Puzzle is solved the Answer reads "Your answer: 5 times 9 plus 6".
 - Make the Number by keyboard: after a Number is placed, focus goes to the next Number. A Number or Sign taken back is focused where it can be picked again. When the Puzzle is solved, focus goes to the Answer, just before the Next button; a new Puzzle starts at its first Number.
+- Finish the Picture: the Sheet reads "Half of a heart", then "Your finished heart". The count reads "Picture 1 of 3", and the result is announced with its Stars.
+- Finish the Picture by keyboard: all buttons work, but **drawing needs a finger, pen or mouse**. This is the one exception to the rules here. After Done, focus goes to the Sheet, just before the Next button; a new Picture also starts there.
 - Icon-only buttons have labels: "Back to all games", "Stop playing".
-- On the web, everything works by keyboard with a visible 4 px focus ring.
+- On the web, everything works by keyboard with a visible 4 px focus ring, except drawing in Finish the Picture.
 
 ## Empty, Error and Loading States
 The app loads nothing from a network, so these are rare:
@@ -231,6 +259,7 @@ The app loads nothing from a network, so these are rare:
 - `mockups/garden-maze.html` — Garden Maze, phone and web, all levels
 - `mockups/word-mix.html` — Word Mix, phone and web, all levels
 - `mockups/make-the-number.html` — Make the Number, phone and web, all levels
+- `mockups/finish-the-picture.html` — Finish the Picture, phone and web, all levels
 
 All are bundled exports: open them in a browser to view. Six of the ten block faces are missing from the export.
 
