@@ -27,7 +27,7 @@ export type FinishThePictureAction =
   | { type: 'finishPicture' }
   | { type: 'drawAgain' }
   | { type: 'nextPicture' }
-  | { type: 'playAgain' };
+  | { type: 'playAgain'; newPictures: readonly Picture[] };
 
 const emptyHalf = { lines: [], isDrawing: false, stars: null } as const;
 
@@ -83,6 +83,6 @@ export function finishThePictureReducer(
       if (stars === null || isLastPicture(session)) return session;
       return { ...session, ...emptyHalf, pictureIndex: pictureIndex + 1 };
     case 'playAgain':
-      return startSession(pictures);
+      return startSession(action.newPictures);
   }
 }

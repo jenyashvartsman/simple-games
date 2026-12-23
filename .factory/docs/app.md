@@ -91,13 +91,13 @@ Today these families use free games that come with ads, subscriptions, purchases
 ### Finish the Picture
 - A **Picture** is the same on both sides of a **Middle Line**. Its left half is already drawn and colored. The child draws the right half, the **Missing Half**.
 - The Picture is on a square **Sheet**, 400 by 400, with the Middle Line at 200.
-- There are three levels with three Pictures each, always in the same order. They differ in the **Guide**, the help shown on the Missing Half:
+- There are three levels with twelve Pictures each. A Play Session is 3 different Pictures, picked at random from the level's twelve. The levels differ in the **Guide**, the help shown on the Missing Half:
 
 | Level | Guide | Pictures |
 |---|---|---|
-| Easy | A dotted line to follow | Heart, house, tree |
-| Medium | A few dots to join | Butterfly, rocket, cat |
-| Hard | None | Owl, robot, castle |
+| Easy | A dotted line to follow | Heart, house, tree, star, mushroom, balloon, kite, apple, ghost, umbrella, bell, pear |
+| Medium | A few dots to join | Butterfly, rocket, cat, bunny, snowman, crown, bear, frog, pig, turtle, dog, pumpkin |
+| Hard | None | Owl, robot, castle, penguin, ladybug, car, monster, cake, bee, truck, lion, gift |
 
 - A **Line** is what the child draws without lifting the finger. A Picture can have any number of Lines.
 - Lines stay on the Missing Half. A Line can start up to 20 left of the Middle Line, and is moved onto it. Touching further left does nothing.
@@ -109,6 +109,7 @@ Today these families use free games that come with ads, subscriptions, purchases
 - When the Picture is finished, its right half is colored in and its face and other **Details** appear. The child's own Lines stay.
 - **Draw it again** clears the Lines of the same Picture. The best Stars for it count.
 - The level is **finished** when all 3 Pictures are finished. Its Result is the total of Stars, from 3 to 9; more is better.
+- Opening a level and **Play again** both pick new Pictures.
 - Drawings are never saved. They are gone when the child moves on.
 
 ## Core Features (v1)
@@ -119,7 +120,7 @@ Today these families use free games that come with ads, subscriptions, purchases
 5. A child can play Garden Maze at Easy, Medium and Hard, with a new maze each time.
 6. A child can play Word Mix at Easy, Medium and Hard, with 5 random words each time and free hints.
 7. A child can play Make the Number at five levels, with 5 random puzzles each time and free hints.
-8. A child can play Finish the Picture at Easy, Medium and Hard, drawing the missing half of 3 pictures for stars.
+8. A child can play Finish the Picture at Easy, Medium and Hard, drawing the missing half of 3 random pictures each time for stars.
 9. A child can stop playing at any time, and can start a Block Swap or Garden Maze level over.
 10. A child sees a result after finishing and can go to the next level or play again.
 11. The app remembers the last level picked and the best result per level, on the device only.
@@ -165,7 +166,7 @@ Today these families use free games that come with ads, subscriptions, purchases
 - `mockups/garden-maze.html` — Garden Maze: directory, details and all levels, including the cheese found. The app differs: the cheese is hidden until it is reached, and it and the start are in random places. Phones keep two columns in the directory, although it shows one.
 - `mockups/word-mix.html` — Word Mix: directory, details and all levels, including the solved state. The app differs: it has 100 Words per level, not 5, and the Words and their Mixes are random. Phones keep two columns in the directory, although it shows one.
 - `mockups/make-the-number.html` — Make the Number: directory, details and all levels, including the wrong and solved states. The app differs: its Puzzles are random, not 5 fixed ones per level, and its levels have names, not numbers.
-- `mockups/finish-the-picture.html` — Finish the Picture: directory, details and all levels, including a half-drawn and a finished picture. The app differs: it saves the best total of Stars, and has "Play again" after the third Picture.
+- `mockups/finish-the-picture.html` — Finish the Picture: directory, details and all levels, including a half-drawn and a finished picture. The app differs: it has twelve Pictures per level, not three, and picks 3 at random. It saves the best total of Stars, and has "Play again" after the third Picture.
 
 ## Open Questions
 - [x] Languages: English only in v1. More will be added later.

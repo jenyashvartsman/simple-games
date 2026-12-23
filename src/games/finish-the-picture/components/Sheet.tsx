@@ -21,6 +21,7 @@ import type { Picture } from '../pictures/picture.types';
 import { DrawnLine } from './DrawnLine';
 import { FinishedDetails } from './FinishedDetails';
 import { HalfPicture } from './HalfPicture';
+import { pencilCursor } from './pencilCursor';
 import { WholePicture } from './WholePicture';
 
 type SheetProps = {
@@ -140,6 +141,10 @@ const styles = StyleSheet.create({
 
 // Browsers would otherwise scroll or select text while the child draws.
 const webStyles = {
-  drawing: { cursor: 'crosshair', touchAction: 'none', userSelect: 'none' } as ViewStyle,
+  drawing: {
+    cursor: pencilCursor,
+    touchAction: 'none',
+    userSelect: 'none',
+  } as unknown as ViewStyle,
   finished: { userSelect: 'none' } as ViewStyle,
 };

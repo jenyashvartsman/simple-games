@@ -12,7 +12,7 @@ All five games are playable at every level. The app is not released yet, and has
 - **Garden Maze:** find the hidden cheese in a dark maze, at Easy, Medium or Hard. On the web, the arrow keys work too. Start over keeps the maze; Play again makes a new one
 - **Word Mix:** put the letters of 5 random words back in order, at Easy, Medium or Hard, with free hints. Play again picks new words
 - **Make the Number:** make the big number from a few numbers and signs, at five levels from Easy to Master, with free hints. Play again makes new puzzles
-- **Finish the Picture:** draw the missing half of 3 pictures with a finger, pen or mouse, at Easy, Medium or Hard, and get up to 3 stars for each. Drawings are not saved
+- **Finish the Picture:** draw the missing half of 3 random pictures with a finger, pen or mouse, at Easy, Medium or Hard, and get up to 3 stars for each. Play again picks new pictures. Drawings are not saved
 - **Best results:** finished levels show a star, and the best result if the game has one
 - **About:** a page for grown-ups, with the app version and an optional contact email
 - **Saved progress:** kept on the device only. Missing or damaged data never stops play

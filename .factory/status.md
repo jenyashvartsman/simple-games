@@ -33,6 +33,7 @@ Current: **FEATURES**
 | 011 | Make the Number: Play | 2026-12-23 |
 | 012 | Finish the Picture: Art and Rules | 2026-12-23 |
 | 013 | Finish the Picture: Play | 2026-12-23 |
+| 014 | Finish the Picture: More Pictures | 2026-12-23 |
 
 ## Pending Tasks
 
@@ -44,4 +45,4 @@ Current: **FEATURES**
 _None_
 
 ## Last Note
-Task 013 is done: all five games are playable at every level, checked on the web only. Before a store release, choose the app ids, add a contact, and try the games on a real Android phone and iPhone, including drawing with a finger, the Back button and a screen reader.
+Task 014 is done: Finish the Picture has 36 pictures, picked at random. All five games are playable at every level, checked on the web only. Before a store release, choose the app ids, add a contact, and try the games on a real Android phone and iPhone, including drawing with a finger, the Back button and a screen reader.

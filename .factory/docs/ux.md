@@ -96,6 +96,7 @@ Fully responsive, based on window width, not device type.
 - The Sheet is a white square with round corners. The left half of the Picture is drawn on it, next to a dashed Middle Line. The Guide is on the right half: a dotted line at Easy, a few dots at Medium, nothing at Hard.
 - Drawing: "Draw the other half", a short instruction such as "Follow the dotted line.", and two buttons, Undo and a wider Done. Both are at 45% until something is drawn. There is no Start over.
 - Lines are 10 thick on the Sheet's 400, in the color of the Picture. They stay on the right half.
+- With a mouse, the cursor over the Sheet is a pencil that draws from its tip. The mockup has a crosshair, which is hard to see on white.
 - Finished: the whole Picture is colored in under the child's Lines, its face and other Details appear, and there are 1 to 3 Stars with "Nice drawing!", "Great drawing!" or "What a match!". Below is a large "Next picture" button and a smaller "Draw it again".
 - After the third Picture they are "Next: Medium", or "All games" after Hard, and "Play again". The mockup keeps "Draw it again" there.
 - The Sheet uses the board width below, with corner radius 30, or 44 on wide windows at least 700 tall. Everything fits without scrolling from 320×568 and 568×320 up. On short screens the Sheet and the texts shrink, and in phone landscape the Sheet is on the left and the rest on the right.

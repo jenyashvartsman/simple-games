@@ -2,16 +2,19 @@ import { useEffect, useEffectEvent, useReducer } from 'react';
 
 import type { Result } from '../../game.types';
 import type { Point } from '../logic/drawing.types';
+import { pickPictures } from '../logic/pickPictures';
 import type { Picture } from '../pictures/picture.types';
 import { finishThePictureReducer, isLastPicture, startSession } from './finishThePictureReducer';
 
-/** One Play Session of Finish the Picture. */
+/** One Play Session of Finish the Picture, with random Pictures of the level. */
 export function useFinishThePictureSession(
-  pictures: readonly Picture[],
+  levelPictures: readonly Picture[],
   onFinish: (result: Result) => void,
 ) {
-  const [session, dispatch] = useReducer(finishThePictureReducer, pictures, startSession);
-  const { pictureIndex, lines, isDrawing, stars, bestStars } = session;
+  const [session, dispatch] = useReducer(finishThePictureReducer, levelPictures, (all) =>
+    startSession(pickPictures(all)),
+  );
+  const { pictures, pictureIndex, lines, isDrawing, stars, bestStars } = session;
   const isFinished = stars !== null && isLastPicture(session);
 
   const finish = useEffectEvent(() =>
@@ -38,6 +41,6 @@ export function useFinishThePictureSession(
     finishPicture: () => dispatch({ type: 'finishPicture' }),
     drawAgain: () => dispatch({ type: 'drawAgain' }),
     nextPicture: () => dispatch({ type: 'nextPicture' }),
-    playAgain: () => dispatch({ type: 'playAgain' }),
+    playAgain: () => dispatch({ type: 'playAgain', newPictures: pickPictures(levelPictures) }),
   };
 }

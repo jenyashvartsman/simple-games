@@ -164,13 +164,14 @@ src/
 │       ├── finishThePictureColors.ts     ← Sheet colors and level button colors
 │       ├── pictures/                     ← the art: one file per Picture, and shapes they share
 │       │   ├── picture.types.ts
-│       │   ├── heartPicture.tsx          ← also house, tree, butterfly, rocket, cat, owl, robot, castle
+│       │   ├── heartPicture.tsx          ← and 35 more, twelve per level
 │       │   ├── Mirrored.tsx              ← shows left half shapes on the right half
 │       │   ├── Eye.tsx
 │       │   └── Stroke.tsx                ← a line with round ends
 │       ├── logic/                        ← pure functions, no React
 │       │   ├── drawing.types.ts
 │       │   ├── sheet.ts                  ← size of the Sheet, and its middle
+│       │   ├── pickPictures.ts           ← 3 different random Pictures
 │       │   ├── startLine.ts              ← keeps Lines on the Missing Half
 │       │   ├── extendLine.ts
 │       │   ├── findOutlinePoints.ts      ← points along the Missing Half
@@ -181,6 +182,7 @@ src/
 │       └── components/
 │           ├── FinishThePicturePlay.tsx  ← the whole play area
 │           ├── Sheet.tsx                 ← the paper, and drawing on it
+│           ├── pencilCursor.ts           ← mouse cursor for drawing, web only
 │           ├── HalfPicture.tsx           ← left half and Guide
 │           ├── WholePicture.tsx          ← both halves, colored in
 │           ├── FinishedDetails.tsx       ← the face and other Details, and how they appear
