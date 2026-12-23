@@ -3,10 +3,10 @@
 ## Current Phase
 `BOOTSTRAP` → `FILL DOCS` → `DISCOVERY` → `SKILLS` → `TASKS` → `EXECUTE` → `EXTRACT`
 
-Current: **EXTRACT**
+Current: **EXECUTE**
 
 ## Current Task
-_None — all tasks are done_
+010 — Make the Number: Art and Rules
 
 ## Factory Phase (execution)
 `INIT` → `SCAFFOLD` → `CORE` → `FEATURES` → `POLISH`
@@ -34,7 +34,8 @@ Current: **FEATURES**
 
 | Task | Title | Phase |
 |------|-------|-------|
-| _None_ | | |
+| 010 | Make the Number: Art and Rules | FEATURES |
+| 011 | Make the Number: Play | FEATURES |
 
 ## Blockers
 _None_
