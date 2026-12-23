@@ -20,6 +20,7 @@ A structured way to build software with AI assistance:
 │   └── commands/                ← factory skills, run as slash commands
 │       ├── factory-next-task.md
 │       ├── factory-run-tasks.md
+│       ├── factory-build-game.md
 │       ├── factory-log-progress.md
 │       ├── factory-manage-tasks.md
 │       ├── factory-customize.md
