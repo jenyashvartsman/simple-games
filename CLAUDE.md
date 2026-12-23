@@ -29,8 +29,8 @@ Stack: React Native + Expo (TypeScript), Expo Router, AsyncStorage. No backend.
 | File | Description |
 |------|-------------|
 | .factory/ux/theme.ts | Design tokens, copied into the app by Task 001 |
-| mockups/Init.html | App shell mockup with placeholder games |
-| mockups/game-N.html | One mockup per game. app.md lists them, and says which wins where they differ |
+| mockups/app-shell.html | App shell mockup with placeholder games |
+| mockups/<game>.html | One mockup per game. app.md lists them, and says which wins where they differ |
 
 The mockups are large bundled exports. Open them in a browser; do not read them whole as text.
 

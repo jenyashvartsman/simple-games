@@ -9,7 +9,7 @@ Add Word Mix as the third game, up to the point of playing it: its scope and rul
 - [x] Read .factory/docs/frontend.md — the Game contract and "Adding a game"
 - [x] Read .factory/docs/ux.md
 - [x] Read .factory/docs/database.md — the save format does not change
-- [x] Check mockups/game-3.html (open in a browser)
+- [x] Check mockups/word-mix.html (open in a browser)
 
 ### Word Mix rules
 To be added to app.md in this task.
@@ -108,7 +108,7 @@ The Game contract should need no changes: `Level.detail`, `levelColors` and a fi
 **From the mockup**
 - Card: "Put the letters back in order." Details: "The letters of a word got mixed up! Tap them in the right order to put the word back together."
 - Picture background #B93A2B. Level buttons: selected #8C2519 with white text; unselected #FBE9E5 with #8C2519 text.
-- To read the export: decode the `__bundler/manifest` JSON of game-3.html, then the manifest of each nested page. The game picture is an SVG file, with its letters already drawn as paths.
+- To read the export: decode the `__bundler/manifest` JSON of word-mix.html, then the manifest of each nested page. The game picture is an SVG file, with its letters already drawn as paths.
 - The mockup's code has working rules for placing, taking back, solving and hints.
 
 **Implementation**

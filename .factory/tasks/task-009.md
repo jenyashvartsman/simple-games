@@ -9,7 +9,7 @@ Make Word Mix fully playable: tapping Letters into place, taking them back, Hint
 - [ ] Read .factory/docs/frontend.md
 - [ ] Read .factory/docs/ux.md
 - [ ] Read .factory/docs/database.md
-- [ ] Check mockups/game-3.html (open in a browser)
+- [ ] Check mockups/word-mix.html (open in a browser)
 
 ## Scope
 

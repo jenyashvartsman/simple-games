@@ -9,8 +9,8 @@ Build everything around the games: the Games Directory, Game Details and About s
 - [x] Read .factory/docs/frontend.md
 - [x] Read .factory/docs/ux.md
 - [x] Read .factory/docs/database.md
-- [x] Check mockups/Init.html (open in a browser)
-- [x] Check mockups/game-1.html (open in a browser)
+- [x] Check mockups/app-shell.html (open in a browser)
+- [x] Check mockups/block-swap.html (open in a browser)
 
 ## Scope
 

@@ -8,7 +8,7 @@ Create the look and the rules of Block Swap: ten block faces, the game picture, 
 - [x] Read .factory/docs/app.md
 - [x] Read .factory/docs/frontend.md
 - [x] Read .factory/docs/ux.md
-- [x] Check mockups/game-1.html (open in a browser)
+- [x] Check mockups/block-swap.html (open in a browser)
 
 ## Scope
 
@@ -40,7 +40,7 @@ Create the look and the rules of Block Swap: ten block faces, the game picture, 
 - [ ] Ask a child which blocks look the same
 
 ## Notes
-Red, Yellow and Blue are in the Block Swap picture; Purple is in the About picture. Both are SVG files inside the bundled mockup: decode the `__bundler/manifest` JSON of game-1.html, then the manifest of each nested page. The mockup also has working rules, but with fixed boards; v1 shuffles.
+Red, Yellow and Blue are in the Block Swap picture; Purple is in the About picture. Both are SVG files inside the bundled mockup: decode the `__bundler/manifest` JSON of block-swap.html, then the manifest of each nested page. The mockup also has working rules, but with fixed boards; v1 shuffles.
 
 **Completed 2026-12-22.** The developer approved all ten faces.
 

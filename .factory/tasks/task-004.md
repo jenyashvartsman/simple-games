@@ -9,7 +9,7 @@ Make Block Swap fully playable: the board, picking up and swapping, moves, hints
 - [x] Read .factory/docs/frontend.md
 - [x] Read .factory/docs/ux.md
 - [x] Read .factory/docs/database.md
-- [x] Check mockups/game-1.html (open in a browser)
+- [x] Check mockups/block-swap.html (open in a browser)
 
 ## Scope
 

@@ -9,7 +9,7 @@ Make Garden Maze fully playable: the dark maze, moving the mouse, Start over, th
 - [x] Read .factory/docs/frontend.md
 - [x] Read .factory/docs/ux.md
 - [x] Read .factory/docs/database.md
-- [x] Check mockups/game-2.html (open in a browser)
+- [x] Check mockups/garden-maze.html (open in a browser)
 
 ## Scope
 

@@ -35,7 +35,7 @@ Fully responsive, based on window width, not device type.
 4. **About** — for grown-ups: no ads, no sign-up, plays offline, contact email and version
 
 ### Games Directory
-- The mockups show two layouts: one large feature card (`game-1.html`) and a card grid (`Init.html`). Use the feature card while there is one game, and the grid from two games up.
+- The mockups show two layouts: one large feature card (`block-swap.html`) and a card grid (`app-shell.html`). Use the feature card while there is one game, and the grid from two games up.
 - Grid: 2 columns on phones, 3 on wide windows.
 
 ### Game Details
@@ -83,7 +83,7 @@ Fully responsive, based on window width, not device type.
 | Board padding | 10 at 3×3, down to 5 at 10×10 | 14 at 3×3, shrinking with size |
 | Gap around each block | 4 at 3×3, down to 1 at 10×10 | 6 at 3×3, shrinking with size |
 
-Read exact values for sizes in between from `mockups/game-1.html`.
+Read exact values for sizes in between from `mockups/block-swap.html`.
 
 ## Color & Typography
 
@@ -195,10 +195,10 @@ The app loads nothing from a network, so these are rare:
 - **Unexpected crash:** a friendly full-screen message with one button back to the Games Directory.
 
 ## References
-- `mockups/Init.html` — app shell with placeholder games, phone and web
-- `mockups/game-1.html` — Block Swap, phone and web, all board sizes. Wins where the two differ.
-- `mockups/game-2.html` — Garden Maze, phone and web, all levels
-- `mockups/game-3.html` — Word Mix, phone and web, all levels
+- `mockups/app-shell.html` — app shell with placeholder games, phone and web
+- `mockups/block-swap.html` — Block Swap, phone and web, all board sizes. Wins where the two differ.
+- `mockups/garden-maze.html` — Garden Maze, phone and web, all levels
+- `mockups/word-mix.html` — Word Mix, phone and web, all levels
 
 All are bundled exports: open them in a browser to view. Six of the ten block faces are missing from the export.
 

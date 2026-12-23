@@ -9,7 +9,7 @@ Add Garden Maze as the second game, up to the point of playing it: its scope and
 - [x] Read .factory/docs/frontend.md — the Game contract and "Adding a game"
 - [x] Read .factory/docs/ux.md
 - [x] Read .factory/docs/database.md — the save format does not change
-- [x] Check mockups/game-2.html (open in a browser)
+- [x] Check mockups/garden-maze.html (open in a browser)
 
 ### Garden Maze rules
 To be added to app.md in this task.
@@ -101,7 +101,7 @@ Each one is optional for a game, and Block Swap must look the same as before.
 
 **From the mockup**
 - Level buttons: 72 tall. Selected #1C6243 with white text; unselected #E6F3EA with #1C6243 text.
-- To read the export: decode the `__bundler/manifest` JSON of game-2.html, then the manifest of each nested page. The mouse, cheese and game picture are SVG files.
+- To read the export: decode the `__bundler/manifest` JSON of garden-maze.html, then the manifest of each nested page. The mouse, cheese and game picture are SVG files.
 - The mockup's code has working rules for steps, walls and what is visible.
 
 **Implementation**

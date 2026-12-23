@@ -111,10 +111,10 @@ Today these families use free games that come with ads, subscriptions, purchases
 | Persistent data or ephemeral? | Persistent, stored on the device only |
 
 ## Design Sources
-- `mockups/Init.html` — app shell: directory, details, game and About screens
-- `mockups/game-1.html` — Block Swap at all board sizes, including the solved state. Where the two differ, this one wins.
-- `mockups/game-2.html` — Garden Maze: directory, details and all levels, including the cheese found. The app differs: the cheese is hidden until it is reached, and it and the start are in random places. Phones keep two columns in the directory, although it shows one.
-- `mockups/game-3.html` — Word Mix: directory, details and all levels, including the solved state. The app differs: it has 100 Words per level, not 5, and the Words and their Mixes are random. Phones keep two columns in the directory, although it shows one.
+- `mockups/app-shell.html` — app shell: directory, details, game and About screens
+- `mockups/block-swap.html` — Block Swap at all board sizes, including the solved state. Where the two differ, this one wins.
+- `mockups/garden-maze.html` — Garden Maze: directory, details and all levels, including the cheese found. The app differs: the cheese is hidden until it is reached, and it and the start are in random places. Phones keep two columns in the directory, although it shows one.
+- `mockups/word-mix.html` — Word Mix: directory, details and all levels, including the solved state. The app differs: it has 100 Words per level, not 5, and the Words and their Mixes are random. Phones keep two columns in the directory, although it shows one.
 
 ## Open Questions
 - [x] Languages: English only in v1. More will be added later.
