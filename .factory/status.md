@@ -6,7 +6,7 @@
 Current: **EXTRACT**
 
 ## Current Task
-_None — all tasks are done_
+_None — next is Task 006_
 
 ## Factory Phase (execution)
 `INIT` → `SCAFFOLD` → `CORE` → `FEATURES` → `POLISH`
@@ -30,7 +30,8 @@ Current: **POLISH**
 
 | Task | Title | Phase |
 |------|-------|-------|
-| — | _None_ | — |
+| 006 | Garden Maze: Art and Rules | FEATURES |
+| 007 | Garden Maze: Play | FEATURES |
 
 ## Blockers
 _None_
