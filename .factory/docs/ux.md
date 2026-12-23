@@ -44,6 +44,7 @@ Fully responsive, based on window width, not device type.
 - Block Swap has 8 level buttons in 4 columns, 3×3 to 10×10. The last level picked is selected; on a first visit, the first level is.
 - **Best result:** a finished level shows a small star and its best move count under the level name. Unfinished levels show only the name. This is not in the mockups.
 - Start is the largest button on the screen.
+- **Garden Maze:** how to play is text only, because the picture already shows the mouse, the arrows and the cheese. Three level buttons in one row, 72 tall, with the size as a smaller second line: "Easy" over "5×5". A finished level shows a star and no number.
 
 ### Game (Block Swap)
 - Top bar: Stop (X) on the left, "Moves N" in the center.
@@ -54,6 +55,13 @@ Fully responsive, based on window width, not device type.
 - Solved: "You did it!", "Solved in N moves" ("1 move" for one), a large "Next: 4×4" button and a "Play again" button. After 10×10, the large button is "All games".
 - The mockup labels the second button "Play this one again". It is shortened because it deals a new shuffle.
 - No celebration effect and no sound in v1.
+
+### Game (Garden Maze)
+Built in Task 007. Until then, the screen has only the top bar.
+- Top bar: Stop (X) on the left, the level name in the center.
+- Playing: "Find the cheese" and Start over. There is no hint and no step count.
+- Arrows show the ways out that have not been visited. Visited Squares have a dot, and untried ways fade into the dark.
+- Finished: the whole Maze lights up, with "You found it!".
 
 ### Board sizing
 | | Stacked | Side by side |
@@ -81,6 +89,18 @@ Read exact values for sizes in between from `mockups/game-1.html`.
 | about | #FF9CC6 | About header, focus ring on the Game screen |
 
 There are no danger or success colors: v1 has no destructive actions, and winning uses `primary`.
+
+### Garden Maze Colors
+| Color | Value | Usage |
+|---|---|---|
+| Night | #0B2A2E | Picture and Game background |
+| Hedge | #3DB070 | Frame around the Maze, and Walls |
+| Ground | #0D3431 | Squares still in the dark |
+| Ground dot | #2B6A5C | One in each dark Square |
+| Path | #F8E2AE | Squares and Passages the child can see |
+| Visited dot | #C2410C | Squares already visited |
+| Level, selected | #1C6243, white text | Level buttons |
+| Level, unselected | #E6F3EA, #1C6243 text | Level buttons |
 
 Card picture backgrounds, for future games: #8FD3F7, #FF9CC6, #8FDDA8, #C3ACFF, #FFB27A, #FF938A.
 
@@ -129,6 +149,7 @@ Main sizes, phone / wide: page title 42 / 64, details title 42 / 68, win title 4
 
 ## Motion
 - Block swap: 220 ms ease. Pick up and fade: 150 ms ease.
+- Garden Maze: the Mouse moves one Square in 180 ms (Task 007). Its other screens use only the fade below.
 - Screens and cards: a short fade in, at most 200 ms. It must never delay a tap.
 - When the device asks for reduced motion, all of these become instant.
 
@@ -148,8 +169,9 @@ The app loads nothing from a network, so these are rare:
 ## References
 - `mockups/Init.html` — app shell with placeholder games, phone and web
 - `mockups/game-1.html` — Block Swap, phone and web, all board sizes. Wins where the two differ.
+- `mockups/game-2.html` — Garden Maze, phone and web, all levels
 
-Both are bundled exports: open them in a browser to view. Six of the ten block faces are missing from the export.
+All are bundled exports: open them in a browser to view. Six of the ten block faces are missing from the export.
 
 ## Open Questions
 - [x] Review the six new block faces once drawn. Approved 2026-12-22.

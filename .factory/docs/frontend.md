@@ -24,7 +24,7 @@ src/
 │   ├── game-details/
 │   │   ├── GameDetailsScreen.tsx
 │   │   ├── LevelPicker.tsx
-│   │   └── LevelButton.tsx               ← level name, star and best result
+│   │   └── LevelButton.tsx               ← level name, detail, star and best result
 │   ├── about/
 │   │   ├── AboutScreen.tsx
 │   │   └── AboutPicture.tsx
@@ -33,31 +33,49 @@ src/
 ├── games/
 │   ├── game.types.ts                     ← Game, Level and Result contract
 │   ├── gamesDirectory.ts                 ← ordered list of games, findGame, findLevel
-│   └── block-swap/
-│       ├── blockSwapGame.ts              ← implements the Game contract
-│       ├── blockSwapText.ts
-│       ├── blockSwapLevels.ts            ← 3×3 to 10×10
+│   ├── block-swap/
+│   │   ├── blockSwapGame.ts              ← implements the Game contract
+│   │   ├── blockSwapText.ts
+│   │   ├── blockSwapLevels.ts            ← 3×3 to 10×10
+│   │   ├── logic/                        ← pure functions, no React
+│   │   │   ├── board.types.ts
+│   │   │   ├── shuffleBoard.ts
+│   │   │   ├── swapBlocks.ts
+│   │   │   ├── areTouching.ts
+│   │   │   └── isBoardSolved.ts
+│   │   ├── state/
+│   │   │   ├── blockSwapReducer.ts
+│   │   │   └── useBlockSwapSession.ts
+│   │   └── components/
+│   │       ├── BlockSwapPlay.tsx         ← the whole play area
+│   │       ├── Board.tsx
+│   │       ├── Block.tsx                 ← what a block looks like, and how it moves
+│   │       ├── BlockButton.tsx           ← invisible button over one place on the board
+│   │       ├── BlockFace.tsx             ← picks the face for a Block Color
+│   │       ├── faces/                    ← one SVG component per Block Color
+│   │       ├── useBlockSwapLayout.ts     ← board size and spacing for the window
+│   │       ├── PlayingPanel.tsx          ← title, hint, Start over
+│   │       ├── SolvedPanel.tsx           ← result, Next, Play again
+│   │       ├── BlockSwapPicture.tsx      ← picture for the card and details
+│   │       └── BlockSwapHowToPlay.tsx    ← rows and columns example
+│   └── garden-maze/
+│       ├── gardenMazeGame.ts             ← implements the Game contract
+│       ├── gardenMazeText.ts
+│       ├── gardenMazeLevels.ts           ← Easy, Medium and Hard, with their Maze sizes
+│       ├── gardenMazeColors.ts           ← Maze colors and level button colors
 │       ├── logic/                        ← pure functions, no React
-│       │   ├── board.types.ts
-│       │   ├── shuffleBoard.ts
-│       │   ├── swapBlocks.ts
-│       │   ├── areTouching.ts
-│       │   └── isBoardSolved.ts
-│       ├── state/
-│       │   ├── blockSwapReducer.ts
-│       │   └── useBlockSwapSession.ts
+│       │   ├── maze.types.ts
+│       │   ├── growMaze.ts               ← a random Maze with no loops
+│       │   ├── findNeighbors.ts          ← touching Squares, with or without a Wall
+│       │   ├── findWaysOut.ts            ← touching Squares a Passage leads to
+│       │   ├── takeStep.ts
+│       │   └── isCheeseFound.ts
 │       └── components/
-│           ├── BlockSwapPlay.tsx         ← the whole play area
-│           ├── Board.tsx
-│           ├── Block.tsx                 ← what a block looks like, and how it moves
-│           ├── BlockButton.tsx           ← invisible button over one place on the board
-│           ├── BlockFace.tsx             ← picks the face for a Block Color
-│           ├── faces/                    ← one SVG component per Block Color
-│           ├── useBlockSwapLayout.ts     ← board size and spacing for the window
-│           ├── PlayingPanel.tsx          ← title, hint, Start over
-│           ├── SolvedPanel.tsx           ← result, Next, Play again
-│           ├── BlockSwapPicture.tsx      ← picture for the card and details
-│           └── BlockSwapHowToPlay.tsx    ← rows and columns example
+│           ├── GardenMazePlay.tsx        ← temporary until Task 007
+│           ├── Mouse.tsx                 ← shapes only, for use inside an Svg
+│           ├── Cheese.tsx                ← shapes only, for use inside an Svg
+│           ├── GardenMazePicture.tsx     ← picture for the card and details
+│           └── GardenMazeHowToPlay.tsx
 └── shared/                               ← not specific to any game
     ├── theme/
     │   ├── theme.ts                      ← copied from .factory/ux/theme.ts
@@ -108,9 +126,10 @@ Every game provides:
 | `Picture`, `pictureLabel` | Picture component and its screen-reader label |
 | `isPictureDark` | Whether the picture's background is dark, so the status bar stays readable over it |
 | `HowToPlay` | Component shown on Game Details |
-| `levels` | Ordered list; each has an `id` (such as `3x3`) and a `name` (such as `3×3`) |
+| `levels` | Ordered list; each has an `id` (such as `3x3`) and a `name` (such as `3×3`). Optional `detail`: a smaller second line, such as `5×5` under Easy |
+| `levelColors` | Optional. Selected and unselected level button colors; the app's own if left out |
 | `isBetterResult(next, best)` | Compares two results; for Block Swap, fewer moves wins |
-| `formatBestResult(result)` | Short text for the level button |
+| `formatBestResult(result)` | Optional. Short text for the level button. If left out, a finished level shows only a star |
 | `Play` | Component that plays one level |
 
 `Play` receives the level, the next level if there is one, and callbacks: `onFinish(result)`, `onNextLevel`, `onStop` and `onAllGames`. A game never navigates or saves by itself.

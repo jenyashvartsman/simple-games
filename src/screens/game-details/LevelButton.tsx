@@ -1,5 +1,6 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 
+import type { LevelColors } from '@/games/game.types';
 import { Body } from '@/shared/components/AppText';
 import { chosenState } from '@/shared/components/chosenState';
 import { StarIcon } from '@/shared/components/icons/StarIcon';
@@ -9,42 +10,70 @@ import { colors, layout, radii, spaceUnit } from '@/shared/theme/theme';
 import { useFluidSize } from '@/shared/theme/useFluidSize';
 import { useWideLayout } from '@/shared/theme/useWideLayout';
 
+const appLevelColors: LevelColors = {
+  selected: { background: colors.ink, text: colors.textOnDark },
+  unselected: { background: colors.surfaceMuted, text: colors.ink },
+};
+
 type LevelButtonProps = {
   name: string;
-  /** Missing until the level is finished. */
+  /** Smaller second line under the name. */
+  detail?: string;
+  isFinished: boolean;
+  /** Shown next to the star of a finished level, if the game has one. */
   bestResult?: string;
   isSelected: boolean;
+  levelColors?: LevelColors;
   onPress: () => void;
 };
 
-export function LevelButton({ name, bestResult, isSelected, onPress }: LevelButtonProps) {
+export function LevelButton({
+  name,
+  detail,
+  isFinished,
+  bestResult,
+  isSelected,
+  levelColors = appLevelColors,
+  onPress,
+}: LevelButtonProps) {
   const isWide = useWideLayout();
   const fluidSize = useFluidSize();
   const { focusRingStyle, focusHandlers } = useFocusRing();
-  const color = isSelected ? colors.textOnDark : colors.ink;
+  const { background, text: color } = isSelected ? levelColors.selected : levelColors.unselected;
+  const label = appText.gameDetails.level(name, detail);
   // Side by side, the buttons are at their narrowest just above the layout switch.
   const nameSize = isWide ? fluidSize(17, 0.022, 20) : 20;
 
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={
-        bestResult === undefined ? name : appText.gameDetails.finishedLevel(name, bestResult)
-      }
+      accessibilityLabel={isFinished ? appText.gameDetails.finishedLevel(label, bestResult) : label}
       {...chosenState(isSelected)}
       onPress={onPress}
       {...focusHandlers}
-      style={[styles.button, isSelected && styles.selected, focusRingStyle]}
+      style={[
+        styles.button,
+        detail !== undefined && styles.buttonWithDetail,
+        { backgroundColor: background },
+        focusRingStyle,
+      ]}
     >
       <Body weight="heavy" numberOfLines={1} style={{ fontSize: nameSize, color }}>
         {name}
       </Body>
-      {bestResult !== undefined && (
+      {detail !== undefined && (
+        <Body weight="bold" numberOfLines={1} style={[styles.detail, { color }]}>
+          {detail}
+        </Body>
+      )}
+      {isFinished && (
         <View style={styles.best}>
           <StarIcon size={15} color={color} />
-          <Body weight="heavy" numberOfLines={1} style={[styles.bestResult, { color }]}>
-            {bestResult}
-          </Body>
+          {bestResult !== undefined && (
+            <Body weight="heavy" numberOfLines={1} style={[styles.bestResult, { color }]}>
+              {bestResult}
+            </Body>
+          )}
         </View>
       )}
     </Pressable>
@@ -58,9 +87,10 @@ const styles = StyleSheet.create({
     borderRadius: radii.sm,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: colors.surfaceMuted,
   },
-  selected: { backgroundColor: colors.ink },
+  // Room for the name, the detail and a star, so finishing a level does not change the height.
+  buttonWithDetail: { minHeight: 72 },
+  detail: { fontSize: 15, lineHeight: 18 },
   best: { flexDirection: 'row', alignItems: 'center', gap: spaceUnit },
   bestResult: { fontSize: 15, lineHeight: 18 },
 });

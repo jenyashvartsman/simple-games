@@ -3,7 +3,7 @@
 This file is loaded by your AI assistant each session.
 
 ## Project
-Simple Games is a small collection of simple games for kids aged 4–10, on Android, iPhone, tablets and the web. A child opens the app and plays: no subscription, no ads, no unsafe clicks, no sign-up, no tracking, and it works offline. The youngest players cannot read, so pictures and color carry the meaning. v1 has one game, **Block Swap**, and is built so more can be added.
+Simple Games is a small collection of simple games for kids aged 4–10, on Android, iPhone, tablets and the web. A child opens the app and plays: no subscription, no ads, no unsafe clicks, no sign-up, no tracking, and it works offline. The youngest players cannot read, so pictures and color carry the meaning. v1 has two games, **Block Swap** and **Garden Maze**, and is built so more can be added.
 
 Stack: React Native + Expo (TypeScript), Expo Router, AsyncStorage. No backend.
 
@@ -31,6 +31,7 @@ Stack: React Native + Expo (TypeScript), Expo Router, AsyncStorage. No backend.
 | .factory/ux/theme.ts | Design tokens, copied into the app by Task 001 |
 | mockups/Init.html | App shell mockup with placeholder games |
 | mockups/game-1.html | Block Swap mockup, all board sizes. Wins where the two differ |
+| mockups/game-2.html | Garden Maze mockup, all levels |
 
 The mockups are large bundled exports. Open them in a browser; do not read them whole as text.
 
@@ -44,6 +45,7 @@ The mockups are large bundled exports. Open them in a browser; do not read them 
 Name code after the concepts in app.md:
 - **Shell:** Games Directory, Game, Level, Play Session, Result, Saved Progress
 - **Block Swap:** Board, Block, Block Color, Swap, Move
+- **Garden Maze:** Maze, Square, Passage, Wall, Mouse, Cheese, Step
 
 No generic names: no DataService, ItemList, handleSubmit, processData.
 Game rules live in `src/games/<game>/logic/` as pure functions, never in components or routes.

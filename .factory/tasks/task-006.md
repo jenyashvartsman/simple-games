@@ -5,11 +5,11 @@ Add Garden Maze as the second game, up to the point of playing it: its scope and
 
 ## Context
 
-- [ ] Read .factory/docs/app.md
-- [ ] Read .factory/docs/frontend.md — the Game contract and "Adding a game"
-- [ ] Read .factory/docs/ux.md
-- [ ] Read .factory/docs/database.md — the save format does not change
-- [ ] Check mockups/game-2.html (open in a browser)
+- [x] Read .factory/docs/app.md
+- [x] Read .factory/docs/frontend.md — the Game contract and "Adding a game"
+- [x] Read .factory/docs/ux.md
+- [x] Read .factory/docs/database.md — the save format does not change
+- [x] Check mockups/game-2.html (open in a browser)
 
 ### Garden Maze rules
 To be added to app.md in this task.
@@ -47,38 +47,38 @@ Each one is optional for a game, and Block Swap must look the same as before.
 ## Acceptance Criteria
 
 ### Functional (happy path)
-- [ ] The Games Directory shows Block Swap, then Garden Maze, in the existing grid: 2 columns on phones, 3 on wide windows
-- [ ] Both cards are readable and nothing is cut off at 320, 390, 700 and 1280 wide
-- [ ] Garden Maze's Game Details matches the mockup at 390 and 1280 wide: picture, text, three level buttons in one row, and green level colors
-- [ ] Level ids are `easy`, `medium` and `hard`; the game id is `garden-maze`
-- [ ] A finished level shows a star with no number, and its label says it is finished
-- [ ] Block Swap's Game Details, saved progress and best results are unchanged
-- [ ] Mouse, Cheese and the game picture match the mockup art
-- [ ] At every level size, a new Maze reaches every Square, has no loops, and differs from one time to the next
-- [ ] A Step works only through a Passage; the right edge of one row never leads to the start of the next
-- [ ] The shell contains no Garden Maze names or rules
+- [x] The Games Directory shows Block Swap, then Garden Maze, in the existing grid: 2 columns on phones, 3 on wide windows
+- [x] Both cards are readable and nothing is cut off at 320, 390, 700 and 1280 wide
+- [x] Garden Maze's Game Details matches the mockup at 390 and 1280 wide: picture, text, three level buttons in one row, and green level colors
+- [x] Level ids are `easy`, `medium` and `hard`; the game id is `garden-maze`
+- [x] A finished level shows a star with no number, and its label says it is finished
+- [x] Block Swap's Game Details, saved progress and best results are unchanged
+- [x] Mouse, Cheese and the game picture match the mockup art
+- [x] At every level size, a new Maze reaches every Square, has no loops, and differs from one time to the next
+- [x] A Step works only through a Passage; the right edge of one row never leads to the start of the next
+- [x] The shell contains no Garden Maze names or rules
 
 ### Empty state
-- [ ] Not applicable: a game always has levels. With nothing finished, the buttons show no stars
+- [x] Not applicable: a game always has levels. With nothing finished, the buttons show no stars
 
 ### Error state
-- [ ] An unknown Garden Maze level in the web address goes to the Games Directory
+- [x] An unknown Garden Maze level in the web address goes to the Games Directory
 
 ### Loading state
-- [ ] Not applicable: pictures ship inside the app
+- [x] Not applicable: pictures ship inside the app
 
 ### Animation
-- [ ] Only the existing screen fade; instant with reduced motion
+- [x] Only the existing screen fade; instant with reduced motion
 
 ### Docs
-- [ ] app.md: Garden Maze is in the domain model, core features and design sources, and out of scope reads "Any game other than Block Swap and Garden Maze"
-- [ ] ux.md: Garden Maze screens, colors and motion are added
-- [ ] frontend.md: folder tree and Game contract are up to date
+- [x] app.md: Garden Maze is in the domain model, core features and design sources, and out of scope reads "Any game other than Block Swap and Garden Maze"
+- [x] ux.md: Garden Maze screens, colors and motion are added
+- [x] frontend.md: folder tree and Game contract are up to date
 
 ### Technical
-- [ ] Type check passes
-- [ ] Build succeeds
-- [ ] Lint passes
+- [x] Type check passes
+- [x] Build succeeds
+- [x] Lint passes
 
 ## Dependencies
 - Task 005 — Offline Web and Release (done)
@@ -109,3 +109,15 @@ Each one is optional for a game, and Block Swap must look the same as before.
 - A Result must be a number. Save 1 for a finished level, so the save format and its version stay the same.
 - Check `growMaze` with a temporary script, as in Task 003. Do not add automated tests.
 - No new packages are needed.
+
+**Completed 2026-12-23.**
+
+Decisions:
+- A Square is a number, counted row by row from 0 at the top left. A Passage is a pair of Squares, lower one first.
+- Added `logic/findNeighbors.ts`, which is not in the scope table. `growMaze` and `findWaysOut` both need it, and it is the one place that stops a row from leading into the next.
+- Contract: `Level.detail`, `Game.levelColors`, and `formatBestResult` is now optional. `blockSwapGame.ts` needed no change.
+- `Mouse` and `Cheese` draw shapes only and must sit inside an `Svg`. Their view boxes are in their comments. The game picture has its own chunkier cheese, as in the mockup.
+- Shared sizes stay as they are, so a few differ slightly from the mockup: the Start button on phones is 76 tall, not 72, and level buttons have a corner radius of 18, not 20.
+- `GameFeatureCard` is no longer shown, now that there are two games. It is kept for now.
+
+The rules were checked with a temporary script on 2,000 Mazes per size. Block Swap's Game Details was compared before and after at 320, 390, 700 and 1280 wide: the screenshots are identical. Checked in Chrome only, not on Android or iPhone. `Cheese` is not on any screen until Task 007; its shapes are copied from the mockup file.

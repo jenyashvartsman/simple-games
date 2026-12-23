@@ -82,6 +82,7 @@ export function GameDetailsScreen({ game, onStart, onBack }: GameDetailsScreenPr
               selectedLevel={selectedLevel}
               bestResults={bestResults}
               formatBestResult={game.formatBestResult}
+              levelColors={game.levelColors}
               onPickLevel={(level) => rememberLastLevel(level.id)}
             />
             <PrimaryButton

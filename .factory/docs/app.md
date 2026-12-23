@@ -1,7 +1,7 @@
 # App Design — Simple Games
 
 ## Vision
-Simple Games is a small collection of simple games for kids aged 4–10, on the web, Android and iPhone. It exists because a child should be able to open an app and just play: no subscription, no ads, no unsafe clicks, no sign-up and no data tracking. Once installed, it works without internet. The first game is **Block Swap**, a color-sorting puzzle; the app is built so more games can be added later.
+Simple Games is a small collection of simple games for kids aged 4–10, on the web, Android and iPhone. It exists because a child should be able to open an app and just play: no subscription, no ads, no unsafe clicks, no sign-up and no data tracking. Once installed, it works without internet. The first game is **Block Swap**, a color-sorting puzzle. The second is **Garden Maze**, where a mouse looks for cheese in the dark. The app is built so more games can be added later.
 
 ## Target User
 **Primary: kids aged 4–10**, playing on their own on a phone, tablet or desktop. The youngest cannot read yet, so pictures, color and icons must carry the meaning, and text only supports them. They want to start playing at once and feel they succeeded.
@@ -18,7 +18,7 @@ Today these families use free games that come with ads, subscriptions, purchases
 ## Core User Journey
 1. The child opens the app and sees "Pick a game" with a large picture card per game.
 2. They tap a game and see its picture, a short how-to with a visual example, and its levels.
-3. They pick a level (for Block Swap, a board size from 3×3 to 10×10).
+3. They pick a level (for Block Swap, a board size from 3×3 to 10×10; for Garden Maze, Easy, Medium or Hard).
 4. They tap Start and the game fills the screen.
 5. They play. They can start over, or tap X to go back to the game details, at any time.
 6. They finish and see a result, such as "You did it! Solved in 4 moves".
@@ -27,9 +27,9 @@ Today these families use free games that come with ads, subscriptions, purchases
 ## Domain Model
 - The **Games Directory** lists many **Games**.
 - A **Game** has a name, picture, short description, how-to-play content and an ordered list of **Levels**.
-- A **Level** belongs to one Game. **Each Game defines its own kind of levels**: Block Swap uses board sizes, another game might use Easy / Medium / Hard. Shared code must not assume a fixed set.
+- A **Level** belongs to one Game. **Each Game defines its own kind of levels**: Block Swap uses board sizes, Garden Maze uses Easy / Medium / Hard. Shared code must not assume a fixed set.
 - A **Play Session** is one Game played at one Level. It ends in a **Result**, or is stopped early with no Result.
-- A **Result** belongs to one Play Session. Its measure depends on the Game (Block Swap counts moves; fewer is better).
+- A **Result** belongs to one Play Session. Its measure depends on the Game (Block Swap counts moves; fewer is better. Garden Maze only records that the level is finished).
 - **Saved Progress** is kept on the device per Game: the last Level picked and the best Result for each Level.
 
 ### Block Swap
@@ -42,20 +42,31 @@ Today these families use free games that come with ads, subscriptions, purchases
 - **Start over** returns the current Board to its starting arrangement. **Play again** and opening a level both create a new shuffle.
 - The Board is **solved** when every row is a single color, or every column is a single color.
 
+### Garden Maze
+- A **Maze** is an N×N grid of **Squares**. Levels: Easy 5×5, Medium 7×7, Hard 10×10.
+- A **Passage** joins two touching Squares. A **Wall** stands between touching Squares with no Passage.
+- There is exactly one route between any two Squares, with no loops, so the cheese can always be reached.
+- The **Mouse** starts in the top-left Square. The **Cheese** is in the bottom-right Square and is always visible.
+- A **Step** moves the Mouse through one Passage. It may go back the way it came. Walls block it; there is no penalty.
+- It is night: the child sees only the Squares visited so far, the Walls around them, and the ways out of them. Everything else stays dark.
+- The Maze is **finished** when the Mouse reaches the Cheese. The whole Maze then lights up.
+- Opening a level makes a new random Maze. **Start over** returns the Mouse to the start of the same Maze, and makes it dark again.
+
 ## Core Features (v1)
 1. A child can browse all games in the Games Directory.
 2. A child can view a game's details: picture, how to play and levels.
 3. A child can choose a level from the set that game defines.
 4. A child can play Block Swap at any board size from 3×3 to 10×10.
-5. A child can start a level over, or stop playing, at any time.
-6. A child sees a result after finishing and can go to the next level or play again.
-7. The app remembers the last level picked and the best result per level, on the device only.
-8. A child can see the best result for each level they have finished.
-9. A grown-up can read the About screen.
-10. The app works without internet once installed.
+5. A child can play Garden Maze at Easy, Medium and Hard, with a new maze each time.
+6. A child can start a level over, or stop playing, at any time.
+7. A child sees a result after finishing and can go to the next level or play again.
+8. The app remembers the last level picked and the best result per level, on the device only.
+9. A child can see which levels they have finished, with the best result if the game has one.
+10. A grown-up can read the About screen.
+11. The app works without internet once installed.
 
 ## Out of Scope (v1)
-- Any game other than Block Swap
+- Any game other than Block Swap and Garden Maze
 - Accounts, sign-up or profiles
 - Ads, purchases or subscriptions
 - Analytics, tracking or any data leaving the device
@@ -88,6 +99,7 @@ Today these families use free games that come with ads, subscriptions, purchases
 ## Design Sources
 - `mockups/Init.html` — app shell: directory, details, game and About screens
 - `mockups/game-1.html` — Block Swap at all board sizes, including the solved state. Where the two differ, this one wins.
+- `mockups/game-2.html` — Garden Maze: directory, details and all levels, including the cheese found. Phones keep two columns in the directory, although it shows one.
 
 ## Open Questions
 - [x] Languages: English only in v1. More will be added later.

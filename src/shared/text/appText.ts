@@ -10,7 +10,9 @@ export const appText = {
     back: 'Back to all games',
     start: 'Start',
     levels: 'Levels',
-    finishedLevel: (name: string, bestResult: string) => `${name}, best result ${bestResult}`,
+    level: (name: string, detail?: string) => (detail ? `${name}, ${detail}` : name),
+    finishedLevel: (level: string, bestResult?: string) =>
+      bestResult ? `${level}, best result ${bestResult}` : `${level}, finished`,
   },
   game: {
     stop: 'Stop playing',

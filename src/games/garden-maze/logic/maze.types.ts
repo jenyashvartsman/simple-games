@@ -1,0 +1,20 @@
+/** A Square's place in the Maze: counted row by row, starting with 0 at the top left. */
+export type Square = number;
+
+export type Direction = 'up' | 'left' | 'right' | 'down';
+
+/** Joins two touching Squares. The lower Square comes first. */
+export type Passage = readonly [Square, Square];
+
+export type Maze = {
+  /** Squares along each side. */
+  size: number;
+  /** Touching Squares with no Passage between them have a Wall. */
+  passages: readonly Passage[];
+};
+
+/** A Square next to another one, and which way it is. */
+export type Neighbor = {
+  direction: Direction;
+  square: Square;
+};

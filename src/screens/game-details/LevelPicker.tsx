@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 
-import type { Level, Result } from '@/games/game.types';
+import type { Level, LevelColors, Result } from '@/games/game.types';
 import { appText } from '@/shared/text/appText';
 import { spaceUnit } from '@/shared/theme/theme';
 
@@ -12,7 +12,8 @@ type LevelPickerProps = {
   levels: readonly Level[];
   selectedLevel: Level;
   bestResults: Readonly<Record<string, Result>>;
-  formatBestResult: (result: Result) => string;
+  formatBestResult?: (result: Result) => string;
+  levelColors?: LevelColors;
   onPickLevel: (level: Level) => void;
 };
 
@@ -21,6 +22,7 @@ export function LevelPicker({
   selectedLevel,
   bestResults,
   formatBestResult,
+  levelColors,
   onPickLevel,
 }: LevelPickerProps) {
   const columns = Math.min(levels.length, maxColumns);
@@ -38,7 +40,10 @@ export function LevelPicker({
               <LevelButton
                 key={level.id}
                 name={level.name}
-                bestResult={bestResult === undefined ? undefined : formatBestResult(bestResult)}
+                detail={level.detail}
+                isFinished={bestResult !== undefined}
+                bestResult={bestResult === undefined ? undefined : formatBestResult?.(bestResult)}
+                levelColors={levelColors}
                 isSelected={level.id === selectedLevel.id}
                 onPress={() => onPickLevel(level)}
               />
