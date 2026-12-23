@@ -131,3 +131,5 @@ Decisions:
 - As with the other games, shared sizes stay as they are, so level names are 20 px, not 25 as in the mockup, and the Start button differs by a few pixels.
 
 The rules were checked with a temporary script: 1,500 Play Sessions per level, and 400 Puzzles per level solved by Hints alone from random Answers. The slowest Hint took 8 ms on this computer; phones are slower and were not measured. The Game Details of the other three games are pixel-identical before and after at 320, 390, 700, 1100 and 1280 wide. Checked in Chrome only, using the exported web build with reduced motion on, not on Android or iPhone. "Level 1" was checked as the button's label, not with a real screen reader.
+
+Later the same day, Task 011 replaced the level numbers with names, Easy to Master, removed `buttonName`, and put the five level buttons in rows of three and two.

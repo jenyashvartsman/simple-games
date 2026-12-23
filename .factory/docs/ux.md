@@ -46,7 +46,7 @@ Fully responsive, based on window width, not device type.
 - Start is the largest button on the screen.
 - **Garden Maze:** how to play is text only, because the picture already shows the mouse, the arrows and the cheese. Three level buttons in one row, 72 tall, with the size as a smaller second line: "Easy" over "5×5". A finished level shows a star and no number.
 - **Word Mix:** how to play is text only, because the picture already shows a letter going into its place. The level buttons are as in Garden Maze, with "Easy" over "3 letters".
-- **Make the Number:** how to play is text only, and says what the selected level needs, such as "Use four numbers and three signs to make the big number at the top." Five level buttons in one row, with "1" over "+". Screen readers say "Level 1".
+- **Make the Number:** how to play is text only, and says what the selected level needs, such as "Use four numbers and three signs to make the big number at the top." Five level buttons in rows of three and two, with "Easy" over "+". The mockup has one row, numbered 1 to 5.
 
 ### Game (Block Swap)
 - Top bar: Stop (X) on the left, "Moves N" in the center.
@@ -80,12 +80,15 @@ Fully responsive, based on window width, not device type.
 
 ### Game (Make the Number)
 - Top bar as in Word Mix: Stop, the level name and the count, such as "1/5".
-- From top to bottom: "Make" and the Target, the Answer, the Numbers, the Signs, a message and a Hint button. Level 1 has no row of Signs. There is no Start over.
+- From top to bottom: "Make" and the Target, the Answer, the Numbers, the Signs, a message and a Hint button. Easy has no row of Signs. There is no Start over.
 - Places have a dashed outline: square for a Number, round for a Sign. A Number that has been used leaves a faded gap.
 - Playing: "Tap three numbers and two signs."
 - Full but wrong: the Answer shakes, with "That makes 19. Tap to change it." If working from left to right gives something else, it is "× goes first. That makes 19." A total below zero reads "less than 0".
-- Solved: the Numbers turn green, with "You made 50!" and a large "Next number" button. After the fifth Puzzle it is "Next: Level 2", or "All games" after Level 5, with a smaller "Play again" button. The mockup has only one button.
+- Solved: the Numbers turn green, with "You made 50!" and a large "Next number" button. After the fifth Puzzle it is "Next: Medium", or "All games" after Master, with a smaller "Play again" button. The mockup has only one button.
 - Stopping before the fifth Puzzle saves nothing.
+- Largest sizes, phone / wide: Target text 104 / 120; Answer Numbers 78 / 112 and Signs 44 / 60; Numbers to pick 76 with four, 64 with five or six / 96; Signs to pick 64. Phones break the Answer after the third Number, and show six Numbers in two rows.
+- Everything fits without scrolling from 320×568 and 568×320 up. On short screens "Make" moves in front of the Target, Hint moves next to the Signs, and sizes shrink. In phone landscape the Target and Answer are on the left and the rest on the right.
+- The gaps beside Numbers and Signs can be tapped too.
 
 ### Board sizing
 | | Stacked | Side by side |
@@ -210,6 +213,8 @@ Main sizes, phone / wide: page title 42 / 64, details title 42 / 68, win title 4
 - Garden Maze by keyboard: on the web, the arrow keys move the Mouse, wherever the focus is. Holding one down walks at the Mouse's normal pace. The step buttons also work with Tab and Enter: after a Step, focus goes to the way straight on, then a new way, then the way back. After the Cheese is found it goes to the Maze, just before the Next button.
 - Word Mix: Letters are buttons such as "Letter F" and "Take back F", and the count reads "Word 1 of 5". The answer is never read out before the Word is solved; after that the row reads "Your word: fox".
 - Word Mix by keyboard: after a Letter is placed, focus goes to the next Letter in the Mix, or to the one just placed when the Mix is empty. A Letter taken back keeps the focus. When the Word is solved, focus goes to the row, just before the Next button; a new Word starts at its first Letter.
+- Make the Number: buttons such as "Number 3", "plus" and "Take back times", and the count reads "Number 1 of 5". After a Puzzle is solved the Answer reads "Your answer: 5 times 9 plus 6".
+- Make the Number by keyboard: after a Number is placed, focus goes to the next Number. A Number or Sign taken back is focused where it can be picked again. When the Puzzle is solved, focus goes to the Answer, just before the Next button; a new Puzzle starts at its first Number.
 - Icon-only buttons have labels: "Back to all games", "Stop playing".
 - On the web, everything works by keyboard with a visible 4 px focus ring.
 

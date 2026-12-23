@@ -6,30 +6,32 @@ export type MakeTheNumberLevel = Level & {
   puzzleRules: PuzzleRules;
 };
 
-const puzzleLevel = (levelNumber: number, puzzleRules: PuzzleRules): MakeTheNumberLevel => ({
-  id: `level-${levelNumber}`,
-  name: makeTheNumberText.levels.level(levelNumber),
-  buttonName: `${levelNumber}`,
+const puzzleLevel = (
+  id: keyof typeof makeTheNumberText.levels,
+  puzzleRules: PuzzleRules,
+): MakeTheNumberLevel => ({
+  id,
+  name: makeTheNumberText.levels[id],
   detail: puzzleRules.signs.join(' '),
   puzzleRules,
 });
 
 export const makeTheNumberLevels: readonly [MakeTheNumberLevel, ...MakeTheNumberLevel[]] = [
-  puzzleLevel(1, {
+  puzzleLevel('easy', {
     signs: ['+'],
     numbersShown: 4,
     numbersUsed: 3,
     numberRange: { from: 1, to: 6 },
     targetRange: { from: 6, to: 15 },
   }),
-  puzzleLevel(2, {
+  puzzleLevel('medium', {
     signs: ['+', '−'],
     numbersShown: 4,
     numbersUsed: 3,
     numberRange: { from: 1, to: 12 },
     targetRange: { from: 1, to: 20 },
   }),
-  puzzleLevel(3, {
+  puzzleLevel('hard', {
     signs: ['+', '−'],
     numbersShown: 5,
     numbersUsed: 4,
@@ -37,14 +39,14 @@ export const makeTheNumberLevels: readonly [MakeTheNumberLevel, ...MakeTheNumber
     targetRange: { from: 1, to: 20 },
   }),
   // From here on, the Numbers cannot reach the Target by adding alone, so × is always needed.
-  puzzleLevel(4, {
+  puzzleLevel('expert', {
     signs: ['+', '−', '×'],
     numbersShown: 5,
     numbersUsed: 4,
     numberRange: { from: 2, to: 9 },
     targetRange: { from: 31, to: 60 },
   }),
-  puzzleLevel(5, {
+  puzzleLevel('master', {
     signs: ['+', '−', '×'],
     numbersShown: 6,
     numbersUsed: 5,

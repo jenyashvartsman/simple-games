@@ -1,23 +1,15 @@
-import { useEffect, type ComponentRef, type Ref } from 'react';
+import type { ComponentRef, Ref } from 'react';
 import { StyleSheet, View } from 'react-native';
-import Animated, {
-  useAnimatedStyle,
-  useSharedValue,
-  withSequence,
-  withTiming,
-} from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
 
 import { useFocusRing } from '@/shared/components/useFocusRing';
-import { useGameMotion } from '@/shared/motion/useGameMotion';
+import { useShake } from '@/shared/motion/useShake';
 
 import type { MixedWord } from '../logic/word.types';
 import { wordMixColors } from '../wordMixColors';
 import { wordMixText } from '../wordMixText';
 import { LetterTile } from './LetterTile';
 import type { TileLayout } from './useWordMixLayout';
-
-/** Where the row goes during one shake, in px to the side. */
-const shakeStops = [-8, 8, -8, 8, 0];
 
 type WordPlacesProps = {
   ref: Ref<ComponentRef<typeof View>>;
@@ -45,17 +37,7 @@ export function WordPlaces({
   const { yourWord, solvedWord, takeBack } = wordMixText.play;
   const { focusRingStyle, focusHandlers } = useFocusRing(true);
 
-  const { shake } = useGameMotion();
-  const shift = useSharedValue(0);
-  useEffect(() => {
-    if (!isWrong || shake === 0) {
-      shift.set(0);
-      return;
-    }
-    const duration = shake / shakeStops.length;
-    shift.set(withSequence(...shakeStops.map((stop) => withTiming(stop, { duration }))));
-  }, [isWrong, shake, shift]);
-  const shakeStyle = useAnimatedStyle(() => ({ transform: [{ translateX: shift.get() }] }));
+  const shakeStyle = useShake(isWrong);
 
   return (
     <Animated.View style={shakeStyle}>

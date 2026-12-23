@@ -17,8 +17,6 @@ const appLevelColors: LevelColors = {
 
 type LevelButtonProps = {
   name: string;
-  /** Shown instead of the name, which screen readers still say. */
-  buttonName?: string;
   /** Smaller second line under the name. */
   detail?: string;
   isFinished: boolean;
@@ -31,7 +29,6 @@ type LevelButtonProps = {
 
 export function LevelButton({
   name,
-  buttonName = name,
   detail,
   isFinished,
   bestResult,
@@ -62,7 +59,7 @@ export function LevelButton({
       ]}
     >
       <Body weight="heavy" numberOfLines={1} style={{ fontSize: nameSize, color }}>
-        {buttonName}
+        {name}
       </Body>
       {detail !== undefined && (
         <Body weight="bold" numberOfLines={1} style={[styles.detail, { color }]}>

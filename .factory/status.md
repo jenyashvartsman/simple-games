@@ -3,10 +3,10 @@
 ## Current Phase
 `BOOTSTRAP` → `FILL DOCS` → `DISCOVERY` → `SKILLS` → `TASKS` → `EXECUTE` → `EXTRACT`
 
-Current: **EXECUTE**
+Current: **EXTRACT**
 
 ## Current Task
-011 — Make the Number: Play
+_None — all tasks are done_
 
 ## Factory Phase (execution)
 `INIT` → `SCAFFOLD` → `CORE` → `FEATURES` → `POLISH`
@@ -30,15 +30,16 @@ Current: **FEATURES**
 | 008 | Word Mix: Art and Rules | 2026-12-23 |
 | 009 | Word Mix: Play | 2026-12-23 |
 | 010 | Make the Number: Art and Rules | 2026-12-23 |
+| 011 | Make the Number: Play | 2026-12-23 |
 
 ## Pending Tasks
 
 | Task | Title | Phase |
 |------|-------|-------|
-| 011 | Make the Number: Play | FEATURES |
+| _None_ | | |
 
 ## Blockers
 _None_
 
 ## Last Note
-Task 010 is done: Make the Number is in the directory with its picture, levels and rules. Its play screen is temporary until Task 011.
+Task 011 is done: all four games are playable at every level, checked on the web only. Before a store release, choose the app ids, add a contact, and try the games on a real Android phone and iPhone, including the Back button and a screen reader.

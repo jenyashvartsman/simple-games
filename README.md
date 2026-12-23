@@ -1,8 +1,8 @@
 # Simple Games
 
-A small collection of simple games for kids aged 4–10, on Android, iPhone, tablets and the web. No ads, no sign-up, no tracking, and it works offline. It has three games: Block Swap, a color-sorting puzzle; Garden Maze, where a mouse looks for cheese in the dark; and Word Mix, where the letters of a word go back in order.
+A small collection of simple games for kids aged 4–10, on Android, iPhone, tablets and the web. No ads, no sign-up, no tracking, and it works offline. It has four games: Block Swap, a color-sorting puzzle; Garden Maze, where a mouse looks for cheese in the dark; Word Mix, where the letters of a word go back in order; and Make the Number, where a child adds, subtracts and multiplies to reach a big number.
 
-All three games are playable at every level. The app is not released yet, and has been checked on the web only. See [.factory/status.md](.factory/status.md) for progress.
+All four games are playable at every level. The app is not released yet, and has been checked on the web only. See [.factory/status.md](.factory/status.md) for progress.
 
 ## Features
 
@@ -11,6 +11,7 @@ All three games are playable at every level. The app is not released yet, and ha
 - **Block Swap:** swap touching blocks until every row, or every column, is one color. Start over keeps the board; Play again deals a new one
 - **Garden Maze:** find the hidden cheese in a dark maze, at Easy, Medium or Hard. On the web, the arrow keys work too. Start over keeps the maze; Play again makes a new one
 - **Word Mix:** put the letters of 5 random words back in order, at Easy, Medium or Hard, with free hints. Play again picks new words
+- **Make the Number:** make the big number from a few numbers and signs, at five levels from Easy to Master, with free hints. Play again makes new puzzles
 - **Best results:** finished levels show a star, and the best result if the game has one
 - **About:** a page for grown-ups, with the app version and an optional contact email
 - **Saved progress:** kept on the device only. Missing or damaged data never stops play

@@ -126,7 +126,7 @@ src/
 │   └── make-the-number/
 │       ├── makeTheNumberGame.ts          ← implements the Game contract
 │       ├── makeTheNumberText.ts
-│       ├── makeTheNumberLevels.ts        ← Level 1 to 5, with their Puzzle rules
+│       ├── makeTheNumberLevels.ts        ← Easy to Master, with their Puzzle rules
 │       ├── makeTheNumberColors.ts        ← tile colors and level button colors
 │       ├── logic/                        ← pure functions, no React
 │       │   ├── puzzle.types.ts
@@ -140,8 +140,21 @@ src/
 │       │   ├── giveHint.ts
 │       │   ├── isAnswerFull.ts
 │       │   └── isPuzzleSolved.ts
+│       ├── state/
+│       │   ├── makeTheNumberReducer.ts
+│       │   └── useMakeTheNumberSession.ts
 │       └── components/
 │           ├── MakeTheNumberPlay.tsx     ← the whole play area
+│           ├── Target.tsx                ← the big number to make
+│           ├── AnswerRow.tsx             ← the Answer in one or two lines, and its shake
+│           ├── NumberTiles.tsx           ← the Numbers to pick from, with gaps for used ones
+│           ├── NumberTile.tsx            ← one Number, as a button until the Puzzle is solved
+│           ├── SignButtons.tsx           ← the Signs to pick from
+│           ├── SignButton.tsx            ← one Sign
+│           ├── useAnswerFocus.ts         ← keeps keyboard focus when a Number or Sign moves, web only
+│           ├── useMakeTheNumberLayout.ts ← sizes and spacing for the window
+│           ├── PlayingPanel.tsx          ← Signs, message, Hint
+│           ├── SolvedPanel.tsx           ← Next number, or Next and Play again
 │           ├── MakeTheNumberPicture.tsx  ← picture for the card and details
 │           └── MakeTheNumberHowToPlay.tsx
 └── shared/                               ← not specific to any game
@@ -158,6 +171,7 @@ src/
     │   └── icons/                        ← Back, Stop, Start, Star
     ├── motion/
     │   ├── FadeIn.tsx                    ← fades a screen in
+    │   ├── useShake.ts                   ← shakes a wrong answer
     │   └── useGameMotion.ts              ← durations and the reduced-motion guard
     ├── random/
     │   └── inRandomOrder.ts              ← shuffles a list
@@ -196,7 +210,7 @@ Every game provides:
 | `Picture`, `pictureLabel` | Picture component and its screen-reader label |
 | `isPictureDark` | Whether the picture's background is dark, so the status bar stays readable over it |
 | `HowToPlay` | Component shown on Game Details. Receives the selected level |
-| `levels` | Ordered list; each has an `id` (such as `3x3`) and a `name` (such as `3×3`). Optional `detail`: a smaller second line, such as `5×5` under Easy. Optional `buttonName`: a shorter name for the level button, such as `1` for Level 1 |
+| `levels` | Ordered list; each has an `id` (such as `3x3`) and a `name` (such as `3×3`). Optional `detail`: a smaller second line, such as `5×5` under Easy. |
 | `levelColors` | Optional. Selected and unselected level button colors; the app's own if left out |
 | `isBetterResult(next, best)` | Compares two results; for Block Swap, fewer moves wins |
 | `formatBestResult(result)` | Optional. Short text for the level button. If left out, a finished level shows only a star |
@@ -213,10 +227,10 @@ No changes to `screens` or `app` should be needed.
 ## State Management
 React only, no state library.
 
-- **Play Session:** `useReducer` inside the game. For Block Swap it holds the starting arrangement, the current arrangement, the picked block and the move count. Solved is computed from the board, never stored. For Garden Maze it holds the Maze and the trail of Squares the Mouse has been in. What is visible, and whether the Cheese is found, are computed. For Word Mix it holds the 5 Words with their Mixes and Places, and which one is current. Solved and wrong are computed.
+- **Play Session:** `useReducer` inside the game. For Block Swap it holds the starting arrangement, the current arrangement, the picked block and the move count. Solved is computed from the board, never stored. For Garden Maze it holds the Maze and the trail of Squares the Mouse has been in. What is visible, and whether the Cheese is found, are computed. For Word Mix it holds the 5 Words with their Mixes and Places, and which one is current. Solved and wrong are computed. Make the Number does the same with its 5 Puzzles and their Answers; what an Answer makes is also computed.
 - **Saved Progress:** one context, loaded once at startup. Updates change memory first, then write to storage.
 - **Selected level:** read directly from saved progress, so it is also right after Next. The first level if there is none.
-- `onFinish` is called exactly once per solved board, finished Maze or fifth solved Word.
+- `onFinish` is called exactly once per solved board, finished Maze, fifth solved Word or fifth solved Puzzle.
 
 ## API Layer
 None. The app makes no network requests, apart from the web version loading its own files.

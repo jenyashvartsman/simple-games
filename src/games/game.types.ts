@@ -5,8 +5,6 @@ export type Level = {
   /** Used in web addresses and saved progress. Never change it after release. */
   id: string;
   name: string;
-  /** Shorter name for the level button, such as "1" for "Level 1". */
-  buttonName?: string;
   /** Smaller second line under the name, such as the size. */
   detail?: string;
 };

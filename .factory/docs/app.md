@@ -18,7 +18,7 @@ Today these families use free games that come with ads, subscriptions, purchases
 ## Core User Journey
 1. The child opens the app and sees "Pick a game" with a large picture card per game.
 2. They tap a game and see its picture, a short how-to with a visual example, and its levels.
-3. They pick a level (for Block Swap, a board size from 3×3 to 10×10; for Garden Maze and Word Mix, Easy, Medium or Hard; for Make the Number, 1 to 5).
+3. They pick a level (for Block Swap, a board size from 3×3 to 10×10; for Garden Maze and Word Mix, Easy, Medium or Hard; Make the Number adds Expert and Master).
 4. They tap Start and the game fills the screen.
 5. They play. They can start over, or tap X to go back to the game details, at any time.
 6. They finish and see a result, such as "You did it! Solved in 4 moves".
@@ -27,7 +27,7 @@ Today these families use free games that come with ads, subscriptions, purchases
 ## Domain Model
 - The **Games Directory** lists many **Games**.
 - A **Game** has a name, picture, short description, how-to-play content and an ordered list of **Levels**.
-- A **Level** belongs to one Game. **Each Game defines its own kind of levels**: Block Swap uses board sizes, Garden Maze and Word Mix use Easy / Medium / Hard, Make the Number uses Level 1 to 5. Shared code must not assume a fixed set.
+- A **Level** belongs to one Game. **Each Game defines its own kind of levels**: Block Swap uses board sizes, Garden Maze and Word Mix use Easy / Medium / Hard, Make the Number adds Expert and Master. Shared code must not assume a fixed set.
 - A **Play Session** is one Game played at one Level. It ends in a **Result**, or is stopped early with no Result.
 - A **Result** belongs to one Play Session. Its measure depends on the Game (Block Swap counts moves; fewer is better. Garden Maze, Word Mix and Make the Number only record that the level is finished).
 - **Saved Progress** is kept on the device per Game: the last Level picked and the best Result for each Level.
@@ -72,19 +72,19 @@ Today these families use free games that come with ads, subscriptions, purchases
 
 | Level | Signs | Numbers shown | Numbers used | Numbers from | Target from |
 |---|---|---|---|---|---|
-| 1 | + | 4 | 3 | 1 to 6 | 6 to 15 |
-| 2 | + − | 4 | 3 | 1 to 12 | 1 to 20 |
-| 3 | + − | 5 | 4 | 2 to 12 | 1 to 20 |
-| 4 | + − × | 5 | 4 | 2 to 9 | 31 to 60 |
-| 5 | + − × | 6 | 5 | 2 to 9 | 36 to 60 |
+| Easy | + | 4 | 3 | 1 to 6 | 6 to 15 |
+| Medium | + − | 4 | 3 | 1 to 12 | 1 to 20 |
+| Hard | + − | 5 | 4 | 2 to 12 | 1 to 20 |
+| Expert | + − × | 5 | 4 | 2 to 9 | 31 to 60 |
+| Master | + − × | 6 | 5 | 2 to 9 | 36 to 60 |
 
 - One Number is always left over. Each Number can be used once. A Sign can be used many times.
-- Tapping a Number puts it in the first empty Place for a Number, and tapping a Sign puts it in the first empty Place for a Sign. Tapping either one in the Answer takes it back. At Level 1 the Signs are already there and stay there.
+- Tapping a Number puts it in the first empty Place for a Number, and tapping a Sign puts it in the first empty Place for a Sign. Tapping either one in the Answer takes it back. At Easy the Signs are already there and stay there.
 - × goes first, as in school: 2 + 3 × 4 makes 14.
 - The Puzzle is **solved** when every Place is full and the Answer makes the Target. Any Answer that makes it is right, not only the one the app had in mind.
 - When every Place is full but the Answer makes something else, the child is told what it makes and can change it. There is no penalty.
 - A **Hint** finds the right Answer closest to the child's, and puts right the first Place that differs. Hints are unlimited and free.
-- A Play Session is 5 Puzzles with different Targets, made at random. Every Puzzle can be solved, and its Target is never one of its Numbers. From Level 2, the Answer the app has in mind uses − and never passes through a number below 0, and at Levels 4 and 5 the Target cannot be reached without ×.
+- A Play Session is 5 Puzzles with different Targets, made at random. Every Puzzle can be solved, and its Target is never one of its Numbers. From Medium on, the Answer the app has in mind uses − and never passes through a number below 0, and at Expert and Master the Target cannot be reached without ×.
 - The level is **finished** when all 5 Puzzles are solved.
 - Opening a level and **Play again** both make new Puzzles.
 
@@ -139,7 +139,7 @@ Today these families use free games that come with ads, subscriptions, purchases
 - `mockups/block-swap.html` — Block Swap at all board sizes, including the solved state. Where the two differ, this one wins.
 - `mockups/garden-maze.html` — Garden Maze: directory, details and all levels, including the cheese found. The app differs: the cheese is hidden until it is reached, and it and the start are in random places. Phones keep two columns in the directory, although it shows one.
 - `mockups/word-mix.html` — Word Mix: directory, details and all levels, including the solved state. The app differs: it has 100 Words per level, not 5, and the Words and their Mixes are random. Phones keep two columns in the directory, although it shows one.
-- `mockups/make-the-number.html` — Make the Number: directory, details and all levels, including the wrong and solved states. The app differs: its Puzzles are random, not 5 fixed ones per level.
+- `mockups/make-the-number.html` — Make the Number: directory, details and all levels, including the wrong and solved states. The app differs: its Puzzles are random, not 5 fixed ones per level, and its levels have names, not numbers.
 
 ## Open Questions
 - [x] Languages: English only in v1. More will be added later.
