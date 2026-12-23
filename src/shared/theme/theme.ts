@@ -55,10 +55,14 @@ export const layout = {
   minTouchTarget: 56,
 } as const;
 
+/** For buttons that cannot be used yet. */
+export const notReadyOpacity = 0.45;
+
 export const durations = {
   swap: 220,
   pickUp: 150,
   mouseStep: 180,
   shake: 400,
+  reveal: 350,
   enter: 200,
 } as const;

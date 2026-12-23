@@ -1,5 +1,7 @@
 import { useEffect, useEffectEvent, useRef, type ComponentRef } from 'react';
-import { Platform, type View } from 'react-native';
+import type { View } from 'react-native';
+
+import { isUsingKeyboard } from '@/shared/components/isUsingKeyboard';
 
 import type { Puzzle, Sign } from '../logic/puzzle.types';
 
@@ -11,9 +13,6 @@ type AnswerMove =
   | { type: 'takenBack'; numberOrSign: number | Sign }
   | { type: 'newPuzzle' }
   | { type: 'other' };
-
-const isPlayingByKeyboard = () =>
-  Platform.OS === 'web' && document.activeElement?.matches(':focus-visible') === true;
 
 /**
  * Keeps keyboard focus in the game on the web, where the button just used is often gone after a
@@ -60,7 +59,7 @@ export function useAnswerFocus(puzzle: Puzzle, isSolved: boolean) {
       else pickButtons.current.delete(numberOrSign);
     },
     beforeMove: (move: AnswerMove) => {
-      lastMove.current = isPlayingByKeyboard() ? move : null;
+      lastMove.current = isUsingKeyboard() ? move : null;
     },
   };
 }

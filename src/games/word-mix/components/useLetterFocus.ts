@@ -1,5 +1,7 @@
 import { useEffect, useEffectEvent, useRef, type ComponentRef } from 'react';
-import { Platform, type View } from 'react-native';
+import type { View } from 'react-native';
+
+import { isUsingKeyboard } from '@/shared/components/isUsingKeyboard';
 
 import type { MixedWord } from '../logic/word.types';
 
@@ -11,9 +13,6 @@ type LetterMove =
   | { type: 'takenBack'; mixPosition: number }
   | { type: 'hinted' }
   | { type: 'newWord' };
-
-const isPlayingByKeyboard = () =>
-  Platform.OS === 'web' && document.activeElement?.matches(':focus-visible') === true;
 
 /**
  * Keeps keyboard focus in the game on the web, where the button just used is often gone after a
@@ -67,7 +66,7 @@ export function useLetterFocus(mixedWord: MixedWord, isSolved: boolean) {
     keepPlaceButton: (placeIndex: number, button: Button | null) =>
       keepButton(placeButtons.current, placeIndex, button),
     beforeMove: (move: LetterMove) => {
-      lastMove.current = isPlayingByKeyboard() ? move : null;
+      lastMove.current = isUsingKeyboard() ? move : null;
     },
   };
 }

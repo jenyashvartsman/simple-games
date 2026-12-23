@@ -17,7 +17,10 @@ export function keepOnMissingHalf({ x, y }: Point): Point {
   };
 }
 
-/** A new Line, or null on the left half, which is already drawn. */
+/** False on the left half, which is already drawn. */
+export const canStartLine = ({ x }: Point) => x >= middleX - startMargin;
+
+/** A new Line, or null where none can start. */
 export function startLine(point: Point): Line | null {
-  return point.x < middleX - startMargin ? null : [keepOnMissingHalf(point)];
+  return canStartLine(point) ? [keepOnMissingHalf(point)] : null;
 }

@@ -193,6 +193,7 @@ src/
 │           ├── useFinishThePictureLayout.ts ← Sheet size and spacing for the window
 │           ├── PlayingPanel.tsx          ← title, instruction, Undo, Done
 │           ├── FinishedPanel.tsx         ← Stars, Next, Draw it again or Play again
+│           ├── StarRow.tsx
 │           ├── FinishThePicturePicture.tsx ← picture for the card and details
 │           └── FinishThePictureHowToPlay.tsx
 └── shared/                               ← not specific to any game
@@ -206,6 +207,7 @@ src/
     │   ├── PrimaryButton.tsx             ← Start and Next
     │   ├── GameTopBar.tsx                ← Stop button, game status and an optional count
     │   ├── chosenState.ts                ← tells screen readers which button is chosen
+    │   ├── isUsingKeyboard.ts            ← whether focus should follow the game, web only
     │   └── icons/                        ← Back, Stop, Start, Star
     ├── motion/
     │   ├── FadeIn.tsx                    ← fades a screen in

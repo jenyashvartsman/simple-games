@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet } from 'react-native';
 
-import { colors, radii, spaceUnit } from '../theme/theme';
+import { colors, notReadyOpacity, radii, spaceUnit } from '../theme/theme';
 import { useWideLayout } from '../theme/useWideLayout';
 import { Heading } from './AppText';
 import { useFocusRing } from './useFocusRing';
@@ -11,9 +11,11 @@ type PrimaryButtonProps = {
   icon?: ReactNode;
   onPress: () => void;
   onDark?: boolean;
+  /** Fades the button while it cannot be used yet. */
+  isDisabled?: boolean;
 };
 
-export function PrimaryButton({ label, icon, onPress, onDark }: PrimaryButtonProps) {
+export function PrimaryButton({ label, icon, onPress, onDark, isDisabled }: PrimaryButtonProps) {
   const isWide = useWideLayout();
   const { focusRingStyle, focusHandlers } = useFocusRing(onDark);
 
@@ -21,9 +23,15 @@ export function PrimaryButton({ label, icon, onPress, onDark }: PrimaryButtonPro
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={label}
+      disabled={isDisabled}
       onPress={onPress}
       {...focusHandlers}
-      style={[styles.button, isWide && styles.buttonWide, focusRingStyle]}
+      style={[
+        styles.button,
+        isWide && styles.buttonWide,
+        isDisabled && styles.notReady,
+        focusRingStyle,
+      ]}
     >
       {icon}
       <Heading accessibilityRole="none" style={isWide ? styles.labelWide : styles.label}>
@@ -46,6 +54,7 @@ const styles = StyleSheet.create({
     gap: spaceUnit * 4,
   },
   buttonWide: { minHeight: 88 },
+  notReady: { opacity: notReadyOpacity },
   // Grandstander sits high in its line, so this centers it.
   label: { fontSize: 32, paddingTop: 6 },
   labelWide: { fontSize: 38, paddingTop: 6 },
