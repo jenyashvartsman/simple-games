@@ -18,3 +18,9 @@ export const gardenMazeLevels: readonly [GardenMazeLevel, ...GardenMazeLevel[]] 
   mazeSizeLevel('medium', gardenMazeText.levels.medium, 7),
   mazeSizeLevel('hard', gardenMazeText.levels.hard, 10),
 ];
+
+/** The app shell passes plain Levels around, so this looks up the size of their Maze. */
+export function findMazeSize(level: Level): number {
+  const { mazeSize } = gardenMazeLevels.find(({ id }) => id === level.id) ?? gardenMazeLevels[0];
+  return mazeSize;
+}

@@ -65,13 +65,29 @@ src/
 │       ├── gardenMazeColors.ts           ← Maze colors and level button colors
 │       ├── logic/                        ← pure functions, no React
 │       │   ├── maze.types.ts
-│       │   ├── growMaze.ts               ← a random Maze with no loops
+│       │   ├── findPlace.ts              ← row and column of a Square
+│       │   ├── growMaze.ts               ← a random Maze with no loops, and a random start
+│       │   ├── hideCheese.ts             ← a random Square, far enough from the start
 │       │   ├── findNeighbors.ts          ← touching Squares, with or without a Wall
 │       │   ├── findWaysOut.ts            ← touching Squares a Passage leads to
+│       │   ├── findTapDirection.ts       ← which way a tap on the Maze points
+│       │   ├── findVisibleMaze.ts        ← what the child can see in the dark
 │       │   ├── takeStep.ts
 │       │   └── isCheeseFound.ts
+│       ├── state/
+│       │   ├── gardenMazeReducer.ts
+│       │   └── useGardenMazeSession.ts
 │       └── components/
-│           ├── GardenMazePlay.tsx        ← temporary until Task 007
+│           ├── GardenMazePlay.tsx        ← the whole play area
+│           ├── Maze.tsx                  ← frame, taps and keyboard focus
+│           ├── Path.tsx                  ← shapes only, for use inside an Svg
+│           ├── Walls.tsx                 ← shapes only, for use inside an Svg
+│           ├── StepButton.tsx            ← covers a Square next to the Mouse, with its arrow
+│           ├── WalkingMouse.tsx          ← moves the Mouse along its trail
+│           ├── useArrowKeys.ts           ← steps with the arrow keys, web only
+│           ├── useGardenMazeLayout.ts    ← Maze size and spacing for the window
+│           ├── PlayingPanel.tsx          ← title, Start over
+│           ├── FoundPanel.tsx            ← Next, Play again
 │           ├── Mouse.tsx                 ← shapes only, for use inside an Svg
 │           ├── Cheese.tsx                ← shapes only, for use inside an Svg
 │           ├── GardenMazePicture.tsx     ← picture for the card and details
@@ -143,10 +159,10 @@ No changes to `screens` or `app` should be needed.
 ## State Management
 React only, no state library.
 
-- **Play Session:** `useReducer` inside the game. For Block Swap it holds the starting arrangement, the current arrangement, the picked block and the move count. Solved is computed from the board, never stored.
+- **Play Session:** `useReducer` inside the game. For Block Swap it holds the starting arrangement, the current arrangement, the picked block and the move count. Solved is computed from the board, never stored. For Garden Maze it holds the Maze and the trail of Squares the Mouse has been in. What is visible, and whether the Cheese is found, are computed.
 - **Saved Progress:** one context, loaded once at startup. Updates change memory first, then write to storage.
 - **Selected level:** read directly from saved progress, so it is also right after Next. The first level if there is none.
-- `onFinish` is called exactly once per solved board.
+- `onFinish` is called exactly once per solved board or finished Maze.
 
 ## API Layer
 None. The app makes no network requests, apart from the web version loading its own files.

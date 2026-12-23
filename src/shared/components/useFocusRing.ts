@@ -25,6 +25,7 @@ export function useFocusRing(onDark = false) {
   };
 
   return {
+    isRingVisible,
     focusRingStyle,
     focusHandlers: {
       onFocus: (event: FocusEvent) => setIsRingVisible(isKeyboardFocus(event)),

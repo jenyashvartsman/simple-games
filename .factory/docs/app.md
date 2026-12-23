@@ -46,11 +46,12 @@ Today these families use free games that come with ads, subscriptions, purchases
 - A **Maze** is an N×N grid of **Squares**. Levels: Easy 5×5, Medium 7×7, Hard 10×10.
 - A **Passage** joins two touching Squares. A **Wall** stands between touching Squares with no Passage.
 - There is exactly one route between any two Squares, with no loops, so the cheese can always be reached.
-- The **Mouse** starts in the top-left Square. The **Cheese** is in the bottom-right Square and is always visible.
+- The **Mouse** starts in a random Square. The **Cheese** is hidden in another random Square, at least half of the longest possible walk away, so it is never right next door.
+- The Cheese is not shown, and nothing hints at it, until the Mouse reaches it.
 - A **Step** moves the Mouse through one Passage. It may go back the way it came. Walls block it; there is no penalty.
 - It is night: the child sees only the Squares visited so far, the Walls around them, and the ways out of them. Everything else stays dark.
 - The Maze is **finished** when the Mouse reaches the Cheese. The whole Maze then lights up.
-- Opening a level makes a new random Maze. **Start over** returns the Mouse to the start of the same Maze, and makes it dark again.
+- Opening a level and **Play again** make a new random Maze, with a new start and a new place for the Cheese. **Start over** returns the Mouse to the start of the same Maze, with the Cheese in the same place, and makes it dark again.
 
 ## Core Features (v1)
 1. A child can browse all games in the Games Directory.
@@ -99,7 +100,7 @@ Today these families use free games that come with ads, subscriptions, purchases
 ## Design Sources
 - `mockups/Init.html` — app shell: directory, details, game and About screens
 - `mockups/game-1.html` — Block Swap at all board sizes, including the solved state. Where the two differ, this one wins.
-- `mockups/game-2.html` — Garden Maze: directory, details and all levels, including the cheese found. Phones keep two columns in the directory, although it shows one.
+- `mockups/game-2.html` — Garden Maze: directory, details and all levels, including the cheese found. The app differs: the cheese is hidden until it is reached, and it and the start are in random places. Phones keep two columns in the directory, although it shows one.
 
 ## Open Questions
 - [x] Languages: English only in v1. More will be added later.

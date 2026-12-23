@@ -12,3 +12,4 @@
 [2026-12-22] TASK-004 | STATUS: done | Block Swap playable from 3x3 to 10x10: board, swaps, moves, hints, Start over, win screen, best results and next level
 [2026-12-22] TASK-005 | STATUS: done | Offline installable web version, store build profiles, no Android permissions, PRIVACY.md; app ids and contact left for the developer
 [2026-12-23] TASK-006 | STATUS: done | Garden Maze art, random maze and step rules, Game Details and directory card; levels can have a second line, own colors and a star-only finish
+[2026-12-23] TASK-007 | STATUS: done | Garden Maze playable at Easy, Medium and Hard: dark maze, steps by arrow, tap or keyboard, Start over, win screen, saved star and next level

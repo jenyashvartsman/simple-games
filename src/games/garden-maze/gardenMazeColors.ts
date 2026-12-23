@@ -9,6 +9,7 @@ export const gardenMazeColors = {
   groundDot: '#2B6A5C',
   path: '#F8E2AE',
   visitedDot: '#C2410C',
+  startOverButton: '#1B5650',
 } as const;
 
 export const gardenMazeLevelColors: LevelColors = {

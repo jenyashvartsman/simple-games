@@ -58,5 +58,6 @@ export const layout = {
 export const durations = {
   swap: 220,
   pickUp: 150,
+  mouseStep: 180,
   enter: 200,
 } as const;

@@ -1,10 +1,12 @@
 import { findNeighbors } from './findNeighbors';
+import { hideCheese } from './hideCheese';
 import type { Maze, Passage, Square } from './maze.types';
 
 /**
  * Creates a random Maze with exactly one route between any two Squares.
  * It grows from the first Square into unreached ones, and backs up when it is stuck. Each Passage
  * reaches one new Square, so every Square is reached and there are no loops.
+ * The Mouse starts in a random Square, and the Cheese is in another one.
  */
 export function growMaze(size: number): Maze {
   const passages: Passage[] = [];
@@ -26,5 +28,7 @@ export function growMaze(size: number): Maze {
     trail.push(next);
   }
 
-  return { size, passages };
+  const startSquare = Math.floor(Math.random() * size * size);
+  const cheeseSquare = hideCheese({ size, passages }, startSquare);
+  return { size, passages, startSquare, cheeseSquare };
 }

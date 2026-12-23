@@ -6,7 +6,7 @@
 Current: **EXTRACT**
 
 ## Current Task
-_None — next is Task 007_
+_None — all tasks are done_
 
 ## Factory Phase (execution)
 `INIT` → `SCAFFOLD` → `CORE` → `FEATURES` → `POLISH`
@@ -26,15 +26,14 @@ Current: **FEATURES**
 | 004 | Block Swap: Play | 2026-12-22 |
 | 005 | Offline Web and Release | 2026-12-22 |
 | 006 | Garden Maze: Art and Rules | 2026-12-23 |
+| 007 | Garden Maze: Play | 2026-12-23 |
 
 ## Pending Tasks
 
-| Task | Title | Phase |
-|------|-------|-------|
-| 007 | Garden Maze: Play | FEATURES |
+_None_
 
 ## Blockers
 _None_
 
 ## Last Note
-Task 006 is done: Garden Maze has its art, maze rules, Game Details and directory card, but its play screen is a placeholder until Task 007. Before a store release, choose the app ids, add a contact, and try the app on a real Android phone and iPhone.
+Task 007 is done: Garden Maze is playable at all three levels, checked in Chrome only. Before a store release, choose the app ids, add a contact, and try both games on a real Android phone and iPhone, including the Back button and a screen reader.

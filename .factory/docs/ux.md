@@ -57,11 +57,14 @@ Fully responsive, based on window width, not device type.
 - No celebration effect and no sound in v1.
 
 ### Game (Garden Maze)
-Built in Task 007. Until then, the screen has only the top bar.
-- Top bar: Stop (X) on the left, the level name in the center.
+- Top bar: Stop (X) on the left, the level name in the center, with no background behind it.
 - Playing: "Find the cheese" and Start over. There is no hint and no step count.
 - Arrows show the ways out that have not been visited. Visited Squares have a dot, and untried ways fade into the dark.
-- Finished: the whole Maze lights up, with "You found it!".
+- A tap anywhere on the Maze steps toward that side, so small Squares are easy to hit. A tap toward a Wall, or on the Mouse, does nothing.
+- Visited Squares have no arrow, but can be tapped when the Mouse is next to them.
+- The Cheese is hidden until the Mouse reaches it. The way to it has an arrow and a label like any other. Once found, it is shown in front of the Mouse. In the mockup it is always visible.
+- Finished: the whole Maze lights up, with "You found it!", a large "Next: Medium" button and a "Play again" button. After Hard, the large button is "All games". The mockup has only one button.
+- The Maze uses the board width below. Its hedge frame has padding 16 and corner radius 30, or 26 and 44 on wide windows at least 700 tall.
 
 ### Board sizing
 | | Stacked | Side by side |
@@ -99,6 +102,7 @@ There are no danger or success colors: v1 has no destructive actions, and winnin
 | Ground dot | #2B6A5C | One in each dark Square |
 | Path | #F8E2AE | Squares and Passages the child can see |
 | Visited dot | #C2410C | Squares already visited |
+| Start over | #1B5650 | Start over button |
 | Level, selected | #1C6243, white text | Level buttons |
 | Level, unselected | #E6F3EA, #1C6243 text | Level buttons |
 
@@ -149,13 +153,15 @@ Main sizes, phone / wide: page title 42 / 64, details title 42 / 68, win title 4
 
 ## Motion
 - Block swap: 220 ms ease. Pick up and fade: 150 ms ease.
-- Garden Maze: the Mouse moves one Square in 180 ms (Task 007). Its other screens use only the fade below.
+- Garden Maze: the Mouse moves one Square in 180 ms, always along its path, also when the child taps quickly. Start over puts it back at once. Its other screens use only the fade below.
 - Screens and cards: a short fade in, at most 200 ms. It must never delay a tap.
 - When the device asks for reduced motion, all of these become instant.
 
 ## Accessibility
 - Every block has a label such as "Red, row 1, column 2" and reports whether it is picked.
 - Hint and win messages are announced to screen readers.
+- Garden Maze: ways out are buttons such as "Step right" and "Step left, already visited". The dark part of the Maze and the hidden Cheese are never described.
+- Garden Maze by keyboard: on the web, the arrow keys move the Mouse, wherever the focus is. Holding one down walks at the Mouse's normal pace. The step buttons also work with Tab and Enter: after a Step, focus goes to the way straight on, then a new way, then the way back. After the Cheese is found it goes to the Maze, just before the Next button.
 - Icon-only buttons have labels: "Back to all games", "Stop playing".
 - On the web, everything works by keyboard with a visible 4 px focus ring.
 

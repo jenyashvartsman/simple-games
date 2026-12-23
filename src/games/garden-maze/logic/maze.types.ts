@@ -6,11 +6,17 @@ export type Direction = 'up' | 'left' | 'right' | 'down';
 /** Joins two touching Squares. The lower Square comes first. */
 export type Passage = readonly [Square, Square];
 
+/** Stands between two touching Squares. The lower Square comes first. */
+export type Wall = readonly [Square, Square];
+
 export type Maze = {
   /** Squares along each side. */
   size: number;
   /** Touching Squares with no Passage between them have a Wall. */
   passages: readonly Passage[];
+  /** Where the Mouse starts. */
+  startSquare: Square;
+  cheeseSquare: Square;
 };
 
 /** A Square next to another one, and which way it is. */
