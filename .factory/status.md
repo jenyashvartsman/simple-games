@@ -6,7 +6,7 @@
 Current: **EXECUTE**
 
 ## Current Task
-010 — Make the Number: Art and Rules
+011 — Make the Number: Play
 
 ## Factory Phase (execution)
 `INIT` → `SCAFFOLD` → `CORE` → `FEATURES` → `POLISH`
@@ -29,16 +29,16 @@ Current: **FEATURES**
 | 007 | Garden Maze: Play | 2026-12-23 |
 | 008 | Word Mix: Art and Rules | 2026-12-23 |
 | 009 | Word Mix: Play | 2026-12-23 |
+| 010 | Make the Number: Art and Rules | 2026-12-23 |
 
 ## Pending Tasks
 
 | Task | Title | Phase |
 |------|-------|-------|
-| 010 | Make the Number: Art and Rules | FEATURES |
 | 011 | Make the Number: Play | FEATURES |
 
 ## Blockers
 _None_
 
 ## Last Note
-Task 009 is done: all three games are playable at every level, checked on the web only. Before a store release, choose the app ids, add a contact, and try the games on a real Android phone and iPhone, including the Back button and a screen reader.
+Task 010 is done: Make the Number is in the directory with its picture, levels and rules. Its play screen is temporary until Task 011.

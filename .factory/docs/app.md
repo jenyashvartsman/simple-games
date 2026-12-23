@@ -1,10 +1,10 @@
 # App Design — Simple Games
 
 ## Vision
-Simple Games is a small collection of simple games for kids aged 4–10, on the web, Android and iPhone. It exists because a child should be able to open an app and just play: no subscription, no ads, no unsafe clicks, no sign-up and no data tracking. Once installed, it works without internet. The first game is **Block Swap**, a color-sorting puzzle. The second is **Garden Maze**, where a mouse looks for cheese in the dark. The third is **Word Mix**, where a child puts the letters of a word back in order. The app is built so more games can be added later.
+Simple Games is a small collection of simple games for kids aged 4–10, on the web, Android and iPhone. It exists because a child should be able to open an app and just play: no subscription, no ads, no unsafe clicks, no sign-up and no data tracking. Once installed, it works without internet. The first game is **Block Swap**, a color-sorting puzzle. The second is **Garden Maze**, where a mouse looks for cheese in the dark. The third is **Word Mix**, where a child puts the letters of a word back in order. The fourth is **Make the Number**, where a child adds, subtracts and multiplies to reach a big number. The app is built so more games can be added later.
 
 ## Target User
-**Primary: kids aged 4–10**, playing on their own on a phone, tablet or desktop. The youngest cannot read yet, so pictures, color and icons must carry the meaning, and text only supports them. Word Mix is the exception: it suits children who are starting to read, and its Hint keeps others from getting stuck. They want to start playing at once and feel they succeeded.
+**Primary: kids aged 4–10**, playing on their own on a phone, tablet or desktop. The youngest cannot read yet, so pictures, color and icons must carry the meaning, and text only supports them. There are two exceptions. Word Mix suits children who are starting to read, and Make the Number suits children who can add. Their Hints keep others from getting stuck. They want to start playing at once and feel they succeeded.
 
 **Secondary: the grown-ups who install it.** They want something they can hand to a child without supervising every tap. The About screen is written for them.
 
@@ -18,7 +18,7 @@ Today these families use free games that come with ads, subscriptions, purchases
 ## Core User Journey
 1. The child opens the app and sees "Pick a game" with a large picture card per game.
 2. They tap a game and see its picture, a short how-to with a visual example, and its levels.
-3. They pick a level (for Block Swap, a board size from 3×3 to 10×10; for Garden Maze and Word Mix, Easy, Medium or Hard).
+3. They pick a level (for Block Swap, a board size from 3×3 to 10×10; for Garden Maze and Word Mix, Easy, Medium or Hard; for Make the Number, 1 to 5).
 4. They tap Start and the game fills the screen.
 5. They play. They can start over, or tap X to go back to the game details, at any time.
 6. They finish and see a result, such as "You did it! Solved in 4 moves".
@@ -27,9 +27,9 @@ Today these families use free games that come with ads, subscriptions, purchases
 ## Domain Model
 - The **Games Directory** lists many **Games**.
 - A **Game** has a name, picture, short description, how-to-play content and an ordered list of **Levels**.
-- A **Level** belongs to one Game. **Each Game defines its own kind of levels**: Block Swap uses board sizes, Garden Maze and Word Mix use Easy / Medium / Hard. Shared code must not assume a fixed set.
+- A **Level** belongs to one Game. **Each Game defines its own kind of levels**: Block Swap uses board sizes, Garden Maze and Word Mix use Easy / Medium / Hard, Make the Number uses Level 1 to 5. Shared code must not assume a fixed set.
 - A **Play Session** is one Game played at one Level. It ends in a **Result**, or is stopped early with no Result.
-- A **Result** belongs to one Play Session. Its measure depends on the Game (Block Swap counts moves; fewer is better. Garden Maze and Word Mix only record that the level is finished).
+- A **Result** belongs to one Play Session. Its measure depends on the Game (Block Swap counts moves; fewer is better. Garden Maze, Word Mix and Make the Number only record that the level is finished).
 - **Saved Progress** is kept on the device per Game: the last Level picked and the best Result for each Level.
 
 ### Block Swap
@@ -65,6 +65,29 @@ Today these families use free games that come with ads, subscriptions, purchases
 - The level is **finished** when all 5 Words are solved.
 - Opening a level and **Play again** both pick new Words.
 
+### Make the Number
+- A **Puzzle** has a **Target**, the big number to make, and a few **Numbers** to make it from. All the Numbers in a Puzzle are different.
+- The **Answer** is a row of **Places**: a Number, a **Sign**, a Number and so on. The Signs are +, − and ×.
+- There are five levels:
+
+| Level | Signs | Numbers shown | Numbers used | Numbers from | Target from |
+|---|---|---|---|---|---|
+| 1 | + | 4 | 3 | 1 to 6 | 6 to 15 |
+| 2 | + − | 4 | 3 | 1 to 12 | 1 to 20 |
+| 3 | + − | 5 | 4 | 2 to 12 | 1 to 20 |
+| 4 | + − × | 5 | 4 | 2 to 9 | 31 to 60 |
+| 5 | + − × | 6 | 5 | 2 to 9 | 36 to 60 |
+
+- One Number is always left over. Each Number can be used once. A Sign can be used many times.
+- Tapping a Number puts it in the first empty Place for a Number, and tapping a Sign puts it in the first empty Place for a Sign. Tapping either one in the Answer takes it back. At Level 1 the Signs are already there and stay there.
+- × goes first, as in school: 2 + 3 × 4 makes 14.
+- The Puzzle is **solved** when every Place is full and the Answer makes the Target. Any Answer that makes it is right, not only the one the app had in mind.
+- When every Place is full but the Answer makes something else, the child is told what it makes and can change it. There is no penalty.
+- A **Hint** finds the right Answer closest to the child's, and puts right the first Place that differs. Hints are unlimited and free.
+- A Play Session is 5 Puzzles with different Targets, made at random. Every Puzzle can be solved, and its Target is never one of its Numbers. From Level 2, the Answer the app has in mind uses − and never passes through a number below 0, and at Levels 4 and 5 the Target cannot be reached without ×.
+- The level is **finished** when all 5 Puzzles are solved.
+- Opening a level and **Play again** both make new Puzzles.
+
 ## Core Features (v1)
 1. A child can browse all games in the Games Directory.
 2. A child can view a game's details: picture, how to play and levels.
@@ -72,15 +95,16 @@ Today these families use free games that come with ads, subscriptions, purchases
 4. A child can play Block Swap at any board size from 3×3 to 10×10.
 5. A child can play Garden Maze at Easy, Medium and Hard, with a new maze each time.
 6. A child can play Word Mix at Easy, Medium and Hard, with 5 random words each time and free hints.
-7. A child can stop playing at any time, and can start a Block Swap or Garden Maze level over.
-8. A child sees a result after finishing and can go to the next level or play again.
-9. The app remembers the last level picked and the best result per level, on the device only.
-10. A child can see which levels they have finished, with the best result if the game has one.
-11. A grown-up can read the About screen.
-12. The app works without internet once installed.
+7. A child can play Make the Number at five levels, with 5 random puzzles each time and free hints.
+8. A child can stop playing at any time, and can start a Block Swap or Garden Maze level over.
+9. A child sees a result after finishing and can go to the next level or play again.
+10. The app remembers the last level picked and the best result per level, on the device only.
+11. A child can see which levels they have finished, with the best result if the game has one.
+12. A grown-up can read the About screen.
+13. The app works without internet once installed.
 
 ## Out of Scope (v1)
-- Any game other than Block Swap, Garden Maze and Word Mix
+- Any game other than Block Swap, Garden Maze, Word Mix and Make the Number
 - Accounts, sign-up or profiles
 - Ads, purchases or subscriptions
 - Analytics, tracking or any data leaving the device
@@ -115,6 +139,7 @@ Today these families use free games that come with ads, subscriptions, purchases
 - `mockups/block-swap.html` — Block Swap at all board sizes, including the solved state. Where the two differ, this one wins.
 - `mockups/garden-maze.html` — Garden Maze: directory, details and all levels, including the cheese found. The app differs: the cheese is hidden until it is reached, and it and the start are in random places. Phones keep two columns in the directory, although it shows one.
 - `mockups/word-mix.html` — Word Mix: directory, details and all levels, including the solved state. The app differs: it has 100 Words per level, not 5, and the Words and their Mixes are random. Phones keep two columns in the directory, although it shows one.
+- `mockups/make-the-number.html` — Make the Number: directory, details and all levels, including the wrong and solved states. The app differs: its Puzzles are random, not 5 fixed ones per level.
 
 ## Open Questions
 - [x] Languages: English only in v1. More will be added later.

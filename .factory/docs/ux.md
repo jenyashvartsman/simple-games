@@ -36,7 +36,7 @@ Fully responsive, based on window width, not device type.
 
 ### Games Directory
 - The mockups show two layouts: one large feature card (`block-swap.html`) and a card grid (`app-shell.html`). Use the feature card while there is one game, and the grid from two games up.
-- Grid: 2 columns on phones, 3 on wide windows.
+- Grid: 2 columns on phones, 3 on wide windows, 4 from 1100 wide.
 
 ### Game Details
 - Back button at the top left, over the picture.
@@ -46,6 +46,7 @@ Fully responsive, based on window width, not device type.
 - Start is the largest button on the screen.
 - **Garden Maze:** how to play is text only, because the picture already shows the mouse, the arrows and the cheese. Three level buttons in one row, 72 tall, with the size as a smaller second line: "Easy" over "5×5". A finished level shows a star and no number.
 - **Word Mix:** how to play is text only, because the picture already shows a letter going into its place. The level buttons are as in Garden Maze, with "Easy" over "3 letters".
+- **Make the Number:** how to play is text only, and says what the selected level needs, such as "Use four numbers and three signs to make the big number at the top." Five level buttons in one row, with "1" over "+". Screen readers say "Level 1".
 
 ### Game (Block Swap)
 - Top bar: Stop (X) on the left, "Moves N" in the center.
@@ -76,6 +77,15 @@ Fully responsive, based on window width, not device type.
 - Largest tiles on phones: 104 with 3 Letters, 64 with 5, 46 with 7, with a gap of 6. On wide windows: 140, 116 and 96, with a gap of 12. They shrink to fit narrow or short screens, where the space between the rows shrinks too.
 - One centered column at every width, not side by side. The gap beside a Letter can be tapped too.
 - Stopping before the fifth Word saves nothing. The next visit starts at word 1 with new Words.
+
+### Game (Make the Number)
+- Top bar as in Word Mix: Stop, the level name and the count, such as "1/5".
+- From top to bottom: "Make" and the Target, the Answer, the Numbers, the Signs, a message and a Hint button. Level 1 has no row of Signs. There is no Start over.
+- Places have a dashed outline: square for a Number, round for a Sign. A Number that has been used leaves a faded gap.
+- Playing: "Tap three numbers and two signs."
+- Full but wrong: the Answer shakes, with "That makes 19. Tap to change it." If working from left to right gives something else, it is "× goes first. That makes 19." A total below zero reads "less than 0".
+- Solved: the Numbers turn green, with "You made 50!" and a large "Next number" button. After the fifth Puzzle it is "Next: Level 2", or "All games" after Level 5, with a smaller "Play again" button. The mockup has only one button.
+- Stopping before the fifth Puzzle saves nothing.
 
 ### Board sizing
 | | Stacked | Side by side |
@@ -128,6 +138,18 @@ There are no danger or success colors: v1 has no destructive actions, and winnin
 | Level, selected | #8C2519, white text | Level buttons |
 | Level, unselected | #FBE9E5, #8C2519 text | Level buttons |
 
+### Make the Number Colors
+| Color | Value | Usage |
+|---|---|---|
+| Background | #1D5FA8 | Picture and Game background |
+| Place | #123F75 | Empty Places, faded gaps, Hint button |
+| Place outline | #9DC1E8 | Dashed outline of an empty Place |
+| Number tile | #FFFFFF, #C3D5EA edge | Numbers, in ink |
+| Solved tile | #8FE3AE, #3FA766 edge | Numbers of a solved Puzzle |
+| Sign | #FFC1DB | Signs, in ink |
+| Level, selected | #123F75, white text | Level buttons |
+| Level, unselected | #E5EEF8, #123F75 text | Level buttons |
+
 Card picture backgrounds, for future games: #8FD3F7, #FF9CC6, #8FDDA8, #C3ACFF, #FFB27A, #FF938A.
 
 ### Block Colors
@@ -177,6 +199,7 @@ Main sizes, phone / wide: page title 42 / 64, details title 42 / 68, win title 4
 - Block swap: 220 ms ease. Pick up and fade: 150 ms ease.
 - Garden Maze: the Mouse moves one Square in 180 ms, always along its path, also when the child taps quickly. Start over puts it back at once. Its other screens use only the fade below.
 - Word Mix: the row of Places shakes for 400 ms when the Word is wrong. Letters move at once. Its other screens use only the fade below.
+- Make the Number: the Answer shakes for 400 ms when it is wrong. Numbers and Signs move at once. Its other screens use only the fade below.
 - Screens and cards: a short fade in, at most 200 ms. It must never delay a tap.
 - When the device asks for reduced motion, all of these become instant.
 
@@ -202,6 +225,7 @@ The app loads nothing from a network, so these are rare:
 - `mockups/block-swap.html` — Block Swap, phone and web, all board sizes. Wins where the two differ.
 - `mockups/garden-maze.html` — Garden Maze, phone and web, all levels
 - `mockups/word-mix.html` — Word Mix, phone and web, all levels
+- `mockups/make-the-number.html` — Make the Number, phone and web, all levels
 
 All are bundled exports: open them in a browser to view. Six of the ten block faces are missing from the export.
 

@@ -1,4 +1,4 @@
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import type { Game } from '@/games/game.types';
@@ -20,6 +20,7 @@ type GamesDirectoryScreenProps = {
 };
 
 export function GamesDirectoryScreen({ games, onPickGame, onAbout }: GamesDirectoryScreenProps) {
+  const { width } = useWindowDimensions();
   const isWide = useWideLayout();
   const fluidSize = useFluidSize();
   const insets = useSafeAreaInsets();
@@ -27,7 +28,8 @@ export function GamesDirectoryScreen({ games, onPickGame, onAbout }: GamesDirect
 
   const sidePadding = fluidSize(16, 0.04, 56);
   const gridGap = isWide ? fluidSize(12, 0.02, 28) : 14;
-  const columns = isWide ? 3 : 2;
+  const wideColumns = width >= layout.fourCardsMinWidth ? 4 : 3;
+  const columns = isWide ? wideColumns : 2;
   const rows = Array.from({ length: Math.ceil(games.length / columns) }, (_, row) =>
     games.slice(row * columns, (row + 1) * columns),
   );

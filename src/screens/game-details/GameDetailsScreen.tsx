@@ -76,7 +76,7 @@ export function GameDetailsScreen({ game, onStart, onBack }: GameDetailsScreenPr
             <Heading style={[styles.name, isWide && { fontSize: fluidSize(40, 0.05, 68) }]}>
               {game.name}
             </Heading>
-            <HowToPlay />
+            <HowToPlay level={selectedLevel} />
             <LevelPicker
               levels={game.levels}
               selectedLevel={selectedLevel}

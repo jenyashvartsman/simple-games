@@ -6,7 +6,9 @@ import { spaceUnit } from '@/shared/theme/theme';
 
 import { LevelButton } from './LevelButton';
 
-const maxColumns = 4;
+/** Up to this many levels share one row. More are split into rows of `columnsInRows`. */
+const maxInOneRow = 5;
+const columnsInRows = 4;
 
 type LevelPickerProps = {
   levels: readonly Level[];
@@ -25,7 +27,7 @@ export function LevelPicker({
   levelColors,
   onPickLevel,
 }: LevelPickerProps) {
-  const columns = Math.min(levels.length, maxColumns);
+  const columns = levels.length <= maxInOneRow ? levels.length : columnsInRows;
   const rows = Array.from({ length: Math.ceil(levels.length / columns) }, (_, row) =>
     levels.slice(row * columns, (row + 1) * columns),
   );
@@ -40,6 +42,7 @@ export function LevelPicker({
               <LevelButton
                 key={level.id}
                 name={level.name}
+                buttonName={level.buttonName}
                 detail={level.detail}
                 isFinished={bestResult !== undefined}
                 bestResult={bestResult === undefined ? undefined : formatBestResult?.(bestResult)}

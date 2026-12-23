@@ -1,10 +1,16 @@
 import { blockSwapGame } from './block-swap/blockSwapGame';
 import type { Game, Level } from './game.types';
 import { gardenMazeGame } from './garden-maze/gardenMazeGame';
+import { makeTheNumberGame } from './make-the-number/makeTheNumberGame';
 import { wordMixGame } from './word-mix/wordMixGame';
 
 /** All games, in the order the Games Directory shows them. */
-export const gamesDirectory: readonly Game[] = [blockSwapGame, gardenMazeGame, wordMixGame];
+export const gamesDirectory: readonly Game[] = [
+  blockSwapGame,
+  gardenMazeGame,
+  wordMixGame,
+  makeTheNumberGame,
+];
 
 export function findGame(gameId: string): Game | undefined {
   return gamesDirectory.find((game) => game.id === gameId);

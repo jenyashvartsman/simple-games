@@ -1,4 +1,5 @@
-import { inRandomOrder } from './inRandomOrder';
+import { inRandomOrder } from '@/shared/random/inRandomOrder';
+
 import type { MixedWord, Word } from './word.types';
 
 /** Mixes up the Letters of a Word, with every Place empty. The Mix never spells the Word. */

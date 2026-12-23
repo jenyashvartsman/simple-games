@@ -92,38 +92,58 @@ src/
 │   │       ├── Cheese.tsx                ← shapes only, for use inside an Svg
 │   │       ├── GardenMazePicture.tsx     ← picture for the card and details
 │   │       └── GardenMazeHowToPlay.tsx
-│   └── word-mix/
-│       ├── wordMixGame.ts                ← implements the Game contract
-│       ├── wordMixText.ts
-│       ├── wordMixLevels.ts              ← Easy, Medium and Hard, with their Word Lists
-│       ├── wordMixColors.ts              ← tile colors and level button colors
-│       ├── words/                        ← 100 Words per level
-│       │   ├── easyWords.ts
-│       │   ├── mediumWords.ts
-│       │   └── hardWords.ts
+│   ├── word-mix/
+│   │   ├── wordMixGame.ts                ← implements the Game contract
+│   │   ├── wordMixText.ts
+│   │   ├── wordMixLevels.ts              ← Easy, Medium and Hard, with their Word Lists
+│   │   ├── wordMixColors.ts              ← tile colors and level button colors
+│   │   ├── words/                        ← 100 Words per level
+│   │   │   ├── easyWords.ts
+│   │   │   ├── mediumWords.ts
+│   │   │   └── hardWords.ts
+│   │   ├── logic/                        ← pure functions, no React
+│   │   │   ├── word.types.ts
+│   │   │   ├── pickWords.ts              ← 5 different random Words
+│   │   │   ├── mixLetters.ts             ← a random Mix, with every Place empty
+│   │   │   ├── placeLetter.ts
+│   │   │   ├── takeBackLetter.ts
+│   │   │   ├── giveHint.ts
+│   │   │   └── isWordSolved.ts
+│   │   ├── state/
+│   │   │   ├── wordMixReducer.ts
+│   │   │   └── useWordMixSession.ts
+│   │   └── components/
+│   │       ├── WordMixPlay.tsx           ← the whole play area
+│   │       ├── WordPlaces.tsx            ← the row of Places, and its shake
+│   │       ├── LetterMix.tsx             ← the mixed-up Letters, with gaps for used ones
+│   │       ├── LetterTile.tsx            ← one Letter, as a button until the Word is solved
+│   │       ├── useLetterFocus.ts         ← keeps keyboard focus when a Letter moves, web only
+│   │       ├── useWordMixLayout.ts       ← tile size and spacing for the window
+│   │       ├── PlayingPanel.tsx          ← message, Hint
+│   │       ├── SolvedPanel.tsx           ← Next word, or Next and Play again
+│   │       ├── WordMixPicture.tsx        ← picture for the card and details
+│   │       └── WordMixHowToPlay.tsx
+│   └── make-the-number/
+│       ├── makeTheNumberGame.ts          ← implements the Game contract
+│       ├── makeTheNumberText.ts
+│       ├── makeTheNumberLevels.ts        ← Level 1 to 5, with their Puzzle rules
+│       ├── makeTheNumberColors.ts        ← tile colors and level button colors
 │       ├── logic/                        ← pure functions, no React
-│       │   ├── word.types.ts
-│       │   ├── inRandomOrder.ts
-│       │   ├── pickWords.ts              ← 5 different random Words
-│       │   ├── mixLetters.ts             ← a random Mix, with every Place empty
-│       │   ├── placeLetter.ts
-│       │   ├── takeBackLetter.ts
+│       │   ├── puzzle.types.ts
+│       │   ├── makePuzzle.ts             ← one random Puzzle that can be solved
+│       │   ├── pickPuzzles.ts            ← 5 Puzzles with different Targets
+│       │   ├── workOut.ts                ← what an Answer makes, with × first
+│       │   ├── workLeftToRight.ts        ← what it makes without that rule
+│       │   ├── placeNumber.ts
+│       │   ├── placeSign.ts
+│       │   ├── takeBack.ts               ← takes back a Number or a Sign
 │       │   ├── giveHint.ts
-│       │   └── isWordSolved.ts
-│       ├── state/
-│       │   ├── wordMixReducer.ts
-│       │   └── useWordMixSession.ts
+│       │   ├── isAnswerFull.ts
+│       │   └── isPuzzleSolved.ts
 │       └── components/
-│           ├── WordMixPlay.tsx           ← the whole play area
-│           ├── WordPlaces.tsx            ← the row of Places, and its shake
-│           ├── LetterMix.tsx             ← the mixed-up Letters, with gaps for used ones
-│           ├── LetterTile.tsx            ← one Letter, as a button until the Word is solved
-│           ├── useLetterFocus.ts         ← keeps keyboard focus when a Letter moves, web only
-│           ├── useWordMixLayout.ts       ← tile size and spacing for the window
-│           ├── PlayingPanel.tsx          ← message, Hint
-│           ├── SolvedPanel.tsx           ← Next word, or Next and Play again
-│           ├── WordMixPicture.tsx        ← picture for the card and details
-│           └── WordMixHowToPlay.tsx
+│           ├── MakeTheNumberPlay.tsx     ← the whole play area
+│           ├── MakeTheNumberPicture.tsx  ← picture for the card and details
+│           └── MakeTheNumberHowToPlay.tsx
 └── shared/                               ← not specific to any game
     ├── theme/
     │   ├── theme.ts                      ← copied from .factory/ux/theme.ts
@@ -139,6 +159,8 @@ src/
     ├── motion/
     │   ├── FadeIn.tsx                    ← fades a screen in
     │   └── useGameMotion.ts              ← durations and the reduced-motion guard
+    ├── random/
+    │   └── inRandomOrder.ts              ← shuffles a list
     ├── offline/
     │   └── keepWebAppOffline.ts          ← registers the service worker, web only
     ├── saved-progress/
@@ -173,8 +195,8 @@ Every game provides:
 | `name`, `shortDescription` | Text for the card and details |
 | `Picture`, `pictureLabel` | Picture component and its screen-reader label |
 | `isPictureDark` | Whether the picture's background is dark, so the status bar stays readable over it |
-| `HowToPlay` | Component shown on Game Details |
-| `levels` | Ordered list; each has an `id` (such as `3x3`) and a `name` (such as `3×3`). Optional `detail`: a smaller second line, such as `5×5` under Easy |
+| `HowToPlay` | Component shown on Game Details. Receives the selected level |
+| `levels` | Ordered list; each has an `id` (such as `3x3`) and a `name` (such as `3×3`). Optional `detail`: a smaller second line, such as `5×5` under Easy. Optional `buttonName`: a shorter name for the level button, such as `1` for Level 1 |
 | `levelColors` | Optional. Selected and unselected level button colors; the app's own if left out |
 | `isBetterResult(next, best)` | Compares two results; for Block Swap, fewer moves wins |
 | `formatBestResult(result)` | Optional. Short text for the level button. If left out, a finished level shows only a star |

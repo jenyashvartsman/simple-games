@@ -1,4 +1,5 @@
-import { inRandomOrder } from './inRandomOrder';
+import { inRandomOrder } from '@/shared/random/inRandomOrder';
+
 import type { Word } from './word.types';
 
 const wordsPerSession = 5;

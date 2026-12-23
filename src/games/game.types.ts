@@ -5,6 +5,8 @@ export type Level = {
   /** Used in web addresses and saved progress. Never change it after release. */
   id: string;
   name: string;
+  /** Shorter name for the level button, such as "1" for "Level 1". */
+  buttonName?: string;
   /** Smaller second line under the name, such as the size. */
   detail?: string;
 };
@@ -17,6 +19,11 @@ export type LevelColors = {
 
 /** How well a finished Play Session went. The Game decides what the number means. */
 export type Result = number;
+
+export type HowToPlayProps = {
+  /** The level selected in Game Details. */
+  level: Level;
+};
 
 export type PlayProps = {
   level: Level;
@@ -40,7 +47,7 @@ export type Game = {
   pictureLabel: string;
   /** Keeps the status bar readable where the picture is behind it. */
   isPictureDark: boolean;
-  HowToPlay: ComponentType;
+  HowToPlay: ComponentType<HowToPlayProps>;
   /** In play order, with at least one level. */
   levels: readonly [Level, ...Level[]];
   /** Leave out to use the app's own colors. */
