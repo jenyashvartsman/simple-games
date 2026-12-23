@@ -6,7 +6,7 @@
 Current: **EXECUTE**
 
 ## Current Task
-_None — next is Task 008_
+_None — next is Task 009_
 
 ## Factory Phase (execution)
 `INIT` → `SCAFFOLD` → `CORE` → `FEATURES` → `POLISH`
@@ -27,16 +27,16 @@ Current: **FEATURES**
 | 005 | Offline Web and Release | 2026-12-22 |
 | 006 | Garden Maze: Art and Rules | 2026-12-23 |
 | 007 | Garden Maze: Play | 2026-12-23 |
+| 008 | Word Mix: Art and Rules | 2026-12-23 |
 
 ## Pending Tasks
 
 | Task | Title | Phase |
 |------|-------|-------|
-| 008 | Word Mix: Art and Rules | FEATURES |
 | 009 | Word Mix: Play | FEATURES |
 
 ## Blockers
 _None_
 
 ## Last Note
-Task 007 is done: Garden Maze is playable at all three levels, checked in Chrome only. Before a store release, choose the app ids, add a contact, and try both games on a real Android phone and iPhone, including the Back button and a screen reader.
+Task 008 is done: Word Mix has its card, Game Details, words and rules, but Start opens an empty screen until Task 009. Before a store release, choose the app ids, add a contact, and try the games on a real Android phone and iPhone, including the Back button and a screen reader.

@@ -58,40 +58,62 @@ src/
 │   │       ├── SolvedPanel.tsx           ← result, Next, Play again
 │   │       ├── BlockSwapPicture.tsx      ← picture for the card and details
 │   │       └── BlockSwapHowToPlay.tsx    ← rows and columns example
-│   └── garden-maze/
-│       ├── gardenMazeGame.ts             ← implements the Game contract
-│       ├── gardenMazeText.ts
-│       ├── gardenMazeLevels.ts           ← Easy, Medium and Hard, with their Maze sizes
-│       ├── gardenMazeColors.ts           ← Maze colors and level button colors
+│   ├── garden-maze/
+│   │   ├── gardenMazeGame.ts             ← implements the Game contract
+│   │   ├── gardenMazeText.ts
+│   │   ├── gardenMazeLevels.ts           ← Easy, Medium and Hard, with their Maze sizes
+│   │   ├── gardenMazeColors.ts           ← Maze colors and level button colors
+│   │   ├── logic/                        ← pure functions, no React
+│   │   │   ├── maze.types.ts
+│   │   │   ├── findPlace.ts              ← row and column of a Square
+│   │   │   ├── growMaze.ts               ← a random Maze with no loops, and a random start
+│   │   │   ├── hideCheese.ts             ← a random Square, far enough from the start
+│   │   │   ├── findNeighbors.ts          ← touching Squares, with or without a Wall
+│   │   │   ├── findWaysOut.ts            ← touching Squares a Passage leads to
+│   │   │   ├── findTapDirection.ts       ← which way a tap on the Maze points
+│   │   │   ├── findVisibleMaze.ts        ← what the child can see in the dark
+│   │   │   ├── takeStep.ts
+│   │   │   └── isCheeseFound.ts
+│   │   ├── state/
+│   │   │   ├── gardenMazeReducer.ts
+│   │   │   └── useGardenMazeSession.ts
+│   │   └── components/
+│   │       ├── GardenMazePlay.tsx        ← the whole play area
+│   │       ├── Maze.tsx                  ← frame, taps and keyboard focus
+│   │       ├── Path.tsx                  ← shapes only, for use inside an Svg
+│   │       ├── Walls.tsx                 ← shapes only, for use inside an Svg
+│   │       ├── StepButton.tsx            ← covers a Square next to the Mouse, with its arrow
+│   │       ├── WalkingMouse.tsx          ← moves the Mouse along its trail
+│   │       ├── useArrowKeys.ts           ← steps with the arrow keys, web only
+│   │       ├── useGardenMazeLayout.ts    ← Maze size and spacing for the window
+│   │       ├── PlayingPanel.tsx          ← title, Start over
+│   │       ├── FoundPanel.tsx            ← Next, Play again
+│   │       ├── Mouse.tsx                 ← shapes only, for use inside an Svg
+│   │       ├── Cheese.tsx                ← shapes only, for use inside an Svg
+│   │       ├── GardenMazePicture.tsx     ← picture for the card and details
+│   │       └── GardenMazeHowToPlay.tsx
+│   └── word-mix/
+│       ├── wordMixGame.ts                ← implements the Game contract
+│       ├── wordMixText.ts
+│       ├── wordMixLevels.ts              ← Easy, Medium and Hard, with their Word Lists
+│       ├── wordMixColors.ts              ← tile colors and level button colors
+│       ├── words/                        ← 100 Words per level
+│       │   ├── easyWords.ts
+│       │   ├── mediumWords.ts
+│       │   └── hardWords.ts
 │       ├── logic/                        ← pure functions, no React
-│       │   ├── maze.types.ts
-│       │   ├── findPlace.ts              ← row and column of a Square
-│       │   ├── growMaze.ts               ← a random Maze with no loops, and a random start
-│       │   ├── hideCheese.ts             ← a random Square, far enough from the start
-│       │   ├── findNeighbors.ts          ← touching Squares, with or without a Wall
-│       │   ├── findWaysOut.ts            ← touching Squares a Passage leads to
-│       │   ├── findTapDirection.ts       ← which way a tap on the Maze points
-│       │   ├── findVisibleMaze.ts        ← what the child can see in the dark
-│       │   ├── takeStep.ts
-│       │   └── isCheeseFound.ts
-│       ├── state/
-│       │   ├── gardenMazeReducer.ts
-│       │   └── useGardenMazeSession.ts
+│       │   ├── word.types.ts
+│       │   ├── inRandomOrder.ts
+│       │   ├── pickWords.ts              ← 5 different random Words
+│       │   ├── mixLetters.ts             ← a random Mix, with every Place empty
+│       │   ├── placeLetter.ts
+│       │   ├── takeBackLetter.ts
+│       │   ├── giveHint.ts
+│       │   └── isWordSolved.ts
 │       └── components/
-│           ├── GardenMazePlay.tsx        ← the whole play area
-│           ├── Maze.tsx                  ← frame, taps and keyboard focus
-│           ├── Path.tsx                  ← shapes only, for use inside an Svg
-│           ├── Walls.tsx                 ← shapes only, for use inside an Svg
-│           ├── StepButton.tsx            ← covers a Square next to the Mouse, with its arrow
-│           ├── WalkingMouse.tsx          ← moves the Mouse along its trail
-│           ├── useArrowKeys.ts           ← steps with the arrow keys, web only
-│           ├── useGardenMazeLayout.ts    ← Maze size and spacing for the window
-│           ├── PlayingPanel.tsx          ← title, Start over
-│           ├── FoundPanel.tsx            ← Next, Play again
-│           ├── Mouse.tsx                 ← shapes only, for use inside an Svg
-│           ├── Cheese.tsx                ← shapes only, for use inside an Svg
-│           ├── GardenMazePicture.tsx     ← picture for the card and details
-│           └── GardenMazeHowToPlay.tsx
+│           ├── WordMixPlay.tsx           ← temporary until Task 009
+│           ├── WordMixPicture.tsx        ← picture for the card and details
+│           └── WordMixHowToPlay.tsx
 └── shared/                               ← not specific to any game
     ├── theme/
     │   ├── theme.ts                      ← copied from .factory/ux/theme.ts

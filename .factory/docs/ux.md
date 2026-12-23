@@ -45,6 +45,7 @@ Fully responsive, based on window width, not device type.
 - **Best result:** a finished level shows a small star and its best move count under the level name. Unfinished levels show only the name. This is not in the mockups.
 - Start is the largest button on the screen.
 - **Garden Maze:** how to play is text only, because the picture already shows the mouse, the arrows and the cheese. Three level buttons in one row, 72 tall, with the size as a smaller second line: "Easy" over "5×5". A finished level shows a star and no number.
+- **Word Mix:** how to play is text only, because the picture already shows a letter going into its place. The level buttons are as in Garden Maze, with "Easy" over "3 letters".
 
 ### Game (Block Swap)
 - Top bar: Stop (X) on the left, "Moves N" in the center.
@@ -65,6 +66,14 @@ Fully responsive, based on window width, not device type.
 - The Cheese is hidden until the Mouse reaches it. The way to it has an arrow and a label like any other. Once found, it is shown in front of the Mouse. In the mockup it is always visible.
 - Finished: the whole Maze lights up, with "You found it!", a large "Next: Medium" button and a "Play again" button. After Hard, the large button is "All games". The mockup has only one button.
 - The Maze uses the board width below. Its hedge frame has padding 16 and corner radius 30, or 26 and 44 on wide windows at least 700 tall.
+
+### Game (Word Mix)
+- Top bar: Stop (X) on the left, the level name in the center with no background behind it, and the word count on the right, such as "1/5".
+- Two rows of square Letter tiles: the Places on top, the Mix below. An empty Place has a dashed outline. A Letter that has been used leaves a faded gap in the Mix.
+- Playing: "Tap the letters in order." and a Hint button. There is no picture clue and no Start over.
+- All Places full but wrong: the row of Places shakes, with "Not quite! Tap a letter to take it back."
+- Solved: the tiles turn green, with "You got it!" and a large "Next word" button. After the fifth Word it is "Next: Medium", or "All games" after Hard, with a smaller "Play again" button. The mockup has only one button.
+- Largest tiles on phones: 104 with 3 Letters, 64 with 5, 46 with 7, with a gap of 6. They shrink to fit narrow screens.
 
 ### Board sizing
 | | Stacked | Side by side |
@@ -105,6 +114,17 @@ There are no danger or success colors: v1 has no destructive actions, and winnin
 | Start over | #1B5650 | Start over button |
 | Level, selected | #1C6243, white text | Level buttons |
 | Level, unselected | #E6F3EA, #1C6243 text | Level buttons |
+
+### Word Mix Colors
+| Color | Value | Usage |
+|---|---|---|
+| Background | #B93A2B | Picture and Game background |
+| Place | #8C2519 | Empty Places, faded gaps in the Mix, Hint button |
+| Place outline | #E9A79C | Dashed outline of an empty Place |
+| Letter tile | #FFF4DC, #E0C692 edge | Letters, in ink |
+| Solved tile | #8FE3AE, #3FA766 edge | Letters of a solved Word |
+| Level, selected | #8C2519, white text | Level buttons |
+| Level, unselected | #FBE9E5, #8C2519 text | Level buttons |
 
 Card picture backgrounds, for future games: #8FD3F7, #FF9CC6, #8FDDA8, #C3ACFF, #FFB27A, #FF938A.
 
@@ -154,6 +174,7 @@ Main sizes, phone / wide: page title 42 / 64, details title 42 / 68, win title 4
 ## Motion
 - Block swap: 220 ms ease. Pick up and fade: 150 ms ease.
 - Garden Maze: the Mouse moves one Square in 180 ms, always along its path, also when the child taps quickly. Start over puts it back at once. Its other screens use only the fade below.
+- Word Mix: the row of Places shakes for 400 ms when the Word is wrong. Letters move at once. Its other screens use only the fade below.
 - Screens and cards: a short fade in, at most 200 ms. It must never delay a tap.
 - When the device asks for reduced motion, all of these become instant.
 
@@ -162,6 +183,7 @@ Main sizes, phone / wide: page title 42 / 64, details title 42 / 68, win title 4
 - Hint and win messages are announced to screen readers.
 - Garden Maze: ways out are buttons such as "Step right" and "Step left, already visited". The dark part of the Maze and the hidden Cheese are never described.
 - Garden Maze by keyboard: on the web, the arrow keys move the Mouse, wherever the focus is. Holding one down walks at the Mouse's normal pace. The step buttons also work with Tab and Enter: after a Step, focus goes to the way straight on, then a new way, then the way back. After the Cheese is found it goes to the Maze, just before the Next button.
+- Word Mix: Letters are buttons such as "Letter F" and "Take back F", and the count reads "Word 1 of 5". The answer is never read out before the Word is solved.
 - Icon-only buttons have labels: "Back to all games", "Stop playing".
 - On the web, everything works by keyboard with a visible 4 px focus ring.
 
@@ -176,6 +198,7 @@ The app loads nothing from a network, so these are rare:
 - `mockups/Init.html` — app shell with placeholder games, phone and web
 - `mockups/game-1.html` — Block Swap, phone and web, all board sizes. Wins where the two differ.
 - `mockups/game-2.html` — Garden Maze, phone and web, all levels
+- `mockups/game-3.html` — Word Mix, phone and web, all levels
 
 All are bundled exports: open them in a browser to view. Six of the ten block faces are missing from the export.
 

@@ -5,11 +5,11 @@ Add Word Mix as the third game, up to the point of playing it: its scope and rul
 
 ## Context
 
-- [ ] Read .factory/docs/app.md
-- [ ] Read .factory/docs/frontend.md — the Game contract and "Adding a game"
-- [ ] Read .factory/docs/ux.md
-- [ ] Read .factory/docs/database.md — the save format does not change
-- [ ] Check mockups/game-3.html (open in a browser)
+- [x] Read .factory/docs/app.md
+- [x] Read .factory/docs/frontend.md — the Game contract and "Adding a game"
+- [x] Read .factory/docs/ux.md
+- [x] Read .factory/docs/database.md — the save format does not change
+- [x] Check mockups/game-3.html (open in a browser)
 
 ### Word Mix rules
 To be added to app.md in this task.
@@ -42,48 +42,48 @@ The Game contract should need no changes: `Level.detail`, `levelColors` and a fi
 ## Acceptance Criteria
 
 ### Functional (happy path)
-- [ ] The Games Directory shows Block Swap, Garden Maze, then Word Mix, in the existing grid: 2 columns on phones, 3 on wide windows
-- [ ] All three cards are readable and nothing is cut off at 320, 390, 700 and 1280 wide
-- [ ] Word Mix's Game Details matches the mockup at 390 and 1280 wide: picture, text, three level buttons in one row ("Easy" over "3 letters"), and red level colors
-- [ ] Level ids are `easy`, `medium` and `hard`; the game id is `word-mix`
-- [ ] The game picture matches the mockup art
-- [ ] The other two games look and work the same as before
-- [ ] The shell contains no Word Mix names or rules
+- [x] The Games Directory shows Block Swap, Garden Maze, then Word Mix, in the existing grid: 2 columns on phones, 3 on wide windows
+- [x] All three cards are readable and nothing is cut off at 320, 390, 700 and 1280 wide
+- [x] Word Mix's Game Details matches the mockup at 390 and 1280 wide: picture, text, three level buttons in one row ("Easy" over "3 letters"), and red level colors
+- [x] Level ids are `easy`, `medium` and `hard`; the game id is `word-mix`
+- [x] The game picture matches the mockup art
+- [x] The other two games look and work the same as before
+- [x] The shell contains no Word Mix names or rules
 
 ### Word Lists
-- [ ] Each level has exactly 100 different Words, all A–Z capitals, of exactly 3, 5 and 7 letters
-- [ ] The 15 mockup words are included
-- [ ] Every Word is one a child knows, in American spelling: no names, brands, or rude, scary or violent words
-- [ ] No Word's letters also spell another common word (such as CAT and ACT), so a correct answer is never called wrong
+- [x] Each level has exactly 100 different Words, all A–Z capitals, of exactly 3, 5 and 7 letters
+- [x] The 15 mockup words are included
+- [x] Every Word is one a child knows, in American spelling: no names, brands, or rude, scary or violent words
+- [x] No Word's letters also spell another common word (such as CAT and ACT), so a correct answer is never called wrong
 
 ### Rules
-- [ ] A Play Session has 5 different Words, and they vary from one time to the next
-- [ ] A Mix has exactly the Letters of its Word and never spells it
-- [ ] Repeated Letters work in either order
-- [ ] From any arrangement, repeated Hints solve the Word
+- [x] A Play Session has 5 different Words, and they vary from one time to the next
+- [x] A Mix has exactly the Letters of its Word and never spells it
+- [x] Repeated Letters work in either order
+- [x] From any arrangement, repeated Hints solve the Word
 
 ### Empty state
-- [ ] Not applicable: a level always has Words. With nothing finished, the buttons show no stars
+- [x] Not applicable: a level always has Words. With nothing finished, the buttons show no stars
 
 ### Error state
-- [ ] An unknown Word Mix level in the web address goes to the Games Directory
+- [x] An unknown Word Mix level in the web address goes to the Games Directory
 
 ### Loading state
-- [ ] Not applicable: pictures and Word Lists ship inside the app
+- [x] Not applicable: pictures and Word Lists ship inside the app
 
 ### Animation
-- [ ] Only the existing screen fade; instant with reduced motion
+- [x] Only the existing screen fade; instant with reduced motion
 
 ### Docs
-- [ ] app.md: Word Mix is in the vision, domain model, core features and design sources, and out of scope reads "Any game other than Block Swap, Garden Maze and Word Mix"
-- [ ] app.md: says that Word Mix suits children who are starting to read, and that Hint keeps others from getting stuck
-- [ ] ux.md: Word Mix screens, colors and motion are added
-- [ ] frontend.md: folder tree is up to date
+- [x] app.md: Word Mix is in the vision, domain model, core features and design sources, and out of scope reads "Any game other than Block Swap, Garden Maze and Word Mix"
+- [x] app.md: says that Word Mix suits children who are starting to read, and that Hint keeps others from getting stuck
+- [x] ux.md: Word Mix screens, colors and motion are added
+- [x] frontend.md: folder tree is up to date
 
 ### Technical
-- [ ] Type check passes
-- [ ] Build succeeds
-- [ ] Lint passes
+- [x] Type check passes
+- [x] Build succeeds
+- [x] Lint passes
 
 ## Dependencies
 - Task 007 — Garden Maze: Play (done)
@@ -116,3 +116,16 @@ The Game contract should need no changes: `Level.detail`, `levelColors` and a fi
 - Save 1 for a finished level, as in Garden Maze, so the save format and its version stay the same.
 - Check the Word Lists and rules with a temporary script. Do not add automated tests.
 - No new packages are needed.
+
+**Completed 2026-12-23.**
+
+Decisions:
+- A Place holds the position of a Letter in the Mix, not the Letter itself, so the two As of PANDA can be told apart. `mixLetters` returns the Word, its Mix and its empty Places together, ready to play.
+- Added `logic/inRandomOrder.ts`, which is not in the scope table. `pickWords` and `mixLetters` both need it.
+- The shell and the Game contract needed no change.
+- CLAUDE.md no longer lists each game, at the developer's request. It points to app.md, so a new game does not change it.
+- As in Garden Maze, shared sizes stay as they are, so the Start button and level buttons differ from the mockup by a few pixels.
+
+Word Lists: compared with the spell-checker dictionary on this computer. All 300 Words are in it. Seven first choices were replaced because of another word with the same Letters, such as SHELL (HELLS) and VAN (NAV). The matches that are left are rare words, abbreviations or slang, such as CAMEL (MACLE), MAT (ATM) and BIG (GIB). Whether a word is common, and right for a child, is a judgment: please read the lists.
+
+The rules were checked with a temporary script: 5,000 Play Sessions per level, and 100 random arrangements of every Word, each solved by Hints alone. The Game Details of the other two games are pixel-identical before and after at 320, 390, 700 and 1280 wide, and both open for play. Checked in Chrome only, with reduced motion on, not on Android or iPhone. No animation was added, so the existing fade was not watched again.
