@@ -3,10 +3,10 @@
 ## Current Phase
 `BOOTSTRAP` → `FILL DOCS` → `DISCOVERY` → `SKILLS` → `TASKS` → `EXECUTE` → `EXTRACT`
 
-Current: **EXTRACT**
+Current: **EXECUTE**
 
 ## Current Task
-_None — all tasks are done_
+**012** — Finish the Picture: Art and Rules
 
 ## Factory Phase (execution)
 `INIT` → `SCAFFOLD` → `CORE` → `FEATURES` → `POLISH`
@@ -36,7 +36,8 @@ Current: **FEATURES**
 
 | Task | Title | Phase |
 |------|-------|-------|
-| _None_ | | |
+| 012 | Finish the Picture: Art and Rules | FEATURES |
+| 013 | Finish the Picture: Play | FEATURES |
 
 ## Blockers
 _None_
