@@ -59,5 +59,6 @@ export const durations = {
   swap: 220,
   pickUp: 150,
   mouseStep: 180,
+  shake: 400,
   enter: 200,
 } as const;

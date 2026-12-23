@@ -3,10 +3,10 @@
 ## Current Phase
 `BOOTSTRAP` → `FILL DOCS` → `DISCOVERY` → `SKILLS` → `TASKS` → `EXECUTE` → `EXTRACT`
 
-Current: **EXECUTE**
+Current: **EXTRACT**
 
 ## Current Task
-_None — next is Task 009_
+_None — all tasks are done_
 
 ## Factory Phase (execution)
 `INIT` → `SCAFFOLD` → `CORE` → `FEATURES` → `POLISH`
@@ -28,15 +28,16 @@ Current: **FEATURES**
 | 006 | Garden Maze: Art and Rules | 2026-12-23 |
 | 007 | Garden Maze: Play | 2026-12-23 |
 | 008 | Word Mix: Art and Rules | 2026-12-23 |
+| 009 | Word Mix: Play | 2026-12-23 |
 
 ## Pending Tasks
 
 | Task | Title | Phase |
 |------|-------|-------|
-| 009 | Word Mix: Play | FEATURES |
+| _None_ | | |
 
 ## Blockers
 _None_
 
 ## Last Note
-Task 008 is done: Word Mix has its card, Game Details, words and rules, but Start opens an empty screen until Task 009. Before a store release, choose the app ids, add a contact, and try the games on a real Android phone and iPhone, including the Back button and a screen reader.
+Task 009 is done: all three games are playable at every level, checked on the web only. Before a store release, choose the app ids, add a contact, and try the games on a real Android phone and iPhone, including the Back button and a screen reader.

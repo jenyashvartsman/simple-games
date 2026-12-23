@@ -73,7 +73,9 @@ Fully responsive, based on window width, not device type.
 - Playing: "Tap the letters in order." and a Hint button. There is no picture clue and no Start over.
 - All Places full but wrong: the row of Places shakes, with "Not quite! Tap a letter to take it back."
 - Solved: the tiles turn green, with "You got it!" and a large "Next word" button. After the fifth Word it is "Next: Medium", or "All games" after Hard, with a smaller "Play again" button. The mockup has only one button.
-- Largest tiles on phones: 104 with 3 Letters, 64 with 5, 46 with 7, with a gap of 6. They shrink to fit narrow screens.
+- Largest tiles on phones: 104 with 3 Letters, 64 with 5, 46 with 7, with a gap of 6. On wide windows: 140, 116 and 96, with a gap of 12. They shrink to fit narrow or short screens, where the space between the rows shrinks too.
+- One centered column at every width, not side by side. The gap beside a Letter can be tapped too.
+- Stopping before the fifth Word saves nothing. The next visit starts at word 1 with new Words.
 
 ### Board sizing
 | | Stacked | Side by side |
@@ -183,7 +185,8 @@ Main sizes, phone / wide: page title 42 / 64, details title 42 / 68, win title 4
 - Hint and win messages are announced to screen readers.
 - Garden Maze: ways out are buttons such as "Step right" and "Step left, already visited". The dark part of the Maze and the hidden Cheese are never described.
 - Garden Maze by keyboard: on the web, the arrow keys move the Mouse, wherever the focus is. Holding one down walks at the Mouse's normal pace. The step buttons also work with Tab and Enter: after a Step, focus goes to the way straight on, then a new way, then the way back. After the Cheese is found it goes to the Maze, just before the Next button.
-- Word Mix: Letters are buttons such as "Letter F" and "Take back F", and the count reads "Word 1 of 5". The answer is never read out before the Word is solved.
+- Word Mix: Letters are buttons such as "Letter F" and "Take back F", and the count reads "Word 1 of 5". The answer is never read out before the Word is solved; after that the row reads "Your word: fox".
+- Word Mix by keyboard: after a Letter is placed, focus goes to the next Letter in the Mix, or to the one just placed when the Mix is empty. A Letter taken back keeps the focus. When the Word is solved, focus goes to the row, just before the Next button; a new Word starts at its first Letter.
 - Icon-only buttons have labels: "Back to all games", "Stop playing".
 - On the web, everything works by keyboard with a visible 4 px focus ring.
 

@@ -110,8 +110,18 @@ src/
 │       │   ├── takeBackLetter.ts
 │       │   ├── giveHint.ts
 │       │   └── isWordSolved.ts
+│       ├── state/
+│       │   ├── wordMixReducer.ts
+│       │   └── useWordMixSession.ts
 │       └── components/
-│           ├── WordMixPlay.tsx           ← temporary until Task 009
+│           ├── WordMixPlay.tsx           ← the whole play area
+│           ├── WordPlaces.tsx            ← the row of Places, and its shake
+│           ├── LetterMix.tsx             ← the mixed-up Letters, with gaps for used ones
+│           ├── LetterTile.tsx            ← one Letter, as a button until the Word is solved
+│           ├── useLetterFocus.ts         ← keeps keyboard focus when a Letter moves, web only
+│           ├── useWordMixLayout.ts       ← tile size and spacing for the window
+│           ├── PlayingPanel.tsx          ← message, Hint
+│           ├── SolvedPanel.tsx           ← Next word, or Next and Play again
 │           ├── WordMixPicture.tsx        ← picture for the card and details
 │           └── WordMixHowToPlay.tsx
 └── shared/                               ← not specific to any game
@@ -123,7 +133,7 @@ src/
     │   ├── AppText.tsx                   ← Heading and Body text
     │   ├── RoundIconButton.tsx           ← Back and Stop
     │   ├── PrimaryButton.tsx             ← Start and Next
-    │   ├── GameTopBar.tsx                ← Stop button and game status
+    │   ├── GameTopBar.tsx                ← Stop button, game status and an optional count
     │   ├── chosenState.ts                ← tells screen readers which button is chosen
     │   └── icons/                        ← Back, Stop, Start, Star
     ├── motion/
@@ -181,10 +191,10 @@ No changes to `screens` or `app` should be needed.
 ## State Management
 React only, no state library.
 
-- **Play Session:** `useReducer` inside the game. For Block Swap it holds the starting arrangement, the current arrangement, the picked block and the move count. Solved is computed from the board, never stored. For Garden Maze it holds the Maze and the trail of Squares the Mouse has been in. What is visible, and whether the Cheese is found, are computed.
+- **Play Session:** `useReducer` inside the game. For Block Swap it holds the starting arrangement, the current arrangement, the picked block and the move count. Solved is computed from the board, never stored. For Garden Maze it holds the Maze and the trail of Squares the Mouse has been in. What is visible, and whether the Cheese is found, are computed. For Word Mix it holds the 5 Words with their Mixes and Places, and which one is current. Solved and wrong are computed.
 - **Saved Progress:** one context, loaded once at startup. Updates change memory first, then write to storage.
 - **Selected level:** read directly from saved progress, so it is also right after Next. The first level if there is none.
-- `onFinish` is called exactly once per solved board or finished Maze.
+- `onFinish` is called exactly once per solved board, finished Maze or fifth solved Word.
 
 ## API Layer
 None. The app makes no network requests, apart from the web version loading its own files.

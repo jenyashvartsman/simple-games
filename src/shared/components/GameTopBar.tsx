@@ -11,10 +11,12 @@ type GameTopBarProps = {
   status: string;
   /** Shows the status as a title, with no background behind it. */
   isPlain?: boolean;
+  /** Short count on the right, such as "1/5", and how screen readers say it. */
+  count?: { text: string; label: string };
   onStop: () => void;
 };
 
-export function GameTopBar({ status, isPlain, onStop }: GameTopBarProps) {
+export function GameTopBar({ status, isPlain, count, onStop }: GameTopBarProps) {
   return (
     <View style={styles.bar}>
       <RoundIconButton label={appText.game.stop} icon={<StopIcon />} onPress={onStop} onDark />
@@ -27,7 +29,15 @@ export function GameTopBar({ status, isPlain, onStop }: GameTopBarProps) {
           {status}
         </Heading>
       </View>
-      <View style={styles.balance} />
+      <View style={styles.balance}>
+        {count && (
+          <View accessible role="img" aria-label={count.label}>
+            <Heading accessibilityRole="none" weight="bold" style={styles.count}>
+              {count.text}
+            </Heading>
+          </View>
+        )}
+      </View>
     </View>
   );
 }
@@ -49,4 +59,5 @@ const styles = StyleSheet.create({
   statusTitle: { fontSize: 26, paddingTop: 5, color: colors.textOnDark },
   // As wide as the Stop button, so the status stays centered.
   balance: { width: layout.minTouchTarget },
+  count: { fontSize: 24, paddingTop: 5, color: colors.textOnDark, textAlign: 'center' },
 });

@@ -8,6 +8,8 @@ export const wordMixColors = {
   placeOutline: '#E9A79C',
   letterTile: '#FFF4DC',
   letterTileEdge: '#E0C692',
+  solvedTile: '#8FE3AE',
+  solvedTileEdge: '#3FA766',
 } as const;
 
 export const wordMixLevelColors: LevelColors = {

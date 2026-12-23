@@ -22,3 +22,9 @@ export const wordMixLevels: readonly [WordMixLevel, ...WordMixLevel[]] = [
   wordListLevel('medium', wordMixText.levels.medium, mediumWords),
   wordListLevel('hard', wordMixText.levels.hard, hardWords),
 ];
+
+/** The app shell passes plain Levels around, so this looks up their Word List. */
+export function findWordList(level: Level): readonly Word[] {
+  const { wordList } = wordMixLevels.find(({ id }) => id === level.id) ?? wordMixLevels[0];
+  return wordList;
+}
