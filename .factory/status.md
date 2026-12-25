@@ -3,10 +3,10 @@
 ## Current Phase
 `BOOTSTRAP` → `FILL DOCS` → `DISCOVERY` → `SKILLS` → `TASKS` → `EXECUTE` → `EXTRACT`
 
-Current: **EXTRACT**
+Current: **EXECUTE**
 
 ## Current Task
-_None — all tasks are done_
+Task 015 — Connect the Dots: Art and Rules
 
 ## Factory Phase (execution)
 `INIT` → `SCAFFOLD` → `CORE` → `FEATURES` → `POLISH`
@@ -39,7 +39,9 @@ Current: **FEATURES**
 
 | Task | Title | Phase |
 |------|-------|-------|
-| _None_ | | |
+| 015 | Connect the Dots: Art and Rules | FEATURES |
+| 016 | Connect the Dots: Play | FEATURES |
+| 017 | Connect the Dots: More Pictures | FEATURES |
 
 ## Blockers
 _None_
