@@ -3,10 +3,10 @@
 ## Current Phase
 `BOOTSTRAP` → `FILL DOCS` → `DISCOVERY` → `SKILLS` → `TASKS` → `EXECUTE` → `EXTRACT`
 
-Current: **EXECUTE**
+Current: **EXTRACT**
 
 ## Current Task
-Task 017 — Connect the Dots: More Pictures
+_None — all tasks are done_
 
 ## Factory Phase (execution)
 `INIT` → `SCAFFOLD` → `CORE` → `FEATURES` → `POLISH`
@@ -36,15 +36,16 @@ Current: **FEATURES**
 | 014 | Finish the Picture: More Pictures | 2026-12-23 |
 | 015 | Connect the Dots: Art and Rules | 2026-12-24 |
 | 016 | Connect the Dots: Play | 2026-12-24 |
+| 017 | Connect the Dots: More Pictures | 2026-12-24 |
 
 ## Pending Tasks
 
 | Task | Title | Phase |
 |------|-------|-------|
-| 017 | Connect the Dots: More Pictures | FEATURES |
+| _None_ | | |
 
 ## Blockers
 _None_
 
 ## Last Note
-Task 016 is done: Connect the Dots is playable at every level, with the mockup's nine hidden pictures. Task 017 adds 27 more.
+Task 017 is done: Connect the Dots has 36 hidden pictures, picked at random. All six games are playable at every level, checked on the web only. Before a store release, choose the app ids, add a contact, and try the games on a real Android phone and iPhone, including drawing with a finger, the Back button and a screen reader.

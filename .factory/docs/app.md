@@ -115,13 +115,13 @@ Today these families use free games that come with ads, subscriptions, purchases
 ### Connect the Dots
 - A **Hidden Picture** is an outline made of numbered **Dots**. The child joins the Dots in order, starting at 1, to find out what it is.
 - The Dots are on a square **Sheet**, 400 by 400. Each Dot has its **Number** next to it.
-- There are three levels with three Hidden Pictures each:
+- There are three levels with twelve Hidden Pictures each:
 
 | Level | Dots | Hidden Pictures |
 |---|---|---|
-| Easy | 10 | Star, fish, ice cream |
-| Medium | 20 | Duck, whale, mushroom |
-| Hard | 40 | Dinosaur, elephant, octopus |
+| Easy | 10 | Star, fish, ice cream, house, heart, boat, kite, crown, tree, rocket, carrot, gem |
+| Medium | 20 | Duck, whale, mushroom, cat, apple, car, bird, umbrella, bell, butterfly, cupcake, snail |
+| Hard | 40 | Dinosaur, elephant, octopus, giraffe, castle, train, crab, crocodile, owl, bunny, horse, turtle |
 
 - The **Next Dot** is the one after the last Dot joined. Only the Next Dot can be **joined**. Joining it draws a straight line to it from the Dot before.
 - The child can tap the Dots one by one, or draw through them without lifting the finger. Both can be mixed.
@@ -191,7 +191,7 @@ Today these families use free games that come with ads, subscriptions, purchases
 - `mockups/word-mix.html` — Word Mix: directory, details and all levels, including the solved state. The app differs: it has 100 Words per level, not 5, and the Words and their Mixes are random. Phones keep two columns in the directory, although it shows one.
 - `mockups/make-the-number.html` — Make the Number: directory, details and all levels, including the wrong and solved states. The app differs: its Puzzles are random, not 5 fixed ones per level, and its levels have names, not numbers.
 - `mockups/finish-the-picture.html` — Finish the Picture: directory, details and all levels, including a half-drawn and a finished picture. The app differs: it has twelve Pictures per level, not three, and picks 3 at random. It saves the best total of Stars, and has "Play again" after the third Picture.
-- `mockups/connect-the-dots.html` — Connect the Dots: directory, details and all levels, including half-joined dots and a found picture. The app differs: it picks its Hidden Pictures at random, shows a star on finished levels, and has "Play again" after the third Hidden Picture.
+- `mockups/connect-the-dots.html` — Connect the Dots: directory, details and all levels, including half-joined dots and a found picture. The app differs: it has twelve Hidden Pictures per level, not three, and picks 3 at random. It shows a star on finished levels, and has "Play again" after the third Hidden Picture.
 
 ## Open Questions
 - [x] Languages: English only in v1. More will be added later.

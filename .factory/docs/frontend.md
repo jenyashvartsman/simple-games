@@ -202,7 +202,7 @@ src/
 │       ├── connectTheDotsColors.ts       ← Sheet colors and level button colors
 │       ├── hidden-pictures/              ← the Dots and art: one file per Hidden Picture
 │       │   ├── hiddenPicture.types.ts
-│       │   └── starPicture.tsx           ← and 8 more, three per level
+│       │   └── starPicture.tsx           ← and 35 more, twelve per level
 │       ├── logic/                        ← pure functions, no React
 │       │   ├── dot.types.ts
 │       │   ├── pickHiddenPictures.ts     ← 3 different random Hidden Pictures
