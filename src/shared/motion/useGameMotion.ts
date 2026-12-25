@@ -4,7 +4,15 @@ import { durations } from '../theme/theme';
 
 type GameMotion = Record<keyof typeof durations, number>;
 
-const instant: GameMotion = { swap: 0, pickUp: 0, mouseStep: 0, shake: 0, reveal: 0, enter: 0 };
+const instant: GameMotion = {
+  swap: 0,
+  pickUp: 0,
+  mouseStep: 0,
+  shake: 0,
+  reveal: 0,
+  glow: 0,
+  enter: 0,
+};
 
 /** Animation durations in ms. All are 0 when the device asks for reduced motion. */
 export function useGameMotion(): GameMotion {

@@ -20,4 +20,24 @@ export const connectTheDotsText = {
     elephant: 'an elephant',
     octopus: 'an octopus',
   },
+  play: {
+    pictureCount: (pictureNumber: number, pictures: number) => `${pictureNumber}/${pictures}`,
+    pictureCountLabel: (pictureNumber: number, pictures: number) =>
+      `Picture ${pictureNumber} of ${pictures}`,
+    start: 'Start at 1',
+    findNumber: (dotNumber: number) => `Find number ${dotNumber}`,
+    howToJoin: 'Tap the dots in order, or draw through them.',
+    wrongDot: (tappedNumber: number, nextNumber: number) =>
+      `That was ${tappedNumber}. Look for ${nextNumber}.`,
+    nextDot: (dotNumber: number, dots: number) => `Dot ${dotNumber} of ${dots}`,
+    hint: 'Hint',
+  },
+  found: {
+    cheer: (pictureName: string) => `It’s ${pictureName}!`,
+    nextPicture: 'Next picture',
+    doAgain: 'Do it again',
+    nextLevel: (levelName: string) => `Next: ${levelName}`,
+    allGames: 'All games',
+    playAgain: 'Play again',
+  },
 } as const;

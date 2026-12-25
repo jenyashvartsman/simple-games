@@ -2,7 +2,7 @@
 
 A small collection of simple games for kids aged 4–10, on Android, iPhone, tablets and the web. No ads, no sign-up, no tracking, and it works offline. It has six games: Block Swap, a color-sorting puzzle; Garden Maze, where a mouse looks for cheese in the dark; Word Mix, where the letters of a word go back in order; Make the Number, where a child adds, subtracts and multiplies to reach a big number; Finish the Picture, where a child draws the missing half of a picture; and Connect the Dots, where a child joins numbered dots to find a hidden picture.
 
-The first five games are playable at every level; Connect the Dots is being built. The app is not released yet, and has been checked on the web only. See [.factory/status.md](.factory/status.md) for progress.
+All six games are playable at every level. The app is not released yet, and has been checked on the web only. See [.factory/status.md](.factory/status.md) for progress.
 
 ## Features
 

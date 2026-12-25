@@ -64,5 +64,6 @@ export const durations = {
   mouseStep: 180,
   shake: 400,
   reveal: 350,
+  glow: 1100,
   enter: 200,
 } as const;

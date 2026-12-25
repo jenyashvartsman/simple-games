@@ -209,6 +209,7 @@ src/
 │       │   ├── findClosestDot.ts
 │       │   ├── joinNextDot.ts
 │       │   ├── tapDot.ts                 ← joins the Next Dot, or remembers a wrong one
+│       │   ├── isOnDot.ts                ← tells a tap on a Dot from a resting palm
 │       │   ├── drawThroughDots.ts        ← joins the Dots on the way of the finger
 │       │   └── isPictureFound.ts
 │       ├── state/
