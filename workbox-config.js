@@ -6,7 +6,7 @@ module.exports = {
   swDest: 'dist/sw.js',
 
   // Every screen is the same page, so any address opens offline.
-  navigateFallback: '/index.html',
+  navigateFallback: '/simple-games/index.html',
 
   // Expo puts a content hash in these names, so they never need a second download.
   dontCacheBustURLsMatching: /[.-][0-9a-f]{32}(@\dx)?\./,

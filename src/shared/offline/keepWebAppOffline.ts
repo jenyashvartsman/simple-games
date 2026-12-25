@@ -8,7 +8,7 @@ export async function keepWebAppOffline(): Promise<void> {
   if (Platform.OS !== 'web' || __DEV__ || !('serviceWorker' in navigator)) return;
 
   try {
-    await navigator.serviceWorker.register('/sw.js');
+    await navigator.serviceWorker.register(`${process.env.EXPO_BASE_URL ?? ''}/sw.js`);
   } catch {
     // The app still works, but only while online.
   }

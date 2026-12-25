@@ -254,7 +254,7 @@ src/
     ├── random/
     │   └── inRandomOrder.ts              ← shuffles a list
     ├── offline/
-    │   └── keepWebAppOffline.ts          ← registers the service worker, web only
+    │   └── keepWebAppOffline.ts          ← registers the service worker under `baseUrl`, web only
     ├── saved-progress/
     │   ├── savedProgress.types.ts
     │   ├── savedProgressStorage.ts       ← the only file that imports AsyncStorage

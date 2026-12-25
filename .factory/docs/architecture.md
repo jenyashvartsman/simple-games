@@ -59,6 +59,11 @@ Install native libraries with `npx expo install` so versions match the SDK.
 - **Android and iOS:** offline by default, because code, fonts and art ship inside the app.
 - **Web:** needs a service worker and web app manifest. Expo does not generate a service worker, so Workbox runs as a step after the web export (`npm run build:web`). All files are saved on the first visit. A new release waits until the app is fully closed, so it never reloads during play.
 
+## Web Hosting
+- GitHub Pages, in the `/simple-games/` subfolder. `.github/workflows/deploy.yml` builds and publishes on every push to `main`.
+- `baseUrl` in `app.json` covers scripts, assets and routes. The addresses in `public/` and `workbox-config.js` are written out and must match it.
+- `404.html` is a copy of `index.html`, so direct links open the app. It is added after Workbox runs, so it is not saved for offline play.
+
 ## Privacy Rules
 - No analytics, advertising, crash-reporting or tracking libraries.
 - No runtime network requests, apart from the web version loading its own files.
@@ -73,6 +78,7 @@ Install native libraries with `npx expo install` so versions match the SDK.
 simple-games/
 ├── CLAUDE.md
 ├── .factory/            ← factory docs, tasks, skills, logs
+├── .github/workflows/   ← publishes the web version
 ├── mockups/             ← design source files, not shipped
 ├── assets/              ← icons, splash screen
 ├── public/              ← web page template, manifest and icons
@@ -92,5 +98,5 @@ The full tree is defined in frontend.md.
 - [ ] Are store releases part of v1, or is v1 done when it runs on all platforms? Default: v1 is store-ready, and publishing is a separate step.
 - [ ] Store releases need paid Apple and Google developer accounts and must meet both stores' rules for kids' apps, including a privacy policy.
 - [ ] App ids are not chosen yet. They are needed for the first store build and cannot change after release.
-- [ ] Where will the web version be hosted? Any static host works.
+- [x] Where will the web version be hosted? On GitHub Pages; see Web Hosting.
 - [ ] "Local storage between devices" was read as one library for all device types, not syncing. Confirm.

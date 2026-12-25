@@ -37,6 +37,7 @@ Current: **FEATURES**
 | 015 | Connect the Dots: Art and Rules | 2026-12-24 |
 | 016 | Connect the Dots: Play | 2026-12-24 |
 | 017 | Connect the Dots: More Pictures | 2026-12-24 |
+| 018 | Web Version on GitHub Pages | 2026-12-24 |
 
 ## Pending Tasks
 
@@ -48,4 +49,4 @@ Current: **FEATURES**
 _None_
 
 ## Last Note
-Task 017 is done: Connect the Dots has 36 hidden pictures, picked at random. All six games are playable at every level, checked on the web only. Before a store release, choose the app ids, add a contact, and try the games on a real Android phone and iPhone, including drawing with a finger, the Back button and a screen reader.
+Task 018 is done: the web version works from `/simple-games/`, and a push to `main` will publish it once Pages is set to "GitHub Actions" in the repository settings. It is not published yet. Before a store release, choose the app ids, add a contact, and try the games on a real Android phone and iPhone.

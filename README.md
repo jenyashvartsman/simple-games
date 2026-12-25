@@ -58,6 +58,7 @@ One React Native app built with Expo and TypeScript. There is no backend: everyt
 | `src/games/` | One self-contained folder per game, and the list of games |
 | `src/shared/` | Theme, components, motion, text and saved progress |
 | `assets/` | App icon and splash image |
+| `.github/workflows/` | Publishes the web version to GitHub Pages |
 | `public/` | Web page template, web app manifest and web icons |
 | `mockups/` | Design source files, not shipped |
 | `.factory/` | Product and technical docs, tasks and progress log |
@@ -74,10 +75,18 @@ Raise `version` in `app.json` for each release. The About screen shows it.
 npm run build:web
 ```
 
-This exports the site to `dist/` and adds `sw.js`, the service worker that makes it work offline. `npx expo export` alone does not add it, and neither does the dev server. Upload all of `dist/` to a static host that:
+This exports the site to `dist/` and adds `sw.js`, the service worker that makes it work offline. `npx expo export` alone does not add it, and neither does the dev server.
 
-- serves it over HTTPS, at the root of its own address, not in a subfolder
-- returns `index.html` for addresses that are not files, such as `/games/block-swap`
+The site is hosted on GitHub Pages, in the `/simple-games/` subfolder. Every push to `main` builds and publishes it, through `.github/workflows/deploy.yml`. To publish without a push, run "Deploy web version" from the repository's Actions tab.
+
+Set this up once, before the first push: in the repository's Settings → Pages, set Source to "GitHub Actions". On a free GitHub plan, the repository must be public.
+
+The dev server serves the app from the root, without the subfolder.
+
+**Moving to another address.** The subfolder is written in `app.json` (`baseUrl`), `public/index.html`, `public/manifest.json` and `workbox-config.js`. Change it in all four, or remove it if the app is at the root, as with a custom domain. Progress saved in the browser does not move to a new address. Any static host works if it:
+
+- serves the site over HTTPS
+- opens the app for addresses that are not files, such as `/simple-games/games/block-swap`. On GitHub Pages, a copy of `index.html` named `404.html` does this
 - serves every file, including folders named `_expo` and `node_modules`. Some hosts skip these, and if a single file is missing, offline play does not work
 - does not add analytics or other scripts
 
