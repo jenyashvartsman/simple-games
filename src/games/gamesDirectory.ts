@@ -3,6 +3,7 @@ import { connectTheDotsGame } from './connect-the-dots/connectTheDotsGame';
 import { finishThePictureGame } from './finish-the-picture/finishThePictureGame';
 import type { Game, Level } from './game.types';
 import { gardenMazeGame } from './garden-maze/gardenMazeGame';
+import { hanoiTowerGame } from './hanoi-tower/hanoiTowerGame';
 import { makeTheNumberGame } from './make-the-number/makeTheNumberGame';
 import { wordMixGame } from './word-mix/wordMixGame';
 
@@ -14,6 +15,7 @@ export const gamesDirectory: readonly Game[] = [
   makeTheNumberGame,
   finishThePictureGame,
   connectTheDotsGame,
+  hanoiTowerGame,
 ];
 
 export function findGame(gameId: string): Game | undefined {

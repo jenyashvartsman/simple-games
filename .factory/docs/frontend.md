@@ -195,40 +195,71 @@ src/
 │   │       ├── StarRow.tsx
 │   │       ├── FinishThePicturePicture.tsx ← picture for the card and details
 │   │       └── FinishThePictureHowToPlay.tsx
-│   └── connect-the-dots/
-│       ├── connectTheDotsGame.ts         ← implements the Game contract
-│       ├── connectTheDotsText.ts
-│       ├── connectTheDotsLevels.ts       ← Easy, Medium and Hard, with their Hidden Pictures
-│       ├── connectTheDotsColors.ts       ← Sheet colors and level button colors
-│       ├── hidden-pictures/              ← the Dots and art: one file per Hidden Picture
-│       │   ├── hiddenPicture.types.ts
-│       │   └── starPicture.tsx           ← and 35 more, twelve per level
+│   ├── connect-the-dots/
+│   │   ├── connectTheDotsGame.ts         ← implements the Game contract
+│   │   ├── connectTheDotsText.ts
+│   │   ├── connectTheDotsLevels.ts       ← Easy, Medium and Hard, with their Hidden Pictures
+│   │   ├── connectTheDotsColors.ts       ← Sheet colors and level button colors
+│   │   ├── hidden-pictures/              ← the Dots and art: one file per Hidden Picture
+│   │   │   ├── hiddenPicture.types.ts
+│   │   │   └── starPicture.tsx           ← and 35 more, twelve per level
+│   │   ├── logic/                        ← pure functions, no React
+│   │   │   ├── dot.types.ts
+│   │   │   ├── pickHiddenPictures.ts     ← 3 different random Hidden Pictures
+│   │   │   ├── findClosestDot.ts
+│   │   │   ├── joinNextDot.ts
+│   │   │   ├── tapDot.ts                 ← joins the Next Dot, or remembers a wrong one
+│   │   │   ├── isOnDot.ts                ← tells a tap on a Dot from a resting palm
+│   │   │   ├── drawThroughDots.ts        ← joins the Dots on the way of the finger
+│   │   │   └── isPictureFound.ts
+│   │   ├── state/
+│   │   │   ├── connectTheDotsReducer.ts
+│   │   │   └── useConnectTheDotsSession.ts
+│   │   └── components/
+│   │       ├── ConnectTheDotsPlay.tsx    ← the whole play area
+│   │       ├── Sheet.tsx                 ← the paper, and tapping and drawing on it
+│   │       ├── NumberedDots.tsx          ← shapes only, for use inside an Svg
+│   │       ├── JoinedLine.tsx            ← shapes only, for use inside an Svg
+│   │       ├── Glow.tsx                  ← behind the Next Dot
+│   │       ├── NextDotButton.tsx         ← joins the Next Dot by keyboard or screen reader
+│   │       ├── FoundPicture.tsx          ← colored in, and how it appears
+│   │       ├── useConnectTheDotsLayout.ts ← Sheet size and spacing for the window
+│   │       ├── PlayingPanel.tsx          ← title, message, Hint
+│   │       ├── FoundPanel.tsx            ← result, Next, Do it again or Play again
+│   │       ├── ConnectTheDotsPicture.tsx ← picture for the card and details
+│   │       ├── pictureDigits.ts          ← the Numbers in that picture, as shapes
+│   │       └── ConnectTheDotsHowToPlay.tsx
+│   └── hanoi-tower/
+│       ├── hanoiTowerGame.ts             ← implements the Game contract
+│       ├── hanoiTowerText.ts
+│       ├── hanoiTowerLevels.ts           ← Easy, Medium and Hard, with how many Rings they have
+│       ├── hanoiTowerColors.ts           ← Ring and Stand colors and level button colors
 │       ├── logic/                        ← pure functions, no React
-│       │   ├── dot.types.ts
-│       │   ├── pickHiddenPictures.ts     ← 3 different random Hidden Pictures
-│       │   ├── findClosestDot.ts
-│       │   ├── joinNextDot.ts
-│       │   ├── tapDot.ts                 ← joins the Next Dot, or remembers a wrong one
-│       │   ├── isOnDot.ts                ← tells a tap on a Dot from a resting palm
-│       │   ├── drawThroughDots.ts        ← joins the Dots on the way of the finger
-│       │   └── isPictureFound.ts
+│       │   ├── tower.types.ts
+│       │   ├── buildTower.ts             ← every Ring on the first Peg
+│       │   ├── findTopRing.ts
+│       │   ├── canPutRing.ts             ← never on a smaller Ring
+│       │   ├── moveRing.ts
+│       │   ├── findBestMove.ts           ← the Hint
+│       │   ├── countFewestMoves.ts
+│       │   ├── isTowerMoved.ts
+│       │   ├── findPegAt.ts              ← which Peg a place on the Stand belongs to
+│       │   └── findRingPlace.ts          ← where a Ring is on the Stand, and its size
 │       ├── state/
-│       │   ├── connectTheDotsReducer.ts
-│       │   └── useConnectTheDotsSession.ts
+│       │   ├── hanoiTowerReducer.ts
+│       │   └── useHanoiTowerSession.ts
 │       └── components/
-│           ├── ConnectTheDotsPlay.tsx    ← the whole play area
-│           ├── Sheet.tsx                 ← the paper, and tapping and drawing on it
-│           ├── NumberedDots.tsx          ← shapes only, for use inside an Svg
-│           ├── JoinedLine.tsx            ← shapes only, for use inside an Svg
-│           ├── Glow.tsx                  ← behind the Next Dot
-│           ├── NextDotButton.tsx         ← joins the Next Dot by keyboard or screen reader
-│           ├── FoundPicture.tsx          ← colored in, and how it appears
-│           ├── useConnectTheDotsLayout.ts ← Sheet size and spacing for the window
-│           ├── PlayingPanel.tsx          ← title, message, Hint
-│           ├── FoundPanel.tsx            ← result, Next, Do it again or Play again
-│           ├── ConnectTheDotsPicture.tsx ← picture for the card and details
-│           ├── pictureDigits.ts          ← the Numbers in that picture, as shapes
-│           └── ConnectTheDotsHowToPlay.tsx
+│           ├── HanoiTowerPlay.tsx        ← the whole play area
+│           ├── Stand.tsx                 ← Pegs and Rings, and dragging and tapping them
+│           ├── PegButton.tsx             ← lights up, and works by keyboard or screen reader
+│           ├── Ring.tsx                  ← one Ring, and how it slides
+│           ├── RingFace.tsx              ← shapes only, for use inside an Svg
+│           ├── PegStar.tsx               ← shapes only, for use inside an Svg
+│           ├── useHanoiTowerLayout.ts    ← Stand size and spacing for the window
+│           ├── PlayingPanel.tsx          ← title, message, Hint, Start over
+│           ├── MovedPanel.tsx            ← result, Next, Play again
+│           ├── HanoiTowerPicture.tsx     ← picture for the card and details
+│           └── HanoiTowerHowToPlay.tsx
 └── shared/                               ← not specific to any game
     ├── art/                              ← shapes only, for use inside an Svg
     │   ├── sheetSize.ts                  ← the 400 by 400 that pictures are measured on
@@ -305,10 +336,10 @@ No changes to `screens` or `app` should be needed.
 ## State Management
 React only, no state library.
 
-- **Play Session:** `useReducer` inside the game. For Block Swap it holds the starting arrangement, the current arrangement, the picked block and the move count. Solved is computed from the board, never stored. For Garden Maze it holds the Maze and the trail of Squares the Mouse has been in. What is visible, and whether the Cheese is found, are computed. For Word Mix it holds the 5 Words with their Mixes and Places, and which one is current. Solved and wrong are computed. Make the Number does the same with its 5 Puzzles and their Answers; what an Answer makes is also computed. Finish the Picture holds the Lines of the current Picture, whether it is finished, and the best Stars of each Picture so far. Connect the Dots holds how many Dots of the current Hidden Picture are joined, the wrong Dot, the Hint and where the finger is. Found is computed.
+- **Play Session:** `useReducer` inside the game. For Block Swap it holds the starting arrangement, the current arrangement, the picked block and the move count. Solved is computed from the board, never stored. For Garden Maze it holds the Maze and the trail of Squares the Mouse has been in. What is visible, and whether the Cheese is found, are computed. For Word Mix it holds the 5 Words with their Mixes and Places, and which one is current. Solved and wrong are computed. Make the Number does the same with its 5 Puzzles and their Answers; what an Answer makes is also computed. Finish the Picture holds the Lines of the current Picture, whether it is finished, and the best Stars of each Picture so far. Connect the Dots holds how many Dots of the current Hidden Picture are joined, the wrong Dot, the Hint and where the finger is. Found is computed. Hanoi Tower holds the Peg of each Ring, the Moves, the picked up Ring, the Hint and whether the last Ring was too big. Whether the Tower is moved is computed.
 - **Saved Progress:** one context, loaded once at startup. Updates change memory first, then write to storage.
 - **Selected level:** read directly from saved progress, so it is also right after Next. The first level if there is none.
-- `onFinish` is called exactly once per solved board, finished Maze, fifth solved Word, fifth solved Puzzle, third finished Picture or third found Hidden Picture.
+- `onFinish` is called exactly once per solved board, finished Maze, fifth solved Word, fifth solved Puzzle, third finished Picture, third found Hidden Picture or moved Tower.
 
 ## API Layer
 None. The app makes no network requests, apart from the web version loading its own files.

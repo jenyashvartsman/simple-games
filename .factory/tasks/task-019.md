@@ -5,12 +5,12 @@ Add Hanoi Tower as the seventh game, up to the point of playing it: its scope an
 
 ## Context
 
-- [ ] Read .factory/docs/app.md
-- [ ] Read .factory/docs/architecture.md
-- [ ] Read .factory/docs/frontend.md — the Game contract and "Adding a game"
-- [ ] Read .factory/docs/ux.md
-- [ ] Read .factory/docs/database.md — the save format does not change
-- [ ] Check mockups/hanoi-tower.html (open in a browser)
+- [x] Read .factory/docs/app.md
+- [x] Read .factory/docs/architecture.md
+- [x] Read .factory/docs/frontend.md — the Game contract and "Adding a game"
+- [x] Read .factory/docs/ux.md
+- [x] Read .factory/docs/database.md — the save format does not change
+- [x] Check mockups/hanoi-tower.html (open in a browser)
 
 ### Hanoi Tower rules
 To be added to app.md in this task.
@@ -39,39 +39,39 @@ To be added to app.md in this task.
 ## Acceptance Criteria
 
 ### Functional (happy path)
-- [ ] The Games Directory shows Hanoi Tower as the seventh card: 2 columns on phones, 3 from 700 wide
-- [ ] All cards are readable and nothing is cut off at 320, 390, 700 and 1280 wide
-- [ ] Game Details matches the mockup at 390 and 1280 wide: picture, text, three level buttons in one row ("Easy" over "3 rings"), and indigo level colors
-- [ ] The game id is `hanoi-tower`; level ids are `easy`, `medium` and `hard`
-- [ ] The game picture matches the mockup art
-- [ ] The shell contains no Hanoi Tower names or rules
+- [x] The Games Directory shows Hanoi Tower as the seventh card: 2 columns on phones, 3 from 700 wide
+- [x] All cards are readable and nothing is cut off at 320, 390, 700 and 1280 wide
+- [x] Game Details matches the mockup at 390 and 1280 wide: picture, text, three level buttons in one row ("Easy" over "3 rings"), and indigo level colors
+- [x] The game id is `hanoi-tower`; level ids are `easy`, `medium` and `hard`
+- [x] The game picture matches the mockup art
+- [x] The shell contains no Hanoi Tower names or rules
 
 ### Rules
-- [ ] In every position that can be reached at every level, the same Rings can go on the same Pegs as in the mockup's own code
-- [ ] In every such position, the Hint is the same as the mockup's, is allowed, and following Hints finishes in the fewest Moves possible from there
-- [ ] The Fewest Moves are 7, 15 and 31
+- [x] In every position that can be reached at every level, the same Rings can go on the same Pegs as in the mockup's own code
+- [x] In every such position, the Hint is the same as the mockup's, is allowed, and following Hints finishes in the fewest Moves possible from there
+- [x] The Fewest Moves are 7, 15 and 31
 
 ### Empty state
-- [ ] With nothing finished, the level buttons show no stars
+- [x] With nothing finished, the level buttons show no stars
 
 ### Error state
-- [ ] An unknown Hanoi Tower level in the web address goes to the Games Directory
+- [x] An unknown Hanoi Tower level in the web address goes to the Games Directory
 
 ### Loading state
-- [ ] Not applicable: the art ships inside the app
+- [x] Not applicable: the art ships inside the app
 
 ### Animation
-- [ ] Only the existing screen fade; instant with reduced motion
+- [x] Only the existing screen fade; instant with reduced motion
 
 ### Docs
-- [ ] app.md: vision, target user, journey, domain model, core features, out of scope and design sources include Hanoi Tower
-- [ ] ux.md: Hanoi Tower screens, colors, motion and accessibility
-- [ ] frontend.md: folder tree and state. README.md: summary and features
+- [x] app.md: vision, target user, journey, domain model, core features, out of scope and design sources include Hanoi Tower
+- [x] ux.md: Hanoi Tower screens, colors, motion and accessibility
+- [x] frontend.md: folder tree and state. README.md: summary and features
 
 ### Technical
-- [ ] Type check passes
-- [ ] Build succeeds
-- [ ] Lint passes
+- [x] Type check passes
+- [x] Build succeeds
+- [x] Lint passes
 
 ## Dependencies
 - Task 018 — Web Version on GitHub Pages (done)
@@ -95,3 +95,12 @@ To be added to app.md in this task.
 - Until Task 020, `HanoiTowerPlay` is a plain screen with a working Stop button.
 - Check the rules with a temporary script. Do not add automated tests.
 - No new packages are needed.
+
+**Completed 2026-12-24.**
+
+- A temporary script went through all 351 positions of the three levels. The Rings that can move, where they can go, and the Hint are the same as in the mockup's own code, and following Hints is always the shortest way.
+- The star on the base is its own component, `PegStar`, because the picture and the game both use it.
+- The mockup's picture has the faces 3 lower in their frame than its game. `RingFace` uses the game's place, and the picture moves it down.
+- At 320×568 Game Details scrolls to reach Start, as in the other games.
+
+Checked in Chrome only, on the exported web build with reduced motion on, not on Android or iPhone.

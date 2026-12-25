@@ -6,7 +6,7 @@
 Current: **EXECUTE**
 
 ## Current Task
-Task 019 — Hanoi Tower: Art and Rules
+Task 020 — Hanoi Tower: Play
 
 ## Factory Phase (execution)
 `INIT` → `SCAFFOLD` → `CORE` → `FEATURES` → `POLISH`
@@ -38,16 +38,16 @@ Current: **FEATURES**
 | 016 | Connect the Dots: Play | 2026-12-24 |
 | 017 | Connect the Dots: More Pictures | 2026-12-24 |
 | 018 | Web Version on GitHub Pages | 2026-12-24 |
+| 019 | Hanoi Tower: Art and Rules | 2026-12-24 |
 
 ## Pending Tasks
 
 | Task | Title | Phase |
 |------|-------|-------|
-| 019 | Hanoi Tower: Art and Rules | FEATURES |
 | 020 | Hanoi Tower: Play | FEATURES |
 
 ## Blockers
 _None_
 
 ## Last Note
-Task 018 is done: the web version works from `/simple-games/`, and a push to `main` will publish it once Pages is set to "GitHub Actions" in the repository settings. It is not published yet. Before a store release, choose the app ids, add a contact, and try the games on a real Android phone and iPhone.
+Task 019 is done: Hanoi Tower is in the Games Directory with its picture, levels and rules. Task 020 makes it playable.

@@ -49,6 +49,7 @@ Fully responsive, based on window width, not device type.
 - **Make the Number:** how to play is text only, and says what the selected level needs, such as "Use four numbers and three signs to make the big number at the top." Five level buttons in rows of three and two, with "Easy" over "+". The mockup has one row, numbered 1 to 5.
 - **Finish the Picture:** how to play is text only, because the picture already shows a half being drawn. The level buttons are as in Garden Maze, with "Easy" over "dotted line". A finished level shows a star and the best total of Stars, such as 8 of 9.
 - **Connect the Dots:** how to play is text only, because the picture already shows dots being joined. The level buttons are as in Garden Maze, with "Easy" over "10 dots". A finished level shows a star and no number.
+- **Hanoi Tower:** how to play is text only, because the picture already shows a ring on its way to the star. The level buttons are as in Garden Maze, with "Easy" over "3 rings". A finished level shows a star and the fewest Moves so far.
 
 ### Game (Block Swap)
 - Top bar: Stop (X) on the left, "Moves N" in the center.
@@ -115,6 +116,20 @@ Fully responsive, based on window width, not device type.
 - The Sheet has the size and corners it has in Finish the Picture. Everything fits without scrolling from 320×568 and 568×320 up. On short screens the Sheet, its Numbers and the texts shrink, and in phone landscape the Sheet is on the left and the rest on the right.
 - On the Sheet's 400: Dots are 12 wide, the line 7 thick, Numbers 16 high and the glow 36 wide.
 - Stopping before the third Hidden Picture saves nothing.
+
+### Game (Hanoi Tower)
+- Top bar: Stop (X) on the left, the level name in the center with no background behind it.
+- The **Stand** is a dark panel, 6 by 5, with three Pegs on a base. A star on the base marks the Star Peg. Each Ring has its own color and size, and a face.
+- Playing: "Move the tower to the star", a message, and two buttons, Hint and Start over. The Moves are not shown until the end.
+  - Nothing picked up: "Drag the top ring to another peg."
+  - A Ring picked up with a tap: "Now tap another peg."
+  - After a Hint: "Drag the ring with the white edge to the bright peg."
+  - A Ring that did not fit: "Too big! It needs a bigger ring under it."
+- A dragged Ring follows the finger, with a shadow. A Ring picked up with a tap waits above its Peg. The Pegs it can go on light up, and the one under a dragged Ring is brighter.
+- A touch anywhere on a third of the Stand means the Peg in it, so small Rings are easy to hit.
+- Moved: "You did it!", "15 moves. That’s the fewest possible!" or "18 moves. Can you do it in 15?", a large "Next: Medium" button and a smaller "Play again". After Hard, the large button is "All games". The mockup has "Do it again" and, after Hard, "Play again".
+- In percent of the Stand: Pegs at 18, 50 and 82 across, 3.2 wide and 71 high. Rings are 15 to 30.5 wide, and 15, 13.5 or 12 high with 3, 4 or 5 of them.
+- The Stand has corner radius 30, or 44 on wide windows at least 700 tall. Everything fits without scrolling from 320×568 and 568×320 up. On short screens the Stand and the texts shrink, and in phone landscape the Stand is on the left and the rest on the right.
 
 ### Board sizing
 | | Stacked | Side by side |
@@ -208,6 +223,21 @@ Each Picture has its own colors, in `src/games/finish-the-picture/pictures/`.
 
 Each Hidden Picture has its own colors, in `src/games/connect-the-dots/hidden-pictures/`.
 
+### Hanoi Tower Colors
+| Color | Value | Usage |
+|---|---|---|
+| Background | #4B3BB3 | Picture and Game background |
+| Stand | #2E2380 | Panel with the Pegs, Hint and Start over buttons |
+| Peg | #E8AE62 | Pegs |
+| Base | #8A4B22 | Under the Pegs |
+| Star | primary | On the base, at the Star Peg |
+| Peg light | white, 12% or 30% | Pegs a Ring can go on; the one under it, or in a Hint |
+| Hinted Ring | #FFFFFF | Edge around the Ring to move |
+| Level, selected | #2E2380, white text | Level buttons |
+| Level, unselected | #E9E6FB, #2E2380 text | Level buttons |
+
+Rings, smallest first, face / edge: red #F0433A / #B92A22, yellow #FFD23F / #D9A514, blue #1B9AD6 / #11719F, green #3DBE6B / #27894A, pink #FF9CC6 / #D96A9C. They differ in size too, so color is never needed.
+
 Card picture backgrounds, for future games: #8FD3F7, #FF9CC6, #8FDDA8, #C3ACFF, #FFB27A, #FF938A.
 
 ### Block Colors
@@ -260,6 +290,7 @@ Main sizes, phone / wide: page title 42 / 64, details title 42 / 68, win title 4
 - Make the Number: the Answer shakes for 400 ms when it is wrong. Numbers and Signs move at once. Its other screens use only the fade below.
 - Finish the Picture: Lines follow the finger at once. When the Picture is finished, its Details appear in 350 ms, growing slightly. Its other screens use only the fade below.
 - Connect the Dots: Dots are joined at once. The glow grows and shrinks in 1100 ms each way, and the found picture appears in 350 ms, growing slightly. Its other screens use only the fade below.
+- Hanoi Tower: a dragged Ring follows the finger at once. A Ring slides to its place in 220 ms. Its other screens use only the fade below.
 - Screens and cards: a short fade in, at most 200 ms. It must never delay a tap.
 - When the device asks for reduced motion, all of these become instant, and the glow stays still.
 
@@ -276,6 +307,8 @@ Main sizes, phone / wide: page title 42 / 64, details title 42 / 68, win title 4
 - Finish the Picture by keyboard: all buttons work, but **drawing needs a finger, pen or mouse**. This is the one exception to the rules here. After Done, focus goes to the Sheet, just before the Next button; a new Picture also starts there.
 - Connect the Dots: the Next Dot is a button such as "Dot 5 of 20", and joining it says which one is next. The count reads "Picture 1 of 3". The Sheet never gives away the Hidden Picture; once found it reads "a duck".
 - Connect the Dots by keyboard: the button on the Next Dot has the focus, and Enter or Space joins it. When the picture is found, focus goes to the Sheet, just before the Next button; a new Hidden Picture starts at its first Dot.
+- Hanoi Tower: each Peg is a button such as "Peg 3, with the star, 2 rings", which also says when its Top Ring is picked up. Messages and the result are announced.
+- Hanoi Tower by keyboard: Enter or Space on a Peg picks up its Top Ring, and on another Peg puts it there. When the Tower is moved, focus goes to the Stand, just before the Next button; after "Play again" it goes to the first Peg.
 - Icon-only buttons have labels: "Back to all games", "Stop playing".
 - On the web, everything works by keyboard with a visible 4 px focus ring, except drawing in Finish the Picture.
 
@@ -294,6 +327,7 @@ The app loads nothing from a network, so these are rare:
 - `mockups/make-the-number.html` — Make the Number, phone and web, all levels
 - `mockups/finish-the-picture.html` — Finish the Picture, phone and web, all levels
 - `mockups/connect-the-dots.html` — Connect the Dots, phone and web, all levels
+- `mockups/hanoi-tower.html` — Hanoi Tower, phone and web, all levels
 
 All are bundled exports: open them in a browser to view. Six of the ten block faces are missing from the export.
 
