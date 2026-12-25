@@ -92,6 +92,8 @@ Make Hanoi Tower fully playable at all three levels: dragging and tapping Rings,
 
 **Completed 2026-12-24.**
 
+Changed by Task 021: the top bar shows "Moves N" instead of the level name.
+
 Decisions:
 - A finger that moves less than 10 px taps. If a Ring already waits after a tap and the child drags another one, the waiting Ring goes back and the other is dragged.
 - For screen readers, each Peg also says the size of its Top Ring, counted from 1 for the smallest, and what a Hint shows.

@@ -40,6 +40,7 @@ Current: **FEATURES**
 | 018 | Web Version on GitHub Pages | 2026-12-24 |
 | 019 | Hanoi Tower: Art and Rules | 2026-12-24 |
 | 020 | Hanoi Tower: Play | 2026-12-24 |
+| 021 | Hanoi Tower: Show Moves | 2026-12-24 |
 
 ## Pending Tasks
 
@@ -51,4 +52,4 @@ Current: **FEATURES**
 _None_
 
 ## Last Note
-Task 020 is done: Hanoi Tower is playable at every level, so all seven games are. It was checked in Chrome only. The web version is published on the next push to `main`, once Pages is set to "GitHub Actions" in the repository settings. Before a store release, choose the app ids, add a contact, and try the games on a real Android phone and iPhone.
+Task 021 is done: Hanoi Tower shows its moves during play. All seven games are playable, and were checked in Chrome only. The web version is published on the next push to `main`, once Pages is set to "GitHub Actions" in the repository settings. Before a store release, choose the app ids, add a contact, and try the games on a real Android phone and iPhone.

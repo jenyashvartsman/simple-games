@@ -79,7 +79,7 @@ export function HanoiTowerPlay({
   return (
     <View style={styles.playArea}>
       <View style={screen.topBarPadding}>
-        <GameTopBar status={level.name} isPlain onStop={onStop} />
+        <GameTopBar status={play.moves(moves)} isPlain onStop={onStop} />
       </View>
       <ScrollView
         ref={scrollArea}

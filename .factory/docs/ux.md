@@ -118,9 +118,9 @@ Fully responsive, based on window width, not device type.
 - Stopping before the third Hidden Picture saves nothing.
 
 ### Game (Hanoi Tower)
-- Top bar: Stop (X) on the left, the level name in the center with no background behind it.
+- Top bar: Stop (X) on the left, "Moves N" in the center with no background behind it. The mockup shows the level name there, and no count until the end.
 - The **Stand** is a dark panel, 6 by 5, with three Pegs on a base. A star on the base marks the Star Peg. Each Ring has its own color and size, and a face.
-- Playing: "Move the tower to the star", a message, and two buttons, Hint and Start over. The Moves are not shown until the end.
+- Playing: "Move the tower to the star", a message, and two buttons, Hint and Start over.
   - Nothing picked up: "Drag the top ring to another peg."
   - A Ring picked up with a tap: "Now tap another peg."
   - After a Hint: "Drag the ring with the white edge to the bright peg."

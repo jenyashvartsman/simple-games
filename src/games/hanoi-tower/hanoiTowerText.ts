@@ -10,6 +10,7 @@ export const hanoiTowerText = {
   },
   howToPlay: 'Move the tower to the star, one ring at a time. A big ring can’t sit on a small one!',
   play: {
+    moves: (moves: number) => `Moves ${moves}`,
     title: 'Move the tower to the star',
     dragTopRing: 'Drag the top ring to another peg.',
     tapAnotherPeg: 'Now tap another peg.',
