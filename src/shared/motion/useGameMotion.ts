@@ -8,6 +8,7 @@ const instant: GameMotion = {
   swap: 0,
   pickUp: 0,
   mouseStep: 0,
+  ringSlide: 0,
   shake: 0,
   reveal: 0,
   glow: 0,

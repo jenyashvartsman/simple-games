@@ -4,9 +4,13 @@ import type { LevelColors } from '../game.types';
 
 export const hanoiTowerColors = {
   background: '#4B3BB3',
+  stand: '#2E2380',
   peg: '#E8AE62',
   base: '#8A4B22',
   star: colors.primary,
+  softPegLight: 'rgba(255, 255, 255, 0.12)',
+  brightPegLight: 'rgba(255, 255, 255, 0.3)',
+  hintedRing: '#FFFFFF',
 } as const;
 
 /** Smallest Ring first: a Tower of N Rings uses the first N. */

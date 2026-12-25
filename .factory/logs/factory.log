@@ -25,3 +25,4 @@
 [2026-12-24] TASK-017 | STATUS: done | Connect the Dots has 36 hidden pictures, twelve per level, with 3 picked at random each time
 [2026-12-24] TASK-018 | STATUS: done | Web version works from /simple-games/, with a GitHub Actions workflow that publishes it to GitHub Pages; not published yet
 [2026-12-24] TASK-019 | STATUS: done | Hanoi Tower in the Games Directory with its picture, 3 levels, rules and Game Details; playing comes in Task 020
+[2026-12-24] TASK-020 | STATUS: done | Hanoi Tower playable at Easy, Medium and Hard: dragging and tapping, free hints, keyboard, fewest moves saved and next level

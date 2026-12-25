@@ -307,7 +307,7 @@ Main sizes, phone / wide: page title 42 / 64, details title 42 / 68, win title 4
 - Finish the Picture by keyboard: all buttons work, but **drawing needs a finger, pen or mouse**. This is the one exception to the rules here. After Done, focus goes to the Sheet, just before the Next button; a new Picture also starts there.
 - Connect the Dots: the Next Dot is a button such as "Dot 5 of 20", and joining it says which one is next. The count reads "Picture 1 of 3". The Sheet never gives away the Hidden Picture; once found it reads "a duck".
 - Connect the Dots by keyboard: the button on the Next Dot has the focus, and Enter or Space joins it. When the picture is found, focus goes to the Sheet, just before the Next button; a new Hidden Picture starts at its first Dot.
-- Hanoi Tower: each Peg is a button such as "Peg 3, with the star, 2 rings", which also says when its Top Ring is picked up. Messages and the result are announced.
+- Hanoi Tower: each Peg is a button such as "Peg 3, with the star, 2 rings, size 1 on top", which also says when its Top Ring is picked up and what a Hint shows. Messages and the result are announced.
 - Hanoi Tower by keyboard: Enter or Space on a Peg picks up its Top Ring, and on another Peg puts it there. When the Tower is moved, focus goes to the Stand, just before the Next button; after "Play again" it goes to the first Peg.
 - Icon-only buttons have labels: "Back to all games", "Stop playing".
 - On the web, everything works by keyboard with a visible 4 px focus ring, except drawing in Finish the Picture.
