@@ -1,7 +1,8 @@
 import { Circle, Rect } from 'react-native-svg';
 
+import { Stroke } from '@/shared/art/Stroke';
+
 import type { Picture } from './picture.types';
-import { Stroke } from './Stroke';
 
 const wood = '#A8480F';
 

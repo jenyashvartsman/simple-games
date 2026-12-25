@@ -1,9 +1,9 @@
 import { Circle, Path } from 'react-native-svg';
 
+import { Stroke } from '@/shared/art/Stroke';
 import { colors } from '@/shared/theme/theme';
 
 import type { Picture } from './picture.types';
-import { Stroke } from './Stroke';
 
 export const snowmanPicture: Picture = {
   id: 'snowman',

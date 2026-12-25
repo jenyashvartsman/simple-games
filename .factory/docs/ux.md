@@ -48,6 +48,7 @@ Fully responsive, based on window width, not device type.
 - **Word Mix:** how to play is text only, because the picture already shows a letter going into its place. The level buttons are as in Garden Maze, with "Easy" over "3 letters".
 - **Make the Number:** how to play is text only, and says what the selected level needs, such as "Use four numbers and three signs to make the big number at the top." Five level buttons in rows of three and two, with "Easy" over "+". The mockup has one row, numbered 1 to 5.
 - **Finish the Picture:** how to play is text only, because the picture already shows a half being drawn. The level buttons are as in Garden Maze, with "Easy" over "dotted line". A finished level shows a star and the best total of Stars, such as 8 of 9.
+- **Connect the Dots:** how to play is text only, because the picture already shows dots being joined. The level buttons are as in Garden Maze, with "Easy" over "10 dots". A finished level shows a star and no number.
 
 ### Game (Block Swap)
 - Top bar: Stop (X) on the left, "Moves N" in the center.
@@ -101,6 +102,19 @@ Fully responsive, based on window width, not device type.
 - After the third Picture they are "Next: Medium", or "All games" after Hard, and "Play again". The mockup keeps "Draw it again" there.
 - The Sheet uses the board width below, with corner radius 30, or 44 on wide windows at least 700 tall. Everything fits without scrolling from 320×568 and 568×320 up. On short screens the Sheet and the texts shrink, and in phone landscape the Sheet is on the left and the rest on the right.
 - Stopping before the third Picture saves nothing. Drawings are never saved.
+
+### Game (Connect the Dots)
+- Top bar as in Word Mix: Stop, the level name and the count, such as "1/3".
+- The Sheet is a white square with round corners. The Dots are on it, each with its Number.
+- Playing: "Start at 1", then "Find number 2" and so on, with "Tap the dots in order, or draw through them." At Medium and Hard there is a Hint button. There is no Start over.
+- Joined Dots and the line between them have the color of the Hidden Picture, and their Numbers fade. While the child draws, the line follows the finger from the last Dot.
+- The Next Dot has a yellow glow behind it: always at Easy, after a Hint at Medium and Hard.
+- Wrong Dot: "That was 7. Look for 5.", and the wrong Number is red.
+- Found: the picture is colored in, with "It's a duck!", a large "Next picture" button and a smaller "Do it again".
+- After the third Hidden Picture they are "Next: Medium", or "All games" after Hard, and "Play again". The mockup keeps "Do it again" there.
+- The Sheet has the size and corners it has in Finish the Picture. Everything fits without scrolling from 320×568 and 568×320 up. On short screens the Sheet, its Numbers and the texts shrink, and in phone landscape the Sheet is on the left and the rest on the right.
+- On the Sheet's 400: Dots are 12 wide, the line 7 thick, Numbers 16 high and the glow 36 wide.
+- Stopping before the third Hidden Picture saves nothing.
 
 ### Board sizing
 | | Stacked | Side by side |
@@ -179,6 +193,21 @@ There are no danger or success colors: v1 has no destructive actions, and winnin
 
 Each Picture has its own colors, in `src/games/finish-the-picture/pictures/`.
 
+### Connect the Dots Colors
+| Color | Value | Usage |
+|---|---|---|
+| Background | #0B7A75 | Picture and Game background |
+| Sheet | #FFFDF8 | The paper with the Dots |
+| Dot and Number | ink | Dots to join |
+| Joined Number | #8D7F95 | Numbers of joined Dots |
+| Wrong Number | #C4233B | A later Dot the child tapped |
+| Glow | primary | Behind the Next Dot |
+| Hint | #064B48 | Hint button |
+| Level, selected | #064B48, white text | Level buttons |
+| Level, unselected | #DDF3F1, #064B48 text | Level buttons |
+
+Each Hidden Picture has its own colors, in `src/games/connect-the-dots/hidden-pictures/`.
+
 Card picture backgrounds, for future games: #8FD3F7, #FF9CC6, #8FDDA8, #C3ACFF, #FFB27A, #FF938A.
 
 ### Block Colors
@@ -230,8 +259,9 @@ Main sizes, phone / wide: page title 42 / 64, details title 42 / 68, win title 4
 - Word Mix: the row of Places shakes for 400 ms when the Word is wrong. Letters move at once. Its other screens use only the fade below.
 - Make the Number: the Answer shakes for 400 ms when it is wrong. Numbers and Signs move at once. Its other screens use only the fade below.
 - Finish the Picture: Lines follow the finger at once. When the Picture is finished, its Details appear in 350 ms, growing slightly. Its other screens use only the fade below.
+- Connect the Dots: Dots are joined at once. The glow grows and shrinks in 1100 ms each way, and the found picture appears in 350 ms, growing slightly. Its other screens use only the fade below.
 - Screens and cards: a short fade in, at most 200 ms. It must never delay a tap.
-- When the device asks for reduced motion, all of these become instant.
+- When the device asks for reduced motion, all of these become instant, and the glow stays still.
 
 ## Accessibility
 - Every block has a label such as "Red, row 1, column 2" and reports whether it is picked.
@@ -244,6 +274,8 @@ Main sizes, phone / wide: page title 42 / 64, details title 42 / 68, win title 4
 - Make the Number by keyboard: after a Number is placed, focus goes to the next Number. A Number or Sign taken back is focused where it can be picked again. When the Puzzle is solved, focus goes to the Answer, just before the Next button; a new Puzzle starts at its first Number.
 - Finish the Picture: the Sheet reads "Half of a heart", then "Your finished heart". The count reads "Picture 1 of 3", and the result is announced with its Stars.
 - Finish the Picture by keyboard: all buttons work, but **drawing needs a finger, pen or mouse**. This is the one exception to the rules here. After Done, focus goes to the Sheet, just before the Next button; a new Picture also starts there.
+- Connect the Dots: the Next Dot is a button such as "Dot 5 of 20", and joining it says which one is next. The count reads "Picture 1 of 3". The Sheet never gives away the Hidden Picture; once found it reads "a duck".
+- Connect the Dots by keyboard: the button on the Next Dot has the focus, and Enter or Space joins it. When the picture is found, focus goes to the Sheet, just before the Next button; a new Hidden Picture starts at its first Dot.
 - Icon-only buttons have labels: "Back to all games", "Stop playing".
 - On the web, everything works by keyboard with a visible 4 px focus ring, except drawing in Finish the Picture.
 
@@ -261,6 +293,7 @@ The app loads nothing from a network, so these are rare:
 - `mockups/word-mix.html` — Word Mix, phone and web, all levels
 - `mockups/make-the-number.html` — Make the Number, phone and web, all levels
 - `mockups/finish-the-picture.html` — Finish the Picture, phone and web, all levels
+- `mockups/connect-the-dots.html` — Connect the Dots, phone and web, all levels
 
 All are bundled exports: open them in a browser to view. Six of the ten block faces are missing from the export.
 

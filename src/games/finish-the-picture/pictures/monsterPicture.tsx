@@ -1,6 +1,7 @@
 import { Circle, Path } from 'react-native-svg';
 
-import { Eye } from './Eye';
+import { Eye } from '@/shared/art/Eye';
+
 import type { Picture } from './picture.types';
 
 export const monsterPicture: Picture = {

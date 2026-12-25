@@ -1,11 +1,11 @@
 import { Circle, Ellipse } from 'react-native-svg';
 
+import { Eye } from '@/shared/art/Eye';
+import { Mirrored } from '@/shared/art/Mirrored';
+import { Stroke } from '@/shared/art/Stroke';
 import { colors } from '@/shared/theme/theme';
 
-import { Eye } from './Eye';
-import { Mirrored } from './Mirrored';
 import type { Picture } from './picture.types';
-import { Stroke } from './Stroke';
 
 const feeler = (
   <>

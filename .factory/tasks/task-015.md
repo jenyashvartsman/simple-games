@@ -5,12 +5,12 @@ Add Connect the Dots as the sixth game, up to the point of playing it: its scope
 
 ## Context
 
-- [ ] Read .factory/docs/app.md
-- [ ] Read .factory/docs/architecture.md
-- [ ] Read .factory/docs/frontend.md — the Game contract and "Adding a game"
-- [ ] Read .factory/docs/ux.md
-- [ ] Read .factory/docs/database.md — the save format does not change
-- [ ] Check mockups/connect-the-dots.html (open in a browser)
+- [x] Read .factory/docs/app.md
+- [x] Read .factory/docs/architecture.md
+- [x] Read .factory/docs/frontend.md — the Game contract and "Adding a game"
+- [x] Read .factory/docs/ux.md
+- [x] Read .factory/docs/database.md — the save format does not change
+- [x] Check mockups/connect-the-dots.html (open in a browser)
 
 ### Connect the Dots rules
 To be added to app.md in this task.
@@ -45,41 +45,41 @@ To be added to app.md in this task.
 ## Acceptance Criteria
 
 ### Functional (happy path)
-- [ ] The Games Directory shows Connect the Dots as the sixth card: 2 columns on phones, 3 from 700 wide
-- [ ] All cards are readable and nothing is cut off at 320, 390, 700 and 1280 wide
-- [ ] Game Details matches the mockup at 390 and 1280 wide: picture, text, three level buttons in one row ("Easy" over "10 dots"), and teal level colors
-- [ ] The game id is `connect-the-dots`; level ids are `easy`, `medium` and `hard`
-- [ ] The game picture matches the mockup art
-- [ ] The Game Details of the other five games look the same as before
-- [ ] The shell contains no Connect the Dots names or rules
+- [x] The Games Directory shows Connect the Dots as the sixth card: 2 columns on phones, 3 from 700 wide
+- [x] All cards are readable and nothing is cut off at 320, 390, 700 and 1280 wide
+- [x] Game Details matches the mockup at 390 and 1280 wide: picture, text, three level buttons in one row ("Easy" over "10 dots"), and teal level colors
+- [x] The game id is `connect-the-dots`; level ids are `easy`, `medium` and `hard`
+- [x] The game picture matches the mockup art
+- [x] The Game Details of the other five games look the same as before
+- [x] The shell contains no Connect the Dots names or rules
 
 ### Rules
-- [ ] Every Hidden Picture has exactly 10, 20 or 40 Dots for its level, in the same places as in the mockup
-- [ ] Every Hidden Picture can be finished by tapping its Dots in order, and by one line drawn through them
-- [ ] For random taps and lines, the same Dots are joined as by the mockup's own code
-- [ ] A later Dot is never joined, and a tap on it reports its Number
+- [x] Every Hidden Picture has exactly 10, 20 or 40 Dots for its level, in the same places as in the mockup
+- [x] Every Hidden Picture can be finished by tapping its Dots in order, and by one line drawn through them
+- [x] For random taps and lines, the same Dots are joined as by the mockup's own code
+- [x] A later Dot is never joined, and a tap on it reports its Number
 
 ### Empty state
-- [ ] Not applicable: a level always has Hidden Pictures. With nothing finished, the buttons show no stars
+- [x] Not applicable: a level always has Hidden Pictures. With nothing finished, the buttons show no stars
 
 ### Error state
-- [ ] An unknown Connect the Dots level in the web address goes to the Games Directory
+- [x] An unknown Connect the Dots level in the web address goes to the Games Directory
 
 ### Loading state
-- [ ] Not applicable: the art ships inside the app
+- [x] Not applicable: the art ships inside the app
 
 ### Animation
-- [ ] Only the existing screen fade; instant with reduced motion
+- [x] Only the existing screen fade; instant with reduced motion
 
 ### Docs
-- [ ] app.md: vision, target user, journey, domain model, core features, out of scope and design sources include Connect the Dots
-- [ ] ux.md: Connect the Dots screens, colors, motion and accessibility
-- [ ] frontend.md: folder tree and state. README.md: summary and features
+- [x] app.md: vision, target user, journey, domain model, core features, out of scope and design sources include Connect the Dots
+- [x] ux.md: Connect the Dots screens, colors, motion and accessibility
+- [x] frontend.md: folder tree and state. README.md: summary and features
 
 ### Technical
-- [ ] Type check passes
-- [ ] Build succeeds
-- [ ] Lint passes
+- [x] Type check passes
+- [x] Build succeeds
+- [x] Lint passes
 
 ## Dependencies
 - Task 014 — Finish the Picture: More Pictures (done)
@@ -96,7 +96,7 @@ To be added to app.md in this task.
 - Level buttons: selected #064B48 with white text; unselected #DDF3F1 with #064B48 text.
 - The mockup's code has the joining rules, and the Dots, the places of their Numbers, and the art of all nine Hidden Pictures.
 
-**Proposed differences from the mockup**
+**Differences from the mockup, confirmed by the developer on 2026-12-24**
 - The 3 Hidden Pictures are picked at random. The mockup always shows the same 3 in the same order. Until Task 017 there are only 3 per level, so only their order changes.
 - A finished level shows a star, as in Word Mix. The mockup saves nothing.
 
@@ -105,3 +105,13 @@ To be added to app.md in this task.
 - Until Task 016, `ConnectTheDotsPlay` is a plain screen with a working Stop button.
 - Check the rules with a temporary script. Do not add automated tests.
 - No new packages are needed.
+
+**Completed 2026-12-24.**
+
+- The rules are split into `tapDot`, `drawThroughDots`, `joinNextDot` and `isPictureFound`, which share a small `JoinedDots` state.
+- In 15,246 random taps and drawn lines over all nine Hidden Pictures, a temporary script joined the same Dots and found the same wrong ones as the mockup's own code.
+- The Game Details of the other five games are the same before and after at 320, 390, 700 and 1280 wide, apart from rendering noise: at most 16 pixels per page, by at most 3 of 255.
+- The 400 by 400 size moved to `src/shared/art/sheetSize.ts`, because `Mirrored` needs it.
+- At 320×568 Game Details scrolls to reach Start, as in the other games.
+
+Checked in Chrome only, on the exported web build with reduced motion on, not on Android or iPhone.

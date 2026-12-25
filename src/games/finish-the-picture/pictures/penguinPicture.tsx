@@ -1,6 +1,7 @@
 import { Ellipse, Path } from 'react-native-svg';
 
-import { Eye } from './Eye';
+import { Eye } from '@/shared/art/Eye';
+
 import type { Picture } from './picture.types';
 
 export const penguinPicture: Picture = {

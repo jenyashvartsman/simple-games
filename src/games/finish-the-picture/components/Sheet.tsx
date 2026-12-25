@@ -9,13 +9,13 @@ import {
 } from 'react-native';
 import Svg from 'react-native-svg';
 
+import { sheetSize } from '@/shared/art/sheetSize';
 import { useFocusRing } from '@/shared/components/useFocusRing';
 
 import { finishThePictureColors } from '../finishThePictureColors';
 import type { Guide } from '../finishThePictureLevels';
 import { finishThePictureText } from '../finishThePictureText';
 import type { Line, Point } from '../logic/drawing.types';
-import { sheetSize } from '../logic/sheet';
 import { canStartLine } from '../logic/startLine';
 import type { Picture } from '../pictures/picture.types';
 import { DrawnLine } from './DrawnLine';

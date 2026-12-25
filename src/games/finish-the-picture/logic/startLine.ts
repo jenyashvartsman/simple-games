@@ -1,5 +1,7 @@
+import { sheetSize } from '@/shared/art/sheetSize';
+
 import type { Line, Point } from './drawing.types';
-import { middleX, sheetSize } from './sheet';
+import { middleX } from './sheet';
 
 /** How far left of the Middle Line a Line can start. */
 const startMargin = 20;

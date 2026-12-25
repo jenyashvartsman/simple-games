@@ -1,6 +1,7 @@
-import { Eye } from './Eye';
+import { Eye } from '@/shared/art/Eye';
+import { Stroke } from '@/shared/art/Stroke';
+
 import type { Picture } from './picture.types';
-import { Stroke } from './Stroke';
 
 export const umbrellaPicture: Picture = {
   id: 'umbrella',

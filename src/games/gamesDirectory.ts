@@ -1,4 +1,5 @@
 import { blockSwapGame } from './block-swap/blockSwapGame';
+import { connectTheDotsGame } from './connect-the-dots/connectTheDotsGame';
 import { finishThePictureGame } from './finish-the-picture/finishThePictureGame';
 import type { Game, Level } from './game.types';
 import { gardenMazeGame } from './garden-maze/gardenMazeGame';
@@ -12,6 +13,7 @@ export const gamesDirectory: readonly Game[] = [
   wordMixGame,
   makeTheNumberGame,
   finishThePictureGame,
+  connectTheDotsGame,
 ];
 
 export function findGame(gameId: string): Game | undefined {

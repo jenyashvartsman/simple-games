@@ -6,7 +6,7 @@
 Current: **EXECUTE**
 
 ## Current Task
-Task 015 — Connect the Dots: Art and Rules
+Task 016 — Connect the Dots: Play
 
 ## Factory Phase (execution)
 `INIT` → `SCAFFOLD` → `CORE` → `FEATURES` → `POLISH`
@@ -34,12 +34,12 @@ Current: **FEATURES**
 | 012 | Finish the Picture: Art and Rules | 2026-12-23 |
 | 013 | Finish the Picture: Play | 2026-12-23 |
 | 014 | Finish the Picture: More Pictures | 2026-12-23 |
+| 015 | Connect the Dots: Art and Rules | 2026-12-24 |
 
 ## Pending Tasks
 
 | Task | Title | Phase |
 |------|-------|-------|
-| 015 | Connect the Dots: Art and Rules | FEATURES |
 | 016 | Connect the Dots: Play | FEATURES |
 | 017 | Connect the Dots: More Pictures | FEATURES |
 
@@ -47,4 +47,4 @@ Current: **FEATURES**
 _None_
 
 ## Last Note
-Task 014 is done: Finish the Picture has 36 pictures, picked at random. All five games are playable at every level, checked on the web only. Before a store release, choose the app ids, add a contact, and try the games on a real Android phone and iPhone, including drawing with a finger, the Back button and a screen reader.
+Task 015 is done: Connect the Dots is in the directory, with its art and rules. Its Game screen is a placeholder until Task 016.

@@ -1,11 +1,11 @@
 import { StyleSheet, View } from 'react-native';
 import Svg, { G, Path, Rect } from 'react-native-svg';
 
+import { Stroke } from '@/shared/art/Stroke';
 import { colors } from '@/shared/theme/theme';
 
 import { finishThePictureColors } from '../finishThePictureColors';
 import { butterflyPicture, butterflyWingSpots } from '../pictures/butterflyPicture';
-import { Stroke } from '../pictures/Stroke';
 import { ColoredShapes } from './ColoredShapes';
 import { DottedOutlines } from './DottedOutlines';
 import { MiddleLine } from './MiddleLine';

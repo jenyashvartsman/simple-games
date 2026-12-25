@@ -3,10 +3,10 @@ import { StyleSheet } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import Svg from 'react-native-svg';
 
+import { Mirrored } from '@/shared/art/Mirrored';
+import { sheetSize } from '@/shared/art/sheetSize';
 import { useGameMotion } from '@/shared/motion/useGameMotion';
 
-import { sheetSize } from '../logic/sheet';
-import { Mirrored } from '../pictures/Mirrored';
 import type { Picture } from '../pictures/picture.types';
 
 const startScale = 0.92;

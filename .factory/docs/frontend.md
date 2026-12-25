@@ -157,48 +157,83 @@ src/
 │   │       ├── SolvedPanel.tsx           ← Next number, or Next and Play again
 │   │       ├── MakeTheNumberPicture.tsx  ← picture for the card and details
 │   │       └── MakeTheNumberHowToPlay.tsx
-│   └── finish-the-picture/
-│       ├── finishThePictureGame.ts       ← implements the Game contract
-│       ├── finishThePictureText.ts
-│       ├── finishThePictureLevels.ts     ← Easy, Medium and Hard, with their Guide and Pictures
-│       ├── finishThePictureColors.ts     ← Sheet colors and level button colors
-│       ├── pictures/                     ← the art: one file per Picture, and shapes they share
-│       │   ├── picture.types.ts
-│       │   ├── heartPicture.tsx          ← and 35 more, twelve per level
-│       │   ├── Mirrored.tsx              ← shows left half shapes on the right half
-│       │   ├── Eye.tsx
-│       │   └── Stroke.tsx                ← a line with round ends
+│   ├── finish-the-picture/
+│   │   ├── finishThePictureGame.ts       ← implements the Game contract
+│   │   ├── finishThePictureText.ts
+│   │   ├── finishThePictureLevels.ts     ← Easy, Medium and Hard, with their Guide and Pictures
+│   │   ├── finishThePictureColors.ts     ← Sheet colors and level button colors
+│   │   ├── pictures/                     ← the art: one file per Picture
+│   │   │   ├── picture.types.ts
+│   │   │   └── heartPicture.tsx          ← and 35 more, twelve per level
+│   │   ├── logic/                        ← pure functions, no React
+│   │   │   ├── drawing.types.ts
+│   │   │   ├── sheet.ts                  ← where the Middle Line is
+│   │   │   ├── pickPictures.ts           ← 3 different random Pictures
+│   │   │   ├── startLine.ts              ← keeps Lines on the Missing Half
+│   │   │   ├── extendLine.ts
+│   │   │   ├── findOutlinePoints.ts      ← points along the Missing Half
+│   │   │   └── countStars.ts
+│   │   ├── state/
+│   │   │   ├── finishThePictureReducer.ts
+│   │   │   └── useFinishThePictureSession.ts
+│   │   └── components/
+│   │       ├── FinishThePicturePlay.tsx  ← the whole play area
+│   │       ├── Sheet.tsx                 ← the paper, and drawing on it
+│   │       ├── pencilCursor.ts           ← mouse cursor for drawing, web only
+│   │       ├── HalfPicture.tsx           ← left half and Guide
+│   │       ├── WholePicture.tsx          ← both halves, colored in
+│   │       ├── FinishedDetails.tsx       ← the face and other Details, and how they appear
+│   │       ├── DrawnLine.tsx             ← one of the child's Lines
+│   │       ├── MiddleLine.tsx            ← shapes only, for use inside an Svg, like the next four
+│   │       ├── ColoredShapes.tsx
+│   │       ├── Outlines.tsx
+│   │       ├── DottedOutlines.tsx
+│   │       ├── GuideDots.tsx
+│   │       ├── useFinishThePictureLayout.ts ← Sheet size and spacing for the window
+│   │       ├── PlayingPanel.tsx          ← title, instruction, Undo, Done
+│   │       ├── FinishedPanel.tsx         ← Stars, Next, Draw it again or Play again
+│   │       ├── StarRow.tsx
+│   │       ├── FinishThePicturePicture.tsx ← picture for the card and details
+│   │       └── FinishThePictureHowToPlay.tsx
+│   └── connect-the-dots/
+│       ├── connectTheDotsGame.ts         ← implements the Game contract
+│       ├── connectTheDotsText.ts
+│       ├── connectTheDotsLevels.ts       ← Easy, Medium and Hard, with their Hidden Pictures
+│       ├── connectTheDotsColors.ts       ← Sheet colors and level button colors
+│       ├── hidden-pictures/              ← the Dots and art: one file per Hidden Picture
+│       │   ├── hiddenPicture.types.ts
+│       │   └── starPicture.tsx           ← and 8 more, three per level
 │       ├── logic/                        ← pure functions, no React
-│       │   ├── drawing.types.ts
-│       │   ├── sheet.ts                  ← size of the Sheet, and its middle
-│       │   ├── pickPictures.ts           ← 3 different random Pictures
-│       │   ├── startLine.ts              ← keeps Lines on the Missing Half
-│       │   ├── extendLine.ts
-│       │   ├── findOutlinePoints.ts      ← points along the Missing Half
-│       │   └── countStars.ts
+│       │   ├── dot.types.ts
+│       │   ├── pickHiddenPictures.ts     ← 3 different random Hidden Pictures
+│       │   ├── findClosestDot.ts
+│       │   ├── joinNextDot.ts
+│       │   ├── tapDot.ts                 ← joins the Next Dot, or remembers a wrong one
+│       │   ├── drawThroughDots.ts        ← joins the Dots on the way of the finger
+│       │   └── isPictureFound.ts
 │       ├── state/
-│       │   ├── finishThePictureReducer.ts
-│       │   └── useFinishThePictureSession.ts
+│       │   ├── connectTheDotsReducer.ts
+│       │   └── useConnectTheDotsSession.ts
 │       └── components/
-│           ├── FinishThePicturePlay.tsx  ← the whole play area
-│           ├── Sheet.tsx                 ← the paper, and drawing on it
-│           ├── pencilCursor.ts           ← mouse cursor for drawing, web only
-│           ├── HalfPicture.tsx           ← left half and Guide
-│           ├── WholePicture.tsx          ← both halves, colored in
-│           ├── FinishedDetails.tsx       ← the face and other Details, and how they appear
-│           ├── DrawnLine.tsx             ← one of the child's Lines
-│           ├── MiddleLine.tsx            ← shapes only, for use inside an Svg, like the next four
-│           ├── ColoredShapes.tsx
-│           ├── Outlines.tsx
-│           ├── DottedOutlines.tsx
-│           ├── GuideDots.tsx
-│           ├── useFinishThePictureLayout.ts ← Sheet size and spacing for the window
-│           ├── PlayingPanel.tsx          ← title, instruction, Undo, Done
-│           ├── FinishedPanel.tsx         ← Stars, Next, Draw it again or Play again
-│           ├── StarRow.tsx
-│           ├── FinishThePicturePicture.tsx ← picture for the card and details
-│           └── FinishThePictureHowToPlay.tsx
+│           ├── ConnectTheDotsPlay.tsx    ← the whole play area
+│           ├── Sheet.tsx                 ← the paper, and tapping and drawing on it
+│           ├── NumberedDots.tsx          ← shapes only, for use inside an Svg
+│           ├── JoinedLine.tsx            ← shapes only, for use inside an Svg
+│           ├── Glow.tsx                  ← behind the Next Dot
+│           ├── NextDotButton.tsx         ← joins the Next Dot by keyboard or screen reader
+│           ├── FoundPicture.tsx          ← colored in, and how it appears
+│           ├── useConnectTheDotsLayout.ts ← Sheet size and spacing for the window
+│           ├── PlayingPanel.tsx          ← title, message, Hint
+│           ├── FoundPanel.tsx            ← result, Next, Do it again or Play again
+│           ├── ConnectTheDotsPicture.tsx ← picture for the card and details
+│           ├── pictureDigits.ts          ← the Numbers in that picture, as shapes
+│           └── ConnectTheDotsHowToPlay.tsx
 └── shared/                               ← not specific to any game
+    ├── art/                              ← shapes only, for use inside an Svg
+    │   ├── sheetSize.ts                  ← the 400 by 400 that pictures are measured on
+    │   ├── Mirrored.tsx                  ← shows left half shapes on the right half
+    │   ├── Eye.tsx
+    │   └── Stroke.tsx                    ← a line with round ends
     ├── theme/
     │   ├── theme.ts                      ← copied from .factory/ux/theme.ts
     │   ├── useFluidSize.ts               ← sizes that grow with the window, between two limits
@@ -269,10 +304,10 @@ No changes to `screens` or `app` should be needed.
 ## State Management
 React only, no state library.
 
-- **Play Session:** `useReducer` inside the game. For Block Swap it holds the starting arrangement, the current arrangement, the picked block and the move count. Solved is computed from the board, never stored. For Garden Maze it holds the Maze and the trail of Squares the Mouse has been in. What is visible, and whether the Cheese is found, are computed. For Word Mix it holds the 5 Words with their Mixes and Places, and which one is current. Solved and wrong are computed. Make the Number does the same with its 5 Puzzles and their Answers; what an Answer makes is also computed. Finish the Picture holds the Lines of the current Picture, whether it is finished, and the best Stars of each Picture so far.
+- **Play Session:** `useReducer` inside the game. For Block Swap it holds the starting arrangement, the current arrangement, the picked block and the move count. Solved is computed from the board, never stored. For Garden Maze it holds the Maze and the trail of Squares the Mouse has been in. What is visible, and whether the Cheese is found, are computed. For Word Mix it holds the 5 Words with their Mixes and Places, and which one is current. Solved and wrong are computed. Make the Number does the same with its 5 Puzzles and their Answers; what an Answer makes is also computed. Finish the Picture holds the Lines of the current Picture, whether it is finished, and the best Stars of each Picture so far. Connect the Dots holds how many Dots of the current Hidden Picture are joined, the wrong Dot, the Hint and where the finger is. Found is computed.
 - **Saved Progress:** one context, loaded once at startup. Updates change memory first, then write to storage.
 - **Selected level:** read directly from saved progress, so it is also right after Next. The first level if there is none.
-- `onFinish` is called exactly once per solved board, finished Maze, fifth solved Word, fifth solved Puzzle or third finished Picture.
+- `onFinish` is called exactly once per solved board, finished Maze, fifth solved Word, fifth solved Puzzle, third finished Picture or third found Hidden Picture.
 
 ## API Layer
 None. The app makes no network requests, apart from the web version loading its own files.

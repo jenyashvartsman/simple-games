@@ -1,7 +1,8 @@
 import { Path } from 'react-native-svg';
 
+import { Mirrored } from '@/shared/art/Mirrored';
+
 import { finishThePictureColors } from '../finishThePictureColors';
-import { Mirrored } from '../pictures/Mirrored';
 import type { Picture } from '../pictures/picture.types';
 
 /** The Missing Half as dotted lines to follow. For use inside an Svg. */

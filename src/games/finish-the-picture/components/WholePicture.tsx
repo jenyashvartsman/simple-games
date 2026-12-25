@@ -1,4 +1,5 @@
-import { Mirrored } from '../pictures/Mirrored';
+import { Mirrored } from '@/shared/art/Mirrored';
+
 import type { Picture } from '../pictures/picture.types';
 import { ColoredShapes } from './ColoredShapes';
 import { Outlines } from './Outlines';

@@ -1,10 +1,10 @@
 # App Design — Simple Games
 
 ## Vision
-Simple Games is a small collection of simple games for kids aged 4–10, on the web, Android and iPhone. It exists because a child should be able to open an app and just play: no subscription, no ads, no unsafe clicks, no sign-up and no data tracking. Once installed, it works without internet. The first game is **Block Swap**, a color-sorting puzzle. The second is **Garden Maze**, where a mouse looks for cheese in the dark. The third is **Word Mix**, where a child puts the letters of a word back in order. The fourth is **Make the Number**, where a child adds, subtracts and multiplies to reach a big number. The fifth is **Finish the Picture**, where a child draws the missing half of a picture. The app is built so more games can be added later.
+Simple Games is a small collection of simple games for kids aged 4–10, on the web, Android and iPhone. It exists because a child should be able to open an app and just play: no subscription, no ads, no unsafe clicks, no sign-up and no data tracking. Once installed, it works without internet. The first game is **Block Swap**, a color-sorting puzzle. The second is **Garden Maze**, where a mouse looks for cheese in the dark. The third is **Word Mix**, where a child puts the letters of a word back in order. The fourth is **Make the Number**, where a child adds, subtracts and multiplies to reach a big number. The fifth is **Finish the Picture**, where a child draws the missing half of a picture. The sixth is **Connect the Dots**, where a child joins numbered dots to find a hidden picture. The app is built so more games can be added later.
 
 ## Target User
-**Primary: kids aged 4–10**, playing on their own on a phone, tablet or desktop. The youngest cannot read yet, so pictures, color and icons must carry the meaning, and text only supports them. There are two exceptions. Word Mix suits children who are starting to read, and Make the Number suits children who can add. Their Hints keep others from getting stuck. They want to start playing at once and feel they succeeded.
+**Primary: kids aged 4–10**, playing on their own on a phone, tablet or desktop. The youngest cannot read yet, so pictures, color and icons must carry the meaning, and text only supports them. There are three exceptions. Word Mix suits children who are starting to read, Make the Number suits children who can add, and Connect the Dots suits children who know their numbers: up to 10 at Easy, 20 at Medium and 40 at Hard. Their Hints keep others from getting stuck, and at Easy the next dot always glows. They want to start playing at once and feel they succeeded.
 
 **Secondary: the grown-ups who install it.** They want something they can hand to a child without supervising every tap. The About screen is written for them.
 
@@ -18,7 +18,7 @@ Today these families use free games that come with ads, subscriptions, purchases
 ## Core User Journey
 1. The child opens the app and sees "Pick a game" with a large picture card per game.
 2. They tap a game and see its picture, a short how-to with a visual example, and its levels.
-3. They pick a level (for Block Swap, a board size from 3×3 to 10×10; for Garden Maze, Word Mix and Finish the Picture, Easy, Medium or Hard; Make the Number adds Expert and Master).
+3. They pick a level (for Block Swap, a board size from 3×3 to 10×10; for Garden Maze, Word Mix, Finish the Picture and Connect the Dots, Easy, Medium or Hard; Make the Number adds Expert and Master).
 4. They tap Start and the game fills the screen.
 5. They play. They can start over, or tap X to go back to the game details, at any time.
 6. They finish and see a result, such as "You did it! Solved in 4 moves".
@@ -27,9 +27,9 @@ Today these families use free games that come with ads, subscriptions, purchases
 ## Domain Model
 - The **Games Directory** lists many **Games**.
 - A **Game** has a name, picture, short description, how-to-play content and an ordered list of **Levels**.
-- A **Level** belongs to one Game. **Each Game defines its own kind of levels**: Block Swap uses board sizes, Garden Maze, Word Mix and Finish the Picture use Easy / Medium / Hard, Make the Number adds Expert and Master. Shared code must not assume a fixed set.
+- A **Level** belongs to one Game. **Each Game defines its own kind of levels**: Block Swap uses board sizes, Garden Maze, Word Mix, Finish the Picture and Connect the Dots use Easy / Medium / Hard, Make the Number adds Expert and Master. Shared code must not assume a fixed set.
 - A **Play Session** is one Game played at one Level. It ends in a **Result**, or is stopped early with no Result.
-- A **Result** belongs to one Play Session. Its measure depends on the Game (Block Swap counts moves; fewer is better. Finish the Picture counts Stars; more is better. Garden Maze, Word Mix and Make the Number only record that the level is finished).
+- A **Result** belongs to one Play Session. Its measure depends on the Game (Block Swap counts moves; fewer is better. Finish the Picture counts Stars; more is better. Garden Maze, Word Mix, Make the Number and Connect the Dots only record that the level is finished).
 - **Saved Progress** is kept on the device per Game: the last Level picked and the best Result for each Level.
 
 ### Block Swap
@@ -112,6 +112,29 @@ Today these families use free games that come with ads, subscriptions, purchases
 - Opening a level and **Play again** both pick new Pictures.
 - Drawings are never saved. They are gone when the child moves on.
 
+### Connect the Dots
+- A **Hidden Picture** is an outline made of numbered **Dots**. The child joins the Dots in order, starting at 1, to find out what it is.
+- The Dots are on a square **Sheet**, 400 by 400. Each Dot has its **Number** next to it.
+- There are three levels with three Hidden Pictures each:
+
+| Level | Dots | Hidden Pictures |
+|---|---|---|
+| Easy | 10 | Star, fish, ice cream |
+| Medium | 20 | Duck, whale, mushroom |
+| Hard | 40 | Dinosaur, elephant, octopus |
+
+- The **Next Dot** is the one after the last Dot joined. Only the Next Dot can be **joined**. Joining it draws a straight line to it from the Dot before.
+- The child can tap the Dots one by one, or draw through them without lifting the finger. Both can be mixed.
+  - A tap means the closest Dot less than 28 away.
+  - A finger that is drawing joins the Next Dot when that is the closest Dot, less than 18 away. Other Dots on the way are ignored.
+- Tapping a later Dot joins nothing. The child is told which Number it was and which to look for, and that Number turns red until the Next Dot is joined. There is no penalty. Tapping a joined Dot, or an empty place, does nothing.
+- The Next Dot **glows** at Easy. At Medium and Hard it glows after a **Hint**, until it is joined. Hints are unlimited and free.
+- When the last Dot is joined, the outline closes by itself and the Hidden Picture is **found**: it is colored in, and the child is told what it is. Until then nothing gives away its name.
+- **Do it again** starts the same Hidden Picture over.
+- A Play Session is 3 different Hidden Pictures, picked at random from the level's own.
+- The level is **finished** when all 3 are found. There is nothing to measure.
+- Opening a level and **Play again** both pick new Hidden Pictures.
+
 ## Core Features (v1)
 1. A child can browse all games in the Games Directory.
 2. A child can view a game's details: picture, how to play and levels.
@@ -121,15 +144,16 @@ Today these families use free games that come with ads, subscriptions, purchases
 6. A child can play Word Mix at Easy, Medium and Hard, with 5 random words each time and free hints.
 7. A child can play Make the Number at five levels, with 5 random puzzles each time and free hints.
 8. A child can play Finish the Picture at Easy, Medium and Hard, drawing the missing half of 3 random pictures each time for stars.
-9. A child can stop playing at any time, and can start a Block Swap or Garden Maze level over.
-10. A child sees a result after finishing and can go to the next level or play again.
-11. The app remembers the last level picked and the best result per level, on the device only.
-12. A child can see which levels they have finished, with the best result if the game has one.
-13. A grown-up can read the About screen.
-14. The app works without internet once installed.
+9. A child can play Connect the Dots at Easy, Medium and Hard, joining numbered dots to find 3 random pictures each time, with free hints.
+10. A child can stop playing at any time, and can start a Block Swap or Garden Maze level over.
+11. A child sees a result after finishing and can go to the next level or play again.
+12. The app remembers the last level picked and the best result per level, on the device only.
+13. A child can see which levels they have finished, with the best result if the game has one.
+14. A grown-up can read the About screen.
+15. The app works without internet once installed.
 
 ## Out of Scope (v1)
-- Any game other than Block Swap, Garden Maze, Word Mix, Make the Number and Finish the Picture
+- Any game other than Block Swap, Garden Maze, Word Mix, Make the Number, Finish the Picture and Connect the Dots
 - Free drawing, and saving or sharing drawings
 - Accounts, sign-up or profiles
 - Ads, purchases or subscriptions
@@ -167,6 +191,7 @@ Today these families use free games that come with ads, subscriptions, purchases
 - `mockups/word-mix.html` — Word Mix: directory, details and all levels, including the solved state. The app differs: it has 100 Words per level, not 5, and the Words and their Mixes are random. Phones keep two columns in the directory, although it shows one.
 - `mockups/make-the-number.html` — Make the Number: directory, details and all levels, including the wrong and solved states. The app differs: its Puzzles are random, not 5 fixed ones per level, and its levels have names, not numbers.
 - `mockups/finish-the-picture.html` — Finish the Picture: directory, details and all levels, including a half-drawn and a finished picture. The app differs: it has twelve Pictures per level, not three, and picks 3 at random. It saves the best total of Stars, and has "Play again" after the third Picture.
+- `mockups/connect-the-dots.html` — Connect the Dots: directory, details and all levels, including half-joined dots and a found picture. The app differs: it picks its Hidden Pictures at random, shows a star on finished levels, and has "Play again" after the third Hidden Picture.
 
 ## Open Questions
 - [x] Languages: English only in v1. More will be added later.

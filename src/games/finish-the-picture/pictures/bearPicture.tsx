@@ -1,10 +1,10 @@
 import { Circle, Ellipse } from 'react-native-svg';
 
+import { Eye } from '@/shared/art/Eye';
+import { Stroke } from '@/shared/art/Stroke';
 import { colors } from '@/shared/theme/theme';
 
-import { Eye } from './Eye';
 import type { Picture } from './picture.types';
-import { Stroke } from './Stroke';
 
 export const bearPicture: Picture = {
   id: 'bear',

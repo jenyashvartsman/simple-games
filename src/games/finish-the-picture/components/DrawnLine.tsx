@@ -1,7 +1,8 @@
 import { memo } from 'react';
 
+import { Stroke } from '@/shared/art/Stroke';
+
 import type { Line } from '../logic/drawing.types';
-import { Stroke } from '../pictures/Stroke';
 import { lineWidth } from './Outlines';
 
 /** A smooth path: it curves through the middle of each pair of points. */

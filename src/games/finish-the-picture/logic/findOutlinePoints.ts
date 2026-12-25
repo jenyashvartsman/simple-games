@@ -1,5 +1,6 @@
+import { sheetSize } from '@/shared/art/sheetSize';
+
 import type { Point } from './drawing.types';
-import { sheetSize } from './sheet';
 
 /** Largest distance between two points next to each other. */
 export const pointSpacing = 8;
