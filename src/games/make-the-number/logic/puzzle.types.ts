@@ -29,6 +29,10 @@ export type FullAnswer = {
   signs: readonly Sign[];
 };
 
+/** What the child drags. `fromIndex` is the Place it was in, or null if it was in none. */
+export type DraggedPiece =
+  { type: 'number'; number: number } | { type: 'sign'; sign: Sign; fromIndex: number | null };
+
 export type Puzzle = {
   target: number;
   /** The Numbers to pick from. They are all different. */

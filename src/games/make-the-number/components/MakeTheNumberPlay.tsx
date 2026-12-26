@@ -1,11 +1,16 @@
-import { useEffect, useRef, type ComponentRef } from 'react';
+import { useEffect, useRef, useState, type ComponentRef } from 'react';
 import { AccessibilityInfo, Platform, ScrollView, StyleSheet, View } from 'react-native';
 
 import { GameTopBar } from '@/shared/components/GameTopBar';
+import { DraggedItem } from '@/shared/drag/DraggedItem';
+import { grabbingCursor } from '@/shared/drag/dragCursor';
+import { findCenter } from '@/shared/drag/findCenter';
+import { findClosest, type ScreenPoint } from '@/shared/drag/findClosest';
+import { useDrag } from '@/shared/drag/useDrag';
 import { useGameMotion } from '@/shared/motion/useGameMotion';
 
 import type { PlayProps } from '../../game.types';
-import type { Sign } from '../logic/puzzle.types';
+import type { DraggedPiece, Sign } from '../logic/puzzle.types';
 import { workLeftToRight } from '../logic/workLeftToRight';
 import { workOut } from '../logic/workOut';
 import { makeTheNumberColors } from '../makeTheNumberColors';
@@ -13,9 +18,11 @@ import { findPuzzleRules } from '../makeTheNumberLevels';
 import { makeTheNumberText } from '../makeTheNumberText';
 import { useMakeTheNumberSession } from '../state/useMakeTheNumberSession';
 import { AnswerRow } from './AnswerRow';
+import { NumberFace } from './NumberFace';
 import { NumberTiles } from './NumberTiles';
 import { PlayingPanel } from './PlayingPanel';
 import { SignButtons } from './SignButtons';
+import { SignFace } from './SignFace';
 import { SolvedPanel } from './SolvedPanel';
 import { Target } from './Target';
 import { useAnswerFocus } from './useAnswerFocus';
@@ -36,14 +43,44 @@ export function MakeTheNumberPlay({
   const screen = useMakeTheNumberLayout(puzzleRules);
   const { isRoomy, isSideBySide, sideWidth } = screen;
   const { answerRow, keepPickButton, beforeMove } = useAnswerFocus(puzzle, isSolved);
+  const [isPieceHeld, setIsPieceHeld] = useState(false);
+  const placeViews = useRef({
+    number: new Map<number, ComponentRef<typeof View>>(),
+    sign: new Map<number, ComponentRef<typeof View>>(),
+  });
   const { enter } = useGameMotion();
   const scrollArea = useRef<ComponentRef<typeof ScrollView>>(null);
 
   const text = makeTheNumberText.play;
   const message = wrongAnswer
     ? text.notYet(workOut(wrongAnswer), workLeftToRight(wrongAnswer))
-    : text.whatToTap(puzzleRules);
+    : text.dragOrTap(puzzleRules);
   const solvedTitle = makeTheNumberText.solved.title(target);
+
+  const keepPlaceView = (
+    type: DraggedPiece['type'],
+    index: number,
+    place: ComponentRef<typeof View> | null,
+  ) => {
+    if (place) placeViews.current[type].set(index, place);
+    else placeViews.current[type].delete(index);
+  };
+  const findPlaceAt = (piece: DraggedPiece, center: ScreenPoint): number | null => {
+    const places = [...placeViews.current[piece.type]];
+    const closest = findClosest(
+      center,
+      places.map(([, place]) => findCenter(place)),
+      screen.answer.tileSize,
+    );
+    return closest === null ? null : places[closest][0];
+  };
+  const { drag, grab, dragArea } = useDrag<DraggedPiece, number>({
+    canDrag: !isSolved,
+    findTarget: ({ item: piece, center }) => findPlaceAt(piece, center),
+    onDrop: session.dropPiece,
+    onHold: setIsPieceHeld,
+  });
+  const draggedPiece = drag ? drag.item : null;
 
   // Android and browsers announce the live region below; iPhones have no live regions.
   const news = isSolved ? solvedTitle : wrongAnswer && message;
@@ -91,10 +128,19 @@ export function MakeTheNumberPlay({
     session.playAgain();
   };
 
+  /** As big as where it was picked up. */
+  const findPieceSize = (piece: DraggedPiece): number => {
+    if (piece.type === 'sign') {
+      return piece.fromIndex === null ? screen.signs.size : screen.answer.signSize;
+    }
+    return answer.numbers.includes(piece.number) ? screen.answer.tileSize : screen.tiles.tileSize;
+  };
+  const draggedSize = draggedPiece ? findPieceSize(draggedPiece) : 0;
+
   const sideStyle = isSideBySide ? { width: sideWidth } : styles.stacked;
 
   return (
-    <View style={styles.playArea}>
+    <View {...dragArea} style={[styles.playArea, drag && grabbingCursor]}>
       <View style={screen.topBarPadding}>
         <GameTopBar
           status={level.name}
@@ -109,6 +155,7 @@ export function MakeTheNumberPlay({
       <ScrollView
         ref={scrollArea}
         alwaysBounceVertical={false}
+        scrollEnabled={!isPieceHeld}
         contentContainerStyle={[
           styles.content,
           isSideBySide ? styles.contentSideBySide : { gap: screen.gap },
@@ -123,6 +170,10 @@ export function MakeTheNumberPlay({
             isSolved={isSolved}
             isWrong={wrongAnswer !== null}
             answerLayout={screen.answer}
+            draggedPiece={draggedPiece}
+            targetIndex={drag ? drag.target : null}
+            onPlaceView={keepPlaceView}
+            onGrab={grab}
             onTakeBackNumber={takeBackNumber}
             onTakeBackSign={takeBackSign}
           />
@@ -133,7 +184,9 @@ export function MakeTheNumberPlay({
               puzzle={puzzle}
               tilesLayout={screen.tiles}
               onNumberButton={keepPickButton}
+              draggedPiece={draggedPiece}
               onPlace={placeNumber}
+              onGrab={grab}
             />
           )}
           <View accessibilityLiveRegion="polite">
@@ -161,6 +214,7 @@ export function MakeTheNumberPlay({
                       signsLayout={screen.signs}
                       onSignButton={keepPickButton}
                       onPlace={placeSign}
+                      onGrab={grab}
                     />
                   )
                 }
@@ -170,6 +224,19 @@ export function MakeTheNumberPlay({
           </View>
         </View>
       </ScrollView>
+      {drag && (
+        <DraggedItem
+          center={drag.centerInArea}
+          size={draggedSize}
+          borderRadius={drag.item.type === 'number' ? draggedSize * 0.22 : draggedSize / 2}
+        >
+          {drag.item.type === 'number' ? (
+            <NumberFace number={drag.item.number} tileSize={draggedSize} />
+          ) : (
+            <SignFace sign={drag.item.sign} size={draggedSize} />
+          )}
+        </DraggedItem>
+      )}
     </View>
   );
 }

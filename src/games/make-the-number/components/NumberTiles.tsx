@@ -1,7 +1,7 @@
 import type { ComponentRef } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View, type GestureResponderEvent } from 'react-native';
 
-import type { Puzzle } from '../logic/puzzle.types';
+import type { DraggedPiece, Puzzle } from '../logic/puzzle.types';
 import { makeTheNumberColors } from '../makeTheNumberColors';
 import { makeTheNumberText } from '../makeTheNumberText';
 import { NumberTile } from './NumberTile';
@@ -10,13 +10,22 @@ import type { MakeTheNumberLayout } from './useMakeTheNumberLayout';
 type NumberTilesProps = {
   puzzle: Puzzle;
   tilesLayout: MakeTheNumberLayout['tiles'];
+  draggedPiece: DraggedPiece | null;
   /** Called with the button of each Number, or null once it is gone. */
   onNumberButton: (number: number, button: ComponentRef<typeof View> | null) => void;
   onPlace: (number: number) => void;
+  onGrab: (piece: DraggedPiece, event: GestureResponderEvent) => boolean;
 };
 
 /** The Numbers to pick from. One that is in the Answer leaves a faded gap. */
-export function NumberTiles({ puzzle, tilesLayout, onNumberButton, onPlace }: NumberTilesProps) {
+export function NumberTiles({
+  puzzle,
+  tilesLayout,
+  draggedPiece,
+  onNumberButton,
+  onPlace,
+  onGrab,
+}: NumberTilesProps) {
   const { numbers, answer } = puzzle;
   const { tilesPerRow, tileSize, gap } = tilesLayout;
   const { numbers: groupLabel, number: numberLabel } = makeTheNumberText.play;
@@ -52,7 +61,9 @@ export function NumberTiles({ puzzle, tilesLayout, onNumberButton, onPlace }: Nu
                 tileSize={tileSize}
                 gap={gap}
                 rowGap={gap}
+                isDragged={draggedPiece?.type === 'number' && draggedPiece.number === number}
                 onPress={() => onPlace(number)}
+                onGrab={(event) => onGrab({ type: 'number', number }, event)}
               />
             ),
           )}

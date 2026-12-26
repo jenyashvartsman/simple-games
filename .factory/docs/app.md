@@ -82,7 +82,10 @@ Today these families use free games that come with ads, subscriptions, purchases
 | Master | + − × | 6 | 5 | 2 to 9 | 36 to 60 |
 
 - One Number is always left over. Each Number can be used once. A Sign can be used many times.
-- Tapping a Number puts it in the first empty Place for a Number, and tapping a Sign puts it in the first empty Place for a Sign. Tapping either one in the Answer takes it back. At Easy the Signs are already there and stay there.
+- The child can drag a Number into any Place for a Number, and a Sign into any Place for a Sign. Near a Place is good enough. They can also be dragged from one Place to another, or out of the Answer again.
+- A Number dropped on a full Place sends the Number there back, and a Sign replaces the Sign there. Dragging between two full Places makes the two change places.
+- Tapping works too: a Number goes to the first empty Place for a Number, and a Sign to the first empty Place for a Sign. Tapping either one in the Answer takes it back.
+- At Easy the Signs are already there and stay there.
 - × goes first, as in school: 2 + 3 × 4 makes 14.
 - The Puzzle is **solved** when every Place is full and the Answer makes the Target. Any Answer that makes it is right, not only the one the app had in mind.
 - When every Place is full but the Answer makes something else, the child is told what it makes and can change it. There is no penalty.

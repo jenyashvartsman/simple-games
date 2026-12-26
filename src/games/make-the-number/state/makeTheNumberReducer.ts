@@ -1,8 +1,10 @@
+import { dropNumber } from '../logic/dropNumber';
+import { dropSign } from '../logic/dropSign';
 import { giveHint } from '../logic/giveHint';
 import { isPuzzleSolved } from '../logic/isPuzzleSolved';
 import { placeNumber } from '../logic/placeNumber';
 import { placeSign } from '../logic/placeSign';
-import type { Puzzle, Sign } from '../logic/puzzle.types';
+import type { DraggedPiece, Puzzle, Sign } from '../logic/puzzle.types';
 import { takeBackNumber, takeBackSign } from '../logic/takeBack';
 
 export type MakeTheNumberSession = {
@@ -17,6 +19,7 @@ export type MakeTheNumberAction =
   | { type: 'placeSign'; sign: Sign }
   | { type: 'takeBackNumber'; numberIndex: number }
   | { type: 'takeBackSign'; signIndex: number }
+  | { type: 'dropPiece'; piece: DraggedPiece; toIndex: number | null }
   | { type: 'giveHint' }
   | { type: 'nextPuzzle' }
   | { type: 'playAgain'; newPuzzles: readonly Puzzle[] };
@@ -48,6 +51,15 @@ export function makeTheNumberReducer(
       return changeCurrentPuzzle(session, takeBackNumber(puzzle, action.numberIndex));
     case 'takeBackSign':
       return changeCurrentPuzzle(session, takeBackSign(puzzle, action.signIndex));
+    case 'dropPiece': {
+      const { piece, toIndex } = action;
+      return changeCurrentPuzzle(
+        session,
+        piece.type === 'number'
+          ? dropNumber(puzzle, piece.number, toIndex)
+          : dropSign(puzzle, piece.sign, piece.fromIndex, toIndex),
+      );
+    }
     case 'giveHint':
       return changeCurrentPuzzle(session, giveHint(puzzle));
     case 'nextPuzzle':

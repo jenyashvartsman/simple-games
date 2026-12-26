@@ -1,10 +1,11 @@
 import type { ComponentRef, Ref } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View, type GestureResponderEvent } from 'react-native';
 
-import { Heading } from '@/shared/components/AppText';
 import { useFocusRing } from '@/shared/components/useFocusRing';
+import { grabCursor } from '@/shared/drag/dragCursor';
+import { colors } from '@/shared/theme/theme';
 
-import { makeTheNumberColors } from '../makeTheNumberColors';
+import { NumberFace } from './NumberFace';
 
 type NumberTileProps = {
   ref?: Ref<ComponentRef<typeof View>>;
@@ -12,10 +13,16 @@ type NumberTileProps = {
   /** Read by screen readers, such as "Take back 3". */
   label: string;
   isSolved?: boolean;
+  /** Faded, because the finger drags it. */
+  isDragged?: boolean;
+  /** Whether what is dragged would take its Place. */
+  isTarget?: boolean;
   tileSize: number;
   gap: number;
   rowGap: number;
   onPress: () => void;
+  /** A finger touched it, and may start to drag. */
+  onGrab?: (event: GestureResponderEvent) => boolean;
 };
 
 /** One Number. Half of the gap on each side can be tapped too. */
@@ -24,37 +31,27 @@ export function NumberTile({
   number,
   label,
   isSolved = false,
+  isDragged = false,
+  isTarget = false,
   tileSize,
   gap,
   rowGap,
   onPress,
+  onGrab,
 }: NumberTileProps) {
   const { isRingVisible, focusRingStyle, focusHandlers } = useFocusRing(true);
-  const edge = tileSize * 0.09;
   const borderRadius = tileSize * 0.22;
-  const digitSize = tileSize * 0.52;
 
   const tile = (
-    <View style={[{ width: tileSize, height: tileSize, borderRadius }, focusRingStyle]}>
-      <View style={[styles.edge, isSolved && styles.edgeSolved, { borderRadius }]}>
-        <View
-          style={[
-            styles.face,
-            isSolved && styles.faceSolved,
-            { top: -edge, bottom: edge, borderRadius },
-          ]}
-        />
-        <Heading
-          accessibilityRole="none"
-          allowFontScaling={false}
-          style={[
-            styles.digits,
-            { fontSize: digitSize, lineHeight: digitSize, paddingTop: tileSize * 0.06 },
-          ]}
-        >
-          {number}
-        </Heading>
-      </View>
+    <View
+      style={[
+        { width: tileSize, height: tileSize, borderRadius },
+        focusRingStyle,
+        isTarget && styles.target,
+        isDragged && styles.ghost,
+      ]}
+    >
+      <NumberFace number={number} tileSize={tileSize} isSolved={isSolved} />
     </View>
   );
   const cellStyle = { paddingHorizontal: gap / 2, paddingVertical: rowGap / 2 };
@@ -73,8 +70,14 @@ export function NumberTile({
       accessibilityRole="button"
       accessibilityLabel={label}
       onPress={onPress}
+      onStartShouldSetResponderCapture={onGrab}
       {...focusHandlers}
-      style={[styles.button, cellStyle, isRingVisible && styles.buttonInFront]}
+      style={[
+        styles.button,
+        cellStyle,
+        (isRingVisible || isTarget) && styles.buttonInFront,
+        grabCursor,
+      ]}
     >
       {tile}
     </Pressable>
@@ -86,20 +89,11 @@ const styles = StyleSheet.create({
   button: { outlineStyle: 'solid', outlineWidth: 0 },
   // The ring is wider than the gap, so it must not go behind the next tile.
   buttonInFront: { zIndex: 1 },
-  edge: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    overflow: 'hidden',
-    backgroundColor: makeTheNumberColors.numberTileEdge,
+  ghost: { opacity: 0.35 },
+  target: {
+    outlineStyle: 'solid',
+    outlineWidth: 5,
+    outlineOffset: 0,
+    outlineColor: colors.primary,
   },
-  edgeSolved: { backgroundColor: makeTheNumberColors.solvedTileEdge },
-  face: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    backgroundColor: makeTheNumberColors.numberTile,
-  },
-  faceSolved: { backgroundColor: makeTheNumberColors.solvedTile },
-  digits: { userSelect: 'none' },
 });

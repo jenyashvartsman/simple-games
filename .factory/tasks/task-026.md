@@ -5,10 +5,10 @@ Let the child drag Numbers and Signs into any matching Place of the Answer, move
 
 ## Context
 
-- [ ] Read .factory/docs/app.md — Make the Number rules
-- [ ] Read .factory/docs/frontend.md — folder structure and domain boundaries
-- [ ] Read .factory/docs/ux.md — Game (Make the Number), Motion, Accessibility
-- [ ] Read src/shared/drag/useDrag.ts and Task 025 — the same rules for Letters
+- [x] Read .factory/docs/app.md — Make the Number rules
+- [x] Read .factory/docs/frontend.md — folder structure and domain boundaries
+- [x] Read .factory/docs/ux.md — Game (Make the Number), Motion, Accessibility
+- [x] Read src/shared/drag/useDrag.ts and Task 025 — the same rules for Letters
 
 ## Rules
 
@@ -34,21 +34,21 @@ Let the child drag Numbers and Signs into any matching Place of the Answer, move
 
 ## Acceptance Criteria
 
-- [ ] A Number can be dragged into any Place for a Number, and a Sign into any Place for a Sign
-- [ ] A Number dropped near a Place for a Sign goes to the closest Place for a Number, or back
-- [ ] Dropping on a full Place, and dragging between two Places, follow the rules above
-- [ ] Dragging out of the Answer takes a Number or Sign back
-- [ ] The Place it would go into is bright during the Drag
-- [ ] The dragged Number or Sign is in front of everything and is never cut off
-- [ ] At Easy the Signs cannot be dragged
-- [ ] A Puzzle can be solved by dragging, and by mixing dragging and tapping
-- [ ] Changing one full but wrong Answer into another by dragging shakes the Answer again and updates what it makes
-- [ ] A Hint works when there are empty Places in the middle of the Answer
-- [ ] A Drag never also counts as a tap; tapping, Tab and Enter work as before, including where the focus goes
-- [ ] Dragging works at Easy, Medium and Master, at 390 and 1280 wide and in phone landscape, where the Answer has one or two lines, and nothing new needs scrolling
-- [ ] Type check passes
-- [ ] Build succeeds
-- [ ] Lint passes
+- [x] A Number can be dragged into any Place for a Number, and a Sign into any Place for a Sign
+- [x] A Number dropped near a Place for a Sign goes to the closest Place for a Number, or back
+- [x] Dropping on a full Place, and dragging between two Places, follow the rules above
+- [x] Dragging out of the Answer takes a Number or Sign back
+- [x] The Place it would go into is bright during the Drag
+- [x] The dragged Number or Sign is in front of everything and is never cut off
+- [x] At Easy the Signs cannot be dragged
+- [x] A Puzzle can be solved by dragging, and by mixing dragging and tapping
+- [x] Changing one full but wrong Answer into another by dragging shakes the Answer again and updates what it makes
+- [x] A Hint works when there are empty Places in the middle of the Answer
+- [x] A Drag never also counts as a tap; tapping, Tab and Enter work as before, including where the focus goes
+- [x] Dragging works at Easy, Medium and Master, at 390 and 1280 wide and in phone landscape, where the Answer has one or two lines, and nothing new needs scrolling
+- [x] Type check passes
+- [x] Build succeeds
+- [x] Lint passes
 
 ## Empty, Error, Loading and Animation
 - **Empty, Error, Loading:** nothing new.
@@ -71,3 +71,11 @@ Planned differences from `mockups/make-the-number.html`, which has tapping only:
 - Dragging is added, and tapping stays.
 - Message: "Drag or tap three numbers and two signs." instead of "Tap three numbers and two signs." When wrong: "That makes 19. Try changing it." instead of "Tap to change it." Check that they take no more lines than `useMakeTheNumberLayout` allows, or shorten them.
 - Word Mix and Make the Number have similar rules, but games never import each other. Only the touch handling in `src/shared/drag/` is shared.
+
+**Completed 2026-12-25.** Checked in Chrome only, with an emulated touch screen at 390×844 (Easy, Medium, Master), 320×568 (Master) and 568×320 (Expert), and a mouse at 1280×800 (Easy, Master). Not checked on Android or iPhone.
+
+- `src/shared/drag/findClosest.ts` finds the closest Place, so there is no `findClosestPlace.ts` here.
+- New `NumberFace.tsx` and `SignFace.tsx`: the look of a Number and a Sign, shared by the buttons and the dragged copy. `moveBetweenPlaces.ts` holds what Numbers and Signs have in common.
+- The Places are measured on the screen during a Drag, because the Answer can have one or two lines, or be next to the Numbers.
+- The new messages take no more lines than the layout allows.
+- An interrupted drag, such as by a phone call, was not tried.

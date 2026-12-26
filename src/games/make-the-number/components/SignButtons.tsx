@@ -1,7 +1,7 @@
 import type { ComponentRef } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View, type GestureResponderEvent } from 'react-native';
 
-import type { Sign } from '../logic/puzzle.types';
+import type { DraggedPiece, Sign } from '../logic/puzzle.types';
 import { makeTheNumberText } from '../makeTheNumberText';
 import { SignButton } from './SignButton';
 import type { MakeTheNumberLayout } from './useMakeTheNumberLayout';
@@ -11,10 +11,17 @@ type SignButtonsProps = {
   signsLayout: MakeTheNumberLayout['signs'];
   onSignButton: (sign: Sign, button: ComponentRef<typeof View> | null) => void;
   onPlace: (sign: Sign) => void;
+  onGrab: (piece: DraggedPiece, event: GestureResponderEvent) => boolean;
 };
 
 /** The Signs to pick from. Each can be used many times, so they always stay. */
-export function SignButtons({ signs, signsLayout, onSignButton, onPlace }: SignButtonsProps) {
+export function SignButtons({
+  signs,
+  signsLayout,
+  onSignButton,
+  onPlace,
+  onGrab,
+}: SignButtonsProps) {
   const { signs: groupLabel, sign: signLabel } = makeTheNumberText.play;
 
   return (
@@ -27,6 +34,7 @@ export function SignButtons({ signs, signsLayout, onSignButton, onPlace }: SignB
           label={signLabel(sign)}
           {...signsLayout}
           onPress={() => onPlace(sign)}
+          onGrab={(event) => onGrab({ type: 'sign', sign, fromIndex: null }, event)}
         />
       ))}
     </View>

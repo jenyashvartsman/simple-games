@@ -140,6 +140,9 @@ src/
 │   │   │   ├── placeNumber.ts
 │   │   │   ├── placeSign.ts
 │   │   │   ├── takeBack.ts               ← takes back a Number or a Sign
+│   │   │   ├── dropNumber.ts             ← puts a dragged Number in a chosen Place, or back
+│   │   │   ├── dropSign.ts               ← the same for a Sign
+│   │   │   ├── moveBetweenPlaces.ts      ← what both of them do with the Places
 │   │   │   ├── giveHint.ts
 │   │   │   ├── isAnswerFull.ts
 │   │   │   └── isPuzzleSolved.ts
@@ -152,8 +155,10 @@ src/
 │   │       ├── AnswerRow.tsx             ← the Answer in one or two lines, and its shake
 │   │       ├── NumberTiles.tsx           ← the Numbers to pick from, with gaps for used ones
 │   │       ├── NumberTile.tsx            ← one Number, as a button until the Puzzle is solved
+│   │       ├── NumberFace.tsx            ← what a Number looks like, also while it is dragged
 │   │       ├── SignButtons.tsx           ← the Signs to pick from
 │   │       ├── SignButton.tsx            ← one Sign
+│   │       ├── SignFace.tsx              ← what a Sign looks like, also while it is dragged
 │   │       ├── useAnswerFocus.ts         ← keeps keyboard focus when a Number or Sign moves, web only
 │   │       ├── useMakeTheNumberLayout.ts ← sizes and spacing for the window
 │   │       ├── PlayingPanel.tsx          ← Signs, message, Hint

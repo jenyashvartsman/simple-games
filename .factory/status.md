@@ -3,10 +3,10 @@
 ## Current Phase
 `BOOTSTRAP` → `FILL DOCS` → `DISCOVERY` → `SKILLS` → `TASKS` → `EXECUTE` → `EXTRACT`
 
-Current: **EXECUTE**
+Current: **EXTRACT**
 
 ## Current Task
-**026** — Make the Number: Drag Numbers and Signs
+_None in progress. No tasks are pending_
 
 ## Factory Phase (execution)
 `INIT` → `SCAFFOLD` → `CORE` → `FEATURES` → `POLISH`
@@ -45,15 +45,15 @@ Current: **POLISH**
 | 023 | Share Repeated Panel Parts | 2026-12-25 |
 | 024 | Block Swap: Drag Blocks | 2026-12-25 |
 | 025 | Word Mix: Drag Letters | 2026-12-25 |
+| 026 | Make the Number: Drag Numbers and Signs | 2026-12-25 |
 
 ## Pending Tasks
 
 | Task | Title | Phase |
 |------|-------|-------|
-| 026 | Make the Number: Drag Numbers and Signs | POLISH |
 
 ## Blockers
 _None_
 
 ## Last Note
-Task 025 is done: Word Mix letters can be dragged or tapped. Dragging was checked in Chrome only, so try it on a real Android phone and iPhone.
+Tasks 024 to 026 are done: Block Swap, Word Mix and Make the Number can be played by dragging as well as tapping. All seven games are playable, and were checked in Chrome only. The web version is published on the next push to `main`, once Pages is set to "GitHub Actions" in the repository settings. Before a store release, choose the app ids, add a contact, and try the games on a real Android phone and iPhone, above all dragging.

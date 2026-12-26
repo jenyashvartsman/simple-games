@@ -88,8 +88,9 @@ Fully responsive, based on window width, not device type.
 - Top bar as in Word Mix: Stop, the level name and the count, such as "1/5".
 - From top to bottom: "Make" and the Target, the Answer, the Numbers, the Signs, a message and a Hint button. Easy has no row of Signs. There is no Start over.
 - Places have a dashed outline: square for a Number, round for a Sign. A Number that has been used leaves a faded gap.
-- Playing: "Tap three numbers and two signs."
-- Full but wrong: the Answer shakes, with "That makes 19. Tap to change it." If working from left to right gives something else, it is "× goes first. That makes 19." A total below zero reads "less than 0".
+- Playing: "Drag or tap three numbers and two signs." The mockup has tapping only.
+- A dragged Number or Sign follows the finger in front of everything, with a shadow, and leaves a faded copy behind. A Sign to pick from stays as it is. The Place it would go into has a yellow edge.
+- Full but wrong: the Answer shakes, with "That makes 19. Try changing it." If working from left to right gives something else, it is "× goes first. That makes 19." A total below zero reads "less than 0".
 - Solved: the Numbers turn green, with "You made 50!" and a large "Next number" button. After the fifth Puzzle it is "Next: Medium", or "All games" after Master, with a smaller "Play again" button. The mockup has only one button.
 - Stopping before the fifth Puzzle saves nothing.
 - Largest sizes, phone / wide: Target text 104 / 120; Answer Numbers 78 / 112 and Signs 44 / 60; Numbers to pick 76 with four, 64 with five or six / 96; Signs to pick 64. Phones break the Answer after the third Number, and show six Numbers in two rows.
@@ -290,7 +291,7 @@ Main sizes, phone / wide: page title 42 / 64, details title 42 / 68, win title 4
 - Block swap: 220 ms ease. Pick up and fade: 150 ms ease. A dragged block follows the finger at once.
 - Garden Maze: the Mouse moves one Square in 180 ms, always along its path, also when the child taps quickly. Start over puts it back at once. Its other screens use only the fade below.
 - Word Mix: the row of Places shakes for 400 ms each time the Word is wrong. Letters move at once, and a dragged one follows the finger. Its other screens use only the fade below.
-- Make the Number: the Answer shakes for 400 ms when it is wrong. Numbers and Signs move at once. Its other screens use only the fade below.
+- Make the Number: the Answer shakes for 400 ms each time it is wrong. Numbers and Signs move at once, and a dragged one follows the finger. Its other screens use only the fade below.
 - Finish the Picture: Lines follow the finger at once. When the Picture is finished, its Details appear in 350 ms, growing slightly. Its other screens use only the fade below.
 - Connect the Dots: Dots are joined at once. The glow grows and shrinks in 1100 ms each way, and the found picture appears in 350 ms, growing slightly. Its other screens use only the fade below.
 - Hanoi Tower: a dragged Ring follows the finger at once. A Ring slides to its place in 220 ms. Its other screens use only the fade below.

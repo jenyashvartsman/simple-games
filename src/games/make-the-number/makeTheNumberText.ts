@@ -5,7 +5,7 @@ const countWords: Record<number, string> = { 2: 'two', 3: 'three', 4: 'four', 5:
 const signWords: Record<Sign, string> = { '+': 'plus', '−': 'minus', '×': 'times' };
 
 /** Such as "three numbers and two signs". With one Sign, the Signs are already there. */
-const whatToTap = ({ signs, numbersUsed }: PuzzleRules) => {
+const whatToUse = ({ signs, numbersUsed }: PuzzleRules) => {
   const numbers = `${countWords[numbersUsed]} numbers`;
   return signs.length === 1 ? numbers : `${numbers} and ${countWords[numbersUsed - 1]} signs`;
 };
@@ -22,7 +22,7 @@ export const makeTheNumberText = {
     expert: 'Expert',
     master: 'Master',
   },
-  howToPlay: (rules: PuzzleRules) => `Use ${whatToTap(rules)} to make the big number at the top.`,
+  howToPlay: (rules: PuzzleRules) => `Use ${whatToUse(rules)} to make the big number at the top.`,
   play: {
     make: 'Make',
     puzzleCount: (puzzleNumber: number, puzzles: number) => `${puzzleNumber}/${puzzles}`,
@@ -39,10 +39,10 @@ export const makeTheNumberText = {
     signs: 'Signs',
     sign: (sign: Sign) => signWords[sign],
     takeBackSign: (sign: Sign) => `Take back ${signWords[sign]}`,
-    whatToTap: (rules: PuzzleRules) => `Tap ${whatToTap(rules)}.`,
+    dragOrTap: (rules: PuzzleRules) => `Drag or tap ${whatToUse(rules)}.`,
     notYet: (total: number, leftToRightTotal: number) => {
       const makes = `That makes ${total < 0 ? 'less than 0' : total}.`;
-      return total === leftToRightTotal ? `${makes} Tap to change it.` : `× goes first. ${makes}`;
+      return total === leftToRightTotal ? `${makes} Try changing it.` : `× goes first. ${makes}`;
     },
     hint: 'Hint',
   },

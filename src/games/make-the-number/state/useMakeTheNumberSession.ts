@@ -4,7 +4,7 @@ import type { Result } from '../../game.types';
 import { isAnswerFull } from '../logic/isAnswerFull';
 import { isPuzzleSolved } from '../logic/isPuzzleSolved';
 import { pickPuzzles } from '../logic/pickPuzzles';
-import type { PuzzleRules, Sign } from '../logic/puzzle.types';
+import type { DraggedPiece, PuzzleRules, Sign } from '../logic/puzzle.types';
 import {
   findCurrentPuzzle,
   isLastPuzzle,
@@ -46,6 +46,9 @@ export function useMakeTheNumberSession(
     placeSign: (sign: Sign) => dispatch({ type: 'placeSign', sign }),
     takeBackNumber: (numberIndex: number) => dispatch({ type: 'takeBackNumber', numberIndex }),
     takeBackSign: (signIndex: number) => dispatch({ type: 'takeBackSign', signIndex }),
+    /** Into a Place for a Number or for a Sign, or out of the Answer with null. */
+    dropPiece: (piece: DraggedPiece, toIndex: number | null) =>
+      dispatch({ type: 'dropPiece', piece, toIndex }),
     giveHint: () => dispatch({ type: 'giveHint' }),
     nextPuzzle: () => dispatch({ type: 'nextPuzzle' }),
     playAgain: () => dispatch({ type: 'playAgain', newPuzzles: pickPuzzles(puzzleRules) }),

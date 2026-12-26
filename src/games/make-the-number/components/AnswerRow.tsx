@@ -1,12 +1,13 @@
 import type { ComponentRef, Ref } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View, type GestureResponderEvent } from 'react-native';
 import Animated from 'react-native-reanimated';
 
 import { useFocusRing } from '@/shared/components/useFocusRing';
 import { useShake } from '@/shared/motion/useShake';
+import { colors } from '@/shared/theme/theme';
 
 import { isAnswerFull } from '../logic/isAnswerFull';
-import type { Puzzle } from '../logic/puzzle.types';
+import type { DraggedPiece, Puzzle } from '../logic/puzzle.types';
 import { makeTheNumberColors } from '../makeTheNumberColors';
 import { makeTheNumberText } from '../makeTheNumberText';
 import { NumberTile } from './NumberTile';
@@ -19,6 +20,16 @@ type AnswerRowProps = {
   isSolved: boolean;
   isWrong: boolean;
   answerLayout: MakeTheNumberLayout['answer'];
+  draggedPiece: DraggedPiece | null;
+  /** The Place it would go into, counted among the Places for a Number or for a Sign. */
+  targetIndex: number | null;
+  /** Called with each Place, full or empty, or null once it is gone. */
+  onPlaceView: (
+    type: DraggedPiece['type'],
+    index: number,
+    place: ComponentRef<typeof View> | null,
+  ) => void;
+  onGrab: (piece: DraggedPiece, event: GestureResponderEvent) => boolean;
   onTakeBackNumber: (numberIndex: number) => void;
   onTakeBackSign: (signIndex: number) => void;
 };
@@ -30,6 +41,10 @@ export function AnswerRow({
   isSolved,
   isWrong,
   answerLayout,
+  draggedPiece,
+  targetIndex,
+  onPlaceView,
+  onGrab,
   onTakeBackNumber,
   onTakeBackSign,
 }: AnswerRowProps) {
@@ -42,11 +57,14 @@ export function AnswerRow({
   const cellMargin = { marginHorizontal: gap / 2 };
   const numberPlace = (numberIndex: number) => {
     const number = answer.numbers[numberIndex];
+    const isTarget = draggedPiece?.type === 'number' && targetIndex === numberIndex;
     if (number === null) {
       return (
         <View
+          ref={(place) => onPlaceView('number', numberIndex, place)}
           style={[
             styles.emptyPlace,
+            isTarget && styles.targetPlace,
             cellMargin,
             {
               width: tileSize,
@@ -60,23 +78,30 @@ export function AnswerRow({
     }
     return (
       <NumberTile
+        ref={(place) => onPlaceView('number', numberIndex, place)}
         number={number}
         label={text.takeBackNumber(number)}
         isSolved={isSolved}
         tileSize={tileSize}
         gap={gap}
         rowGap={rowGap}
+        isDragged={draggedPiece?.type === 'number' && draggedPiece.number === number}
+        isTarget={isTarget}
         onPress={() => onTakeBackNumber(numberIndex)}
+        onGrab={(event) => onGrab({ type: 'number', number }, event)}
       />
     );
   };
   const signPlace = (signIndex: number) => {
     const sign = answer.signs[signIndex];
+    const isTarget = draggedPiece?.type === 'sign' && targetIndex === signIndex;
     if (sign === null) {
       return (
         <View
+          ref={(place) => onPlaceView('sign', signIndex, place)}
           style={[
             styles.emptyPlace,
+            isTarget && styles.targetPlace,
             cellMargin,
             { width: signSize, height: signSize, borderRadius: signSize / 2 },
           ]}
@@ -86,11 +111,15 @@ export function AnswerRow({
     const canTakeBack = !isSolved && signsToPick.length > 1;
     return (
       <SignButton
+        ref={(place) => onPlaceView('sign', signIndex, place)}
         sign={sign}
         label={canTakeBack ? text.takeBackSign(sign) : text.sign(sign)}
         size={signSize}
         gap={gap}
         tapHeight={tileSize}
+        isDragged={draggedPiece?.type === 'sign' && draggedPiece.fromIndex === signIndex}
+        isTarget={isTarget}
+        onGrab={(event) => onGrab({ type: 'sign', sign, fromIndex: signIndex }, event)}
         onPress={canTakeBack ? () => onTakeBackSign(signIndex) : undefined}
       />
     );
@@ -142,4 +171,5 @@ const styles = StyleSheet.create({
     borderColor: makeTheNumberColors.placeOutline,
     backgroundColor: makeTheNumberColors.place,
   },
+  targetPlace: { borderStyle: 'solid', borderColor: colors.primary },
 });
