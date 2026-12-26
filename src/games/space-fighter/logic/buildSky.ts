@@ -2,7 +2,14 @@ import type { WindowShape } from '@/shared/theme/useWindowShape';
 
 import type { Wave, WavePlan } from '../waves/wave.types';
 import { findSkyWidth } from './findSkyWidth';
-import { alienColors, type Alien, type Sky, type SkyRules, type SmallAlien } from './sky.types';
+import {
+  alienColors,
+  fullLife,
+  type Alien,
+  type Sky,
+  type SkyRules,
+  type SmallAlien,
+} from './sky.types';
 
 /** Every Alien of a Wave in its place, and the Ship waiting in the middle. */
 export function buildSky(wave: Wave, windowShape: WindowShape, rules: SkyRules): Sky {
@@ -33,6 +40,7 @@ export function buildSky(wave: Wave, windowShape: WindowShape, rules: SkyRules):
     dizzyLeft: 0,
     safeLeft: 0,
     bumps: 0,
+    lifeLeft: fullLife,
     aliensZapped: 0,
   };
 }

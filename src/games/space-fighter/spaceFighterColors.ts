@@ -10,6 +10,7 @@ export const spaceFighterColors = {
   /** How many hits the Big Alien still takes. */
   bigAlienBar: { left: colors.primary, gone: '#2B3FA6' },
   starPower: colors.primary,
+  lifeBar: { full: '#F0433A', empty: '#7C8DEB' },
 } as const;
 
 export const spaceFighterLevelColors: LevelColors = {

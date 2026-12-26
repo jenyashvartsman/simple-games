@@ -33,6 +33,18 @@ export const starArt: Art = {
   ],
 };
 
+/** In front of the Life Bar. */
+export const heartArt: Art = {
+  ...size,
+  shapes: [
+    fill(
+      'M30 54C8 38 3 28 3 19A13.5 13.5 0 0 1 30 15A13.5 13.5 0 0 1 57 19C57 28 52 38 30 54Z',
+      '#F0433A',
+    ),
+    line('M12 20Q12 13 18 12', 5, '#FF9CC6'),
+  ],
+};
+
 /** What a zapped Alien leaves for a moment. */
 export const burstArt: Art = {
   ...size,

@@ -17,20 +17,22 @@ import { ArtShapes } from './ArtShapes';
 import { paintBackground } from './paintSky';
 import type { SpaceFighterLayout } from './useSpaceFighterLayout';
 
-type ClearedPanelProps = {
+type WaveEndPanelProps = {
   /** The result, which gets the keyboard focus. */
   ref?: Ref<ComponentRef<typeof View>>;
   layout: SpaceFighterLayout;
   title: string;
   /** Such as "Nothing bumped your ship!". */
-  score: string;
+  text: string;
+  /** The Ship leans to one side. */
+  isWornOut: boolean;
   buttons: Omit<ComponentProps<typeof EndButtons>, 'layout' | 'isInRow'>;
 };
 
-/** What takes the place of a Sky without Aliens: the result and the buttons. */
-export function ClearedPanel({ ref, layout, title, score, buttons }: ClearedPanelProps) {
-  const { space, cleared } = layout;
-  const { isInRow, padding, gap, shipHeight, titleSize, titleLine, textSize, textLine } = cleared;
+/** What takes the place of the Sky at the end of a Wave: how it went, and the buttons. */
+export function WaveEndPanel({ ref, layout, title, text, isWornOut, buttons }: WaveEndPanelProps) {
+  const { space, waveEnd } = layout;
+  const { isInRow, padding, gap, shipHeight, titleSize, titleLine, textSize, textLine } = waveEnd;
   const { focusRingStyle, focusHandlers } = useFocusRing(true);
   const { reveal } = useGameMotion();
   const shown = useSharedValue(reveal === 0 ? 1 : 0);
@@ -54,7 +56,10 @@ export function ClearedPanel({ ref, layout, title, score, buttons }: ClearedPane
       <Animated.View style={[styles.content, { gap }, popStyle]}>
         <View
           aria-hidden
-          style={{ width: (shipHeight * shipArt.width) / shipArt.height, height: shipHeight }}
+          style={[
+            { width: (shipHeight * shipArt.width) / shipArt.height, height: shipHeight },
+            isWornOut && styles.wornOut,
+          ]}
         >
           <Svg width="100%" height="100%" viewBox={`0 0 ${shipArt.width} ${shipArt.height}`}>
             <ArtShapes art={shipArt} />
@@ -66,9 +71,9 @@ export function ClearedPanel({ ref, layout, title, score, buttons }: ClearedPane
           </Heading>
           <Body
             weight="bold"
-            style={[styles.score, evenLines, { fontSize: textSize, lineHeight: textLine }]}
+            style={[styles.text, evenLines, { fontSize: textSize, lineHeight: textLine }]}
           >
-            {score}
+            {text}
           </Body>
         </View>
         <View style={!isInRow && styles.buttons}>
@@ -86,9 +91,10 @@ const styles = StyleSheet.create({
     backgroundColor: spaceFighterColors.sky,
   },
   background: { ...StyleSheet.absoluteFill, borderRadius: 26, overflow: 'hidden' },
+  wornOut: { opacity: 0.6, transform: [{ rotate: '24deg' }, { scale: 0.85 }] },
   content: { alignItems: 'center' },
   result: { borderRadius: 12 },
   title: { textAlign: 'center', color: colors.primary },
-  score: { textAlign: 'center', color: colors.textOnDark },
+  text: { textAlign: 'center', color: colors.textOnDark },
   buttons: { width: '100%', maxWidth: 340 },
 });

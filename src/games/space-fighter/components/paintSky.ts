@@ -3,12 +3,12 @@ import { colors } from '@/shared/theme/theme';
 
 import { alienArt, bigAlienArt } from '../art/alienArt';
 import type { Art } from '../art/art.types';
-import { burstArt, gooArt, starArt } from '../art/flyingArt';
+import { burstArt, gooArt, heartArt, starArt } from '../art/flyingArt';
 import { circle } from '../art/shapes';
 import { shipArt } from '../art/shipArt';
 import { skyStars } from '../art/smallStars';
 import { findAlienPlace, type AlienPlace } from '../logic/findAlienPlace';
-import { skyMeasures, type Alien, type BigAlien, type Sky } from '../logic/sky.types';
+import { fullLife, skyMeasures, type Alien, type BigAlien, type Sky } from '../logic/sky.types';
 import { spaceFighterColors } from '../spaceFighterColors';
 
 /** How much of its height the background drifts down per second. */
@@ -45,6 +45,7 @@ const shipStamp = toStamp(shipArt);
 const gooStamp = toStamp(gooArt);
 const starStamp = toStamp(starArt);
 const burstStamp = toStamp(burstArt);
+const heartStamp = toStamp(heartArt);
 
 const smallStarsStamp: Stamp = {
   width: 400,
@@ -135,6 +136,32 @@ export function paintSky(brush: Brush, painting: SkyPainting) {
   const ship = { x: sky.shipX, y: shipY };
   if (sky.starPowerLeft > 0) paintStarPower(brush, scale, ship, shipSize * 0.775);
   paint(shipStamp, ship, shipSize * 1.27, isCalm ? {} : findShipLook(sky));
+  paintLifeBar(brush, painting);
+}
+
+/** A heart and the parts of the Life Bar, in the bottom left corner, below the Ship. */
+function paintLifeBar(brush: Brush, { sky, scale, isCalm }: SkyPainting) {
+  const { full, empty } = spaceFighterColors.lifeBar;
+  const skyHeight = skyMeasures[sky.windowShape].height * scale;
+  // On short windows there is little room below the Ship.
+  const height = Math.min(16, scale * 4.5);
+  const heartSize = height * 1.5 * (sky.dizzyLeft > 0 && !isCalm ? 1.3 : 1);
+  const middleY = skyHeight - Math.min(20, scale * 4.2);
+  const heartX = 26;
+  const heartScale = heartSize / heartStamp.height;
+  brush.paintAt({ x: heartX - heartSize / 2, y: middleY - heartSize / 2, scale: heartScale }, () =>
+    brush.paintStamp(heartStamp),
+  );
+
+  const width = height * 1.5;
+  for (let part = 0; part < fullLife; part++) {
+    const left = heartX + height + part * (width + 3);
+    const isFull = part < sky.lifeLeft;
+    // Empty parts are also slimmer, so the bar does not depend on color.
+    const partHeight = isFull ? height : height * 0.4;
+    const box = { left, top: middleY - partHeight / 2, width, height: partHeight };
+    brush.fillBox(box, partHeight * 0.3, isFull ? full : empty);
+  }
 }
 
 type StampLook = { turn?: number; opacity?: number };

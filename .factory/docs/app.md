@@ -4,7 +4,7 @@
 Simple Games is a small collection of simple games for kids aged 4–10, on the web, Android and iPhone. It exists because a child should be able to open an app and just play: no subscription, no ads, no unsafe clicks, no sign-up and no data tracking. Once installed, it works without internet. The first game is **Block Swap**, a color-sorting puzzle. The second is **Garden Maze**, where a mouse looks for cheese in the dark. The third is **Word Mix**, where a child puts the letters of a word back in order. The fourth is **Make the Number**, where a child adds, subtracts and multiplies to reach a big number. The fifth is **Finish the Picture**, where a child draws the missing half of a picture. The sixth is **Connect the Dots**, where a child joins numbered dots to find a hidden picture. The seventh is **Hanoi Tower**, where a child moves a tower ring by ring to another peg. The eighth is **Brick Breaker**, where a child bounces a ball to break rows of bricks. The ninth is **Space Fighter**, where a child flies a rocket ship and zaps silly aliens. The app is built so more games can be added later.
 
 ## Target User
-**Primary: kids aged 4–10**, playing on their own on a phone, tablet or desktop. The youngest cannot read yet, so pictures, color and icons must carry the meaning, and text only supports them. There are three exceptions. Word Mix suits children who are starting to read, Make the Number suits children who can add, and Connect the Dots suits children who know their numbers: up to 10 at Easy, 20 at Medium and 40 at Hard. Their Hints keep others from getting stuck, and at Easy the next dot always glows. Hanoi Tower needs no reading, but takes planning, so it has Hints too. Brick Breaker and Space Fighter need quick hands but no reading, and nobody can lose. They want to start playing at once and feel they succeeded.
+**Primary: kids aged 4–10**, playing on their own on a phone, tablet or desktop. The youngest cannot read yet, so pictures, color and icons must carry the meaning, and text only supports them. There are three exceptions. Word Mix suits children who are starting to read, Make the Number suits children who can add, and Connect the Dots suits children who know their numbers: up to 10 at Easy, 20 at Medium and 40 at Hard. Their Hints keep others from getting stuck, and at Easy the next dot always glows. Hanoi Tower needs no reading, but takes planning, so it has Hints too. Brick Breaker and Space Fighter need quick hands but no reading. Nobody can lose Brick Breaker; in Space Fighter a child may have to try a wave again. They want to start playing at once and feel they succeeded.
 
 **Secondary: the grown-ups who install it.** They want something they can hand to a child without supervising every tap. The About screen is written for them.
 
@@ -210,8 +210,10 @@ Today these families use free games that come with ads, subscriptions, purchases
 - A Big Alien takes 14, 28 or 40 hits. A bar above it shows how many are left.
 - The Aliens sway from side to side. In a **Dive**, one Alien swoops toward where the Ship was, leaves at the bottom and comes back to its place from the top.
 - **Goo** falls straight down from an Alien, or from the Big Alien.
-- Goo or a diving Alien that touches the Ship is a **Bump**. The Ship is dizzy and does not zap for 0.9 seconds, and nothing can bump it again for 3 seconds. There are no lives, and a child cannot lose.
-- Now and then a zapped Alien drops a **Star**. A Ship that catches it has **Star Power** for 6 seconds: it zaps in three directions.
+- Goo or a diving Alien that touches the Ship is a **Bump**. The Ship is dizzy and does not zap for 0.9 seconds, and nothing can bump it again for 3 seconds.
+- The Ship has a **Life Bar** with 5 parts, at every level. It is full at the start of each Wave, and each Bump takes one part.
+- When the Life Bar is empty, the Ship is **worn out** and the Wave ends without a Result. **Try again** brings back all Aliens of the same Wave, with a full Life Bar. Waves cleared before stay cleared.
+- Now and then a zapped Alien drops a **Star**. A Ship that catches it has **Star Power** for 6 seconds: it zaps in three directions. The Star also fills one part of the Life Bar.
 - The Wave is **cleared** when all Aliens are gone. The child is told how many Bumps there were.
 - The level is **finished** when all 3 Waves are cleared. There is nothing to measure.
 - **Start over** and **Do it again** bring back all Aliens of the same Wave. Opening a level and **Play again** both pick new Waves.
@@ -228,7 +230,7 @@ Today these families use free games that come with ads, subscriptions, purchases
 9. A child can play Connect the Dots at Easy, Medium and Hard, joining numbered dots to find 3 random pictures each time, with free hints.
 10. A child can play Hanoi Tower at Easy, Medium and Hard, moving a tower of 3, 4 or 5 rings to another peg, with free hints.
 11. A child can play Brick Breaker at Easy, Medium and Hard, breaking 3 random pictures made of bricks with a bouncing ball, without lives or losing.
-12. A child can play Space Fighter at Easy, Medium and Hard, zapping 3 random waves of aliens each time, without lives or losing.
+12. A child can play Space Fighter at Easy, Medium and Hard, zapping 3 random waves of aliens each time, with a life bar and as many tries as they like.
 13. A child can stop playing at any time, and can start a Block Swap, Garden Maze or Hanoi Tower level, a Brick Breaker board or a Space Fighter wave, over.
 14. A child sees a result after finishing and can go to the next level or play again.
 15. The app remembers the last level picked and the best result per level, on the device only.
@@ -278,7 +280,7 @@ Today these families use free games that come with ads, subscriptions, purchases
 - `mockups/connect-the-dots.html` — Connect the Dots: directory, details and all levels, including half-joined dots and a found picture. The app differs: it has twelve Hidden Pictures per level, not three, and picks 3 at random. It shows a star on finished levels, and has "Play again" after the third Hidden Picture.
 - `mockups/hanoi-tower.html` — Hanoi Tower: directory, details and all levels, including a dragged ring and the moved tower. The app differs: tapping works as well as dragging, it counts the Moves during play and saves the fewest, and it has "All games" and "Play again" at the end like the other games.
 - `mockups/brick-breaker.html` — Brick Breaker: directory, details and all nine Boards, including the Ball in the air and a cleared Board. The app differs: its Boards are 24 Shapes, picked at random, not three fixed Boards per level. A finger drags the Paddle, which does not jump to it, and a tap does not launch the Ball. It saves finished levels, has "Play again" after the third Board and "All games" after Hard, and limits how far a Board stretches.
-- `mockups/space-fighter.html` — Space Fighter: directory, details and all nine of its Waves, including a Dive with Goo and a cleared Wave. The app differs: it has nine Waves per level, not three, and picks 3 at random. A finger drags the Ship, which does not jump to it, and a tap does not start the Wave. It saves finished levels, has "Play again" after the third Wave and "All games" after Hard, and limits how far the Sky stretches.
+- `mockups/space-fighter.html` — Space Fighter: directory, details and all nine of its Waves, including a Dive with Goo and a cleared Wave. The app differs: the Ship has a Life Bar, and a Wave can end without being cleared. It has nine Waves per level, not three, and picks 3 at random. A finger drags the Ship, which does not jump to it, and a tap does not start the Wave. It saves finished levels, has "Play again" after the third Wave and "All games" after Hard, and limits how far the Sky stretches.
 
 ## Open Questions
 - [x] Languages: English only in v1. More will be added later.

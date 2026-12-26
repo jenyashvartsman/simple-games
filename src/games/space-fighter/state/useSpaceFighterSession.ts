@@ -8,7 +8,7 @@ import { findAliensLeft } from '../logic/findAliensLeft';
 import { moveSky } from '../logic/moveSky';
 import { pickWaves } from '../logic/pickWaves';
 import { resizeSky } from '../logic/resizeSky';
-import type { Sky } from '../logic/sky.types';
+import { fullLife, type Sky } from '../logic/sky.types';
 import { startWave } from '../logic/startWave';
 import { steerShip } from '../logic/steerShip';
 import type { SpaceFighterLevel } from '../spaceFighterLevels';
@@ -38,6 +38,7 @@ export function useSpaceFighterSession(
       stage: 'waiting' as const,
       aliensLeft: findAliensLeft(makeSky(waves[0], currentWindow)).length,
       bumps: 0,
+      lifeLeft: fullLife,
     };
   });
   const { waves, waveIndex, stage } = session;
@@ -87,7 +88,10 @@ export function useSpaceFighterSession(
       const before = getSky();
       const after = moveSky(before, seconds, Math.random);
       sky.current = after;
-      if (after.bumps !== before.bumps) dispatch({ type: 'bumpShip', bumps: after.bumps });
+      if (after.bumps !== before.bumps || after.lifeLeft !== before.lifeLeft) {
+        const { bumps, lifeLeft } = after;
+        dispatch({ type: 'changeLife', bumps, lifeLeft });
+      }
       if (after.aliensZapped !== before.aliensZapped) {
         dispatch({ type: 'zapAliens', aliensLeft: findAliensLeft(after).length });
       }

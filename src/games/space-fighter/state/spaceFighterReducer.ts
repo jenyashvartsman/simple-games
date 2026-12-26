@@ -1,5 +1,6 @@
 import type { WindowShape } from '@/shared/theme/useWindowShape';
 
+import { fullLife } from '../logic/sky.types';
 import type { Wave } from '../waves/wave.types';
 
 /** What the texts and buttons show. The moving Sky itself is not kept here. */
@@ -10,10 +11,12 @@ export type SpaceFighterSession = {
   waveIndex: number;
   /** Which window the Wave was made for. */
   windowShape: WindowShape;
-  /** The Ship waits or flies, or no Aliens are left. */
-  stage: 'waiting' | 'flying' | 'cleared';
+  /** The Ship waits or flies, no Aliens are left, or the Life Bar is empty. */
+  stage: 'waiting' | 'flying' | 'cleared' | 'wornOut';
   aliensLeft: number;
   bumps: number;
+  /** Parts of the Life Bar that are still full. */
+  lifeLeft: number;
 };
 
 export type SpaceFighterAction =
@@ -23,7 +26,7 @@ export type SpaceFighterAction =
     >)
   | { type: 'startWave' }
   | { type: 'zapAliens'; aliensLeft: number }
-  | { type: 'bumpShip'; bumps: number };
+  | { type: 'changeLife'; bumps: number; lifeLeft: number };
 
 export function isLastWave({ waves, waveIndex }: SpaceFighterSession): boolean {
   return waveIndex === waves.length - 1;
@@ -44,6 +47,7 @@ export function spaceFighterReducer(
         aliensLeft,
         stage: 'waiting',
         bumps: 0,
+        lifeLeft: fullLife,
       };
     }
     case 'startWave':
@@ -52,7 +56,9 @@ export function spaceFighterReducer(
       const { aliensLeft } = action;
       return { ...session, aliensLeft, stage: aliensLeft === 0 ? 'cleared' : session.stage };
     }
-    case 'bumpShip':
-      return { ...session, bumps: action.bumps };
+    case 'changeLife': {
+      const { bumps, lifeLeft } = action;
+      return { ...session, bumps, lifeLeft, stage: lifeLeft === 0 ? 'wornOut' : session.stage };
+    }
   }
 }

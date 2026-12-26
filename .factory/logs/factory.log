@@ -44,3 +44,4 @@
 [2026-12-25] TASK-036 | STATUS: done | Brick Breaker: on touch screens the paddle only moves by dragging, letting go starts the ball, and a tap does nothing
 [2026-12-25] TASK-037 | STATUS: done | Space Fighter in the Games Directory with its picture, 3 levels, 27 waves of which 3 are picked at random, rules and Game Details; playing comes in Task 038
 [2026-12-25] TASK-038 | STATUS: done | Space Fighter playable at Easy, Medium and Hard with random waves: finger, mouse and keyboard, no losing, finished levels saved; steering is now shared with Brick Breaker; not tried on a phone yet
+[2026-12-25] TASK-039 | STATUS: done | Space Fighter: a life bar with 5 parts; a star fills one, and an empty bar means trying the same wave again

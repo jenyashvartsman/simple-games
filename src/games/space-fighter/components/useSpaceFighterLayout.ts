@@ -17,7 +17,7 @@ export function useSpaceFighterLayout(windowShape: WindowShape) {
 
   const titleSize = isShort ? 34 : isWide ? 60 : 44;
   const textSize = isShort ? 17 : isWide ? 22 : 19;
-  const clearedText = {
+  const waveEndText = {
     titleSize,
     titleLine: Math.round(titleSize * 1.05),
     textSize,
@@ -32,8 +32,8 @@ export function useSpaceFighterLayout(windowShape: WindowShape) {
     space.height -
     padding * 2 -
     gap * 2 -
-    clearedText.titleLine -
-    clearedText.textLine -
+    waveEndText.titleLine -
+    waveEndText.textLine -
     buttonsHeight;
 
   return {
@@ -45,8 +45,8 @@ export function useSpaceFighterLayout(windowShape: WindowShape) {
       fontSize: isWide && !isShort ? 24 : 19,
       lineHeight: isWide && !isShort ? 31 : 25,
     },
-    cleared: {
-      ...clearedText,
+    waveEnd: {
+      ...waveEndText,
       isInRow,
       padding,
       gap,

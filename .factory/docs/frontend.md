@@ -311,7 +311,7 @@ src/
 │       │   ├── shapes.ts                 ← circles, lines and eyes
 │       │   ├── alienArt.ts
 │       │   ├── shipArt.ts
-│       │   ├── flyingArt.ts              ← Goo, the Star and the burst
+│       │   ├── flyingArt.ts              ← Goo, the Star, the burst and the heart
 │       │   └── smallStars.ts             ← behind everything
 │       ├── logic/                        ← pure functions, no React
 │       │   ├── sky.types.ts              ← also the measures of the Sky
@@ -322,6 +322,7 @@ src/
 │       │   ├── findAlienPlace.ts         ← where an Alien is now, also in a Dive
 │       │   ├── findAliensLeft.ts
 │       │   ├── isWaveCleared.ts
+│       │   ├── isShipWornOut.ts          ← the Life Bar is empty
 │       │   ├── isNear.ts
 │       │   ├── steerShip.ts
 │       │   ├── startWave.ts
@@ -341,7 +342,7 @@ src/
 │           ├── SpaceFighterPlay.tsx      ← the whole play area
 │           ├── Sky.tsx                   ← the canvas, and playing on it
 │           ├── paintSky.ts               ← what everything in the Sky looks like
-│           ├── ClearedPanel.tsx          ← result, Next, Do it again
+│           ├── WaveEndPanel.tsx          ← result, Next, Do it again, or Try again
 │           ├── useSpaceFighterLayout.ts  ← sizes of the Sky and the texts for the window
 │           ├── SpaceFighterPicture.tsx   ← picture for the card and details
 │           ├── SpaceFighterHowToPlay.tsx
@@ -455,7 +456,7 @@ No changes to `screens` or `app` should be needed. Its Game screen uses `GameLay
 ## State Management
 React only, no state library.
 
-- **Play Session:** `useReducer` inside the game. For Block Swap it holds the starting arrangement, the current arrangement, the picked block and the move count. Solved is computed from the board, never stored. For Garden Maze it holds the Maze and the trail of Squares the Mouse has been in. What is visible, and whether the Cheese is found, are computed. For Word Mix it holds the 5 Words with their Mixes and Places, and which one is current. Solved and wrong are computed. Make the Number does the same with its 5 Puzzles and their Answers; what an Answer makes is also computed. Finish the Picture holds the Lines of the current Picture, whether it is finished, and the best Stars of each Picture so far. Connect the Dots holds how many Dots of the current Hidden Picture are joined, the wrong Dot, the Hint and where the finger is. Found is computed. Hanoi Tower holds the Peg of each Ring, the Moves, the picked up Ring, the Hint and whether the last Ring was too big. Whether the Tower is moved is computed. Brick Breaker keeps the moving Board outside React, because it changes on every frame. Its reducer holds the picked Shapes and what the texts and buttons show: which Board, whether the Ball waits, flies or the Board is cleared, the Bricks left and the Drops. Space Fighter does the same with its Sky: the reducer holds the picked Waves, which one is current, whether it waits, flies or is cleared, the Aliens left and the Bumps.
+- **Play Session:** `useReducer` inside the game. For Block Swap it holds the starting arrangement, the current arrangement, the picked block and the move count. Solved is computed from the board, never stored. For Garden Maze it holds the Maze and the trail of Squares the Mouse has been in. What is visible, and whether the Cheese is found, are computed. For Word Mix it holds the 5 Words with their Mixes and Places, and which one is current. Solved and wrong are computed. Make the Number does the same with its 5 Puzzles and their Answers; what an Answer makes is also computed. Finish the Picture holds the Lines of the current Picture, whether it is finished, and the best Stars of each Picture so far. Connect the Dots holds how many Dots of the current Hidden Picture are joined, the wrong Dot, the Hint and where the finger is. Found is computed. Hanoi Tower holds the Peg of each Ring, the Moves, the picked up Ring, the Hint and whether the last Ring was too big. Whether the Tower is moved is computed. Brick Breaker keeps the moving Board outside React, because it changes on every frame. Its reducer holds the picked Shapes and what the texts and buttons show: which Board, whether the Ball waits, flies or the Board is cleared, the Bricks left and the Drops. Space Fighter does the same with its Sky: the reducer holds the picked Waves, which one is current, whether the Ship waits, flies, has cleared it or is worn out, the Aliens left, the Bumps and the Life Bar.
 - **Saved Progress:** one context, loaded once at startup. Updates change memory first, then write to storage.
 - **Selected level:** read directly from saved progress, so it is also right after Next. The first level if there is none.
 - `onFinish` is called exactly once per solved board, finished Maze, fifth solved Word, fifth solved Puzzle, third finished Picture, third found Hidden Picture, moved Tower, third cleared Board or third cleared Wave.

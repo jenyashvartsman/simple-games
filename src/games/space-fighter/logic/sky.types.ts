@@ -61,6 +61,8 @@ export type Sky = {
   dizzyLeft: number;
   safeLeft: number;
   bumps: number;
+  /** Parts of the Life Bar that are still full. */
+  lifeLeft: number;
   /** Aliens gone, which decides when a Star falls. */
   aliensZapped: number;
 };
@@ -82,6 +84,9 @@ export type SkyRules = {
   bigAlienY: number;
   bigAlienHits: number;
 };
+
+/** How many parts the Life Bar has. */
+export const fullLife = 5;
 
 /** A number from 0 up to 1, such as `Math.random`. */
 export type PickRandom = () => number;

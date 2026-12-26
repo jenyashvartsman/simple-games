@@ -13,8 +13,9 @@ export const spaceFighterText = {
   play: {
     waveCount: (levelName: string, waveNumber: number, waves: number) =>
       `${levelName} ${waveNumber}/${waves}`,
-    waveCountLabel: (waveNumber: number, waves: number, toGo: string) =>
-      `Wave ${waveNumber} of ${waves}, ${toGo}`,
+    waveCountLabel: (waveNumber: number, waves: number, toGo: string, life: string) =>
+      `Wave ${waveNumber} of ${waves}, ${toGo}, ${life}`,
+    lifeLeft: (life: number, fullLife: number) => `life ${life} of ${fullLife}`,
     aliensToGo: (aliens: number) => `${aliens} ${aliens === 1 ? 'alien' : 'aliens'} to go`,
     allDone: 'All done!',
     touchMessages: {
@@ -30,6 +31,11 @@ export const spaceFighterText = {
     startOver: 'Start over',
     sky: 'Aliens, and a rocket ship that zaps them.',
     skyKeys: 'The left and right arrows slide the ship, and space starts the wave.',
+  },
+  wornOut: {
+    title: 'Oh no!',
+    text: 'Your ship needs a rest.',
+    tryAgain: 'Try again',
   },
   cleared: {
     title: 'You did it!',

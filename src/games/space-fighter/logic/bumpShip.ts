@@ -5,7 +5,10 @@ import { skyMeasures, type Sky } from './sky.types';
 const dizzyTime = 0.9;
 const safeTime = 3;
 
-/** Goo or a diving Alien that touches the Ship makes it dizzy, unless it was just bumped. */
+/**
+ * Goo or a diving Alien that touches the Ship makes it dizzy and takes a part of its Life Bar,
+ * unless it was just bumped.
+ */
 export function bumpShip(sky: Sky): Sky {
   const { height, shipY, shipSize } = skyMeasures[sky.windowShape];
   const ship = { x: sky.shipX, y: shipY };
@@ -18,5 +21,12 @@ export function bumpShip(sky: Sky): Sky {
   const isTouched = isTouchedByAlien || missed.length < sky.goo.length;
   const goo = missed.filter(({ y }) => y < height + 6);
   if (!isTouched || sky.safeLeft > 0) return { ...sky, goo };
-  return { ...sky, goo, bumps: sky.bumps + 1, dizzyLeft: dizzyTime, safeLeft: safeTime };
+  return {
+    ...sky,
+    goo,
+    bumps: sky.bumps + 1,
+    lifeLeft: sky.lifeLeft - 1,
+    dizzyLeft: dizzyTime,
+    safeLeft: safeTime,
+  };
 }

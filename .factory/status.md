@@ -58,6 +58,7 @@ Current: **POLISH**
 | 036 | Brick Breaker: Drag Only on Touch Screens | 2026-12-25 |
 | 037 | Space Fighter: Art and Rules | 2026-12-25 |
 | 038 | Space Fighter: Play | 2026-12-25 |
+| 039 | Space Fighter: Life Bar | 2026-12-25 |
 
 ## Pending Tasks
 
@@ -68,4 +69,4 @@ Current: **POLISH**
 _None_
 
 ## Last Note
-Task 038 is done: all nine games are playable. Space Fighter and Brick Breaker still need a try on a real phone, where they are drawn on another canvas than on the web.
+Space Fighter has a life bar. Hard on wide windows is tough: see the measurements in task-039.md. Still to try on a real phone.
