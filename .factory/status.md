@@ -3,10 +3,10 @@
 ## Current Phase
 `BOOTSTRAP` → `FILL DOCS` → `DISCOVERY` → `SKILLS` → `TASKS` → `EXECUTE` → `EXTRACT`
 
-Current: **EXTRACT**
+Current: **EXECUTE**
 
 ## Current Task
-None
+035 — Brick Breaker: Random Shapes
 
 ## Factory Phase (execution)
 `INIT` → `SCAFFOLD` → `CORE` → `FEATURES` → `POLISH`
@@ -59,6 +59,8 @@ Current: **POLISH**
 
 | Task | Title | Phase |
 |------|-------|-------|
+| 035 | Brick Breaker: Random Shapes | POLISH |
+| 036 | Brick Breaker: Drag Only on Touch Screens | POLISH |
 
 ## Blockers
 _None_
