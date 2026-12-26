@@ -200,11 +200,12 @@ The Board has a padding of 5 on tall windows and 8 on wide ones. Corners and edg
 - Top bar on all windows: Stop (X) on the left, "Easy 1/3" in the center with "25 bricks to go" below it, and Start over, a round arrow, on the right until the Board is cleared.
 - The Board fills everything below the top bar, with corner radius 26. It is drawn on a canvas. It stretches with the window, within limits: 0.43 to 0.75 times as wide as high on tall windows, and 1.3 to 2.4 times on wide ones. Otherwise it is in the middle.
 - The Paddle follows a finger anywhere on the Board, and the mouse without a button pressed. Letting go launches the Ball.
-- While the Ball waits, a message is on the Board, above the Paddle: "Slide the paddle, then tap to start.", "Gray ones never break! Tap to start." on Boards with Gray Bricks, or "Oops! Tap to try again." after a Drop.
+- While the Ball waits, a message is on the Board, above the Paddle: "Slide the paddle, then tap to start.", "Gray ones never break! Tap to start." at Hard, or "Oops! Tap to try again." after a Drop.
+- The Bricks make a Shape in its own colors, 7, 9 or 11 across on tall windows and 15, 17 or 21 on wide ones, and at most 11 or 7 high. Gaps show what is dark, such as eyes. The mockup has mostly full rows.
 - Bricks have a smiling face. Gray Bricks sleep, and light up and shrink a little when hit.
 - Cleared: a large Ball, "You did it!" and "You never dropped the ball!", "You dropped the ball once." or "You dropped the ball 3 times." are on the Board, with a large "Next bricks" button and a smaller "Do it again".
 - After the third Board they are "Next: Medium", or "All games" after Hard, and "Play again". The mockup has "Do it again" there, and "Play again" after Hard.
-- Stopping before the third Board saves nothing. The next visit starts at the first Board.
+- Stopping before the third Board saves nothing. The next visit starts with new Shapes.
 - When the window turns, the Board keeps its Bricks and is drawn as large as fits.
 
 ## Color & Typography

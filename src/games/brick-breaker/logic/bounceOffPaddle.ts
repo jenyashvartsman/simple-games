@@ -1,5 +1,5 @@
 import { aimBall } from './aimBall';
-import { ballRadius, boardShapes, type Ball, type Board, type PickRandom } from './board.types';
+import { ballRadius, boardMeasures, type Ball, type Board, type PickRandom } from './board.types';
 import { findBrickPlace } from './findBrickPlace';
 import { findBricksLeft } from './findBricksLeft';
 
@@ -17,7 +17,7 @@ const helpChance = 0.7;
 
 /** Bounces a falling Ball that touches the Paddle. */
 export function bounceOffPaddle(board: Board, ball: Ball, pickRandom: PickRandom): Board {
-  const { paddleTop } = boardShapes[board.shape];
+  const { paddleTop } = boardMeasures[board.windowShape];
   const halfPaddle = board.paddleWidth / 2;
   const fromMiddle = ball.x - board.paddleX;
   const isTouching =
@@ -47,7 +47,7 @@ function aimAtLastBricks(board: Board, ball: Ball, pickRandom: PickRandom): numb
   const { left, width } = findBrickPlace(board, brick);
   const angle = Math.atan2(
     left + width / 2 - ball.x,
-    boardShapes[board.shape].paddleTop - brick.top,
+    boardMeasures[board.windowShape].paddleTop - brick.top,
   );
   return Math.min(maxAimedAngle, Math.max(-maxAimedAngle, angle));
 }

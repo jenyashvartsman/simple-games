@@ -30,7 +30,7 @@ export type Ball = {
  * always 200 high, or 130 if it was made for a wide window.
  */
 export type Board = {
-  shape: WindowShape;
+  windowShape: WindowShape;
   width: number;
   bricks: readonly Brick[];
   paddleWidth: number;
@@ -53,7 +53,7 @@ export type BoardRules = { paddleWidth: number; ballSpeed: number };
 export type PickRandom = () => number;
 
 /** The width depends on the window, within limits that keep the Board playable. */
-export const boardShapes = {
+export const boardMeasures = {
   tall: { height: 200, paddleTop: 181, paddleHeight: 5, minWidth: 85, maxWidth: 150 },
   wide: { height: 130, paddleTop: 117, paddleHeight: 4.7, minWidth: 170, maxWidth: 310 },
 } as const;

@@ -1,17 +1,17 @@
 import { useGameLayout } from '@/shared/game-layout/useGameLayout';
 import type { WindowShape } from '@/shared/theme/useWindowShape';
 
-import { boardShapes } from '../logic/board.types';
+import { boardMeasures } from '../logic/board.types';
 import { findBoardWidth } from '../logic/findBoardWidth';
 
-/** The Board gets all the room below the top bar, as far as its shape allows. */
-export function useBrickBreakerLayout(shape: WindowShape) {
+/** The Board gets all the room below the top bar, as far as its measures allow. */
+export function useBrickBreakerLayout(windowShape: WindowShape) {
   const layout = useGameLayout();
   const { isWide, isShort, contentWidth, heightBelowTopBar } = layout;
   const space = { width: Math.floor(contentWidth), height: Math.floor(heightBelowTopBar) };
 
-  const boardWidth = findBoardWidth(shape, space);
-  const { height: boardHeight } = boardShapes[shape];
+  const boardWidth = findBoardWidth(windowShape, space);
+  const { height: boardHeight } = boardMeasures[windowShape];
   /** Px per unit of the Board. */
   const scale = Math.min(space.width / boardWidth, space.height / boardHeight);
 
@@ -41,7 +41,7 @@ export function useBrickBreakerLayout(shape: WindowShape) {
     space,
     board: { units: boardWidth, scale, width: boardWidth * scale, height: boardHeight * scale },
     message: {
-      top: shape === 'wide' ? '73%' : '71%',
+      top: windowShape === 'wide' ? '73%' : '71%',
       fontSize: isWide && !isShort ? 24 : 19,
       lineHeight: isWide && !isShort ? 31 : 25,
     },

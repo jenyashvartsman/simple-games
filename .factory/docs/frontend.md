@@ -261,15 +261,16 @@ src/
 │   └── brick-breaker/
 │       ├── brickBreakerGame.ts           ← implements the Game contract
 │       ├── brickBreakerText.ts
-│       ├── brickBreakerLevels.ts         ← Easy, Medium and Hard, with their Boards, Paddle and Ball speed
+│       ├── brickBreakerLevels.ts         ← Easy, Medium and Hard, with their Shapes, Paddle and Ball speed
 │       ├── brickBreakerColors.ts         ← Brick and Board colors and level button colors
-│       ├── boards/                       ← where the Bricks are: three Boards per level, for tall and wide windows
-│       │   ├── levelBoards.types.ts
-│       │   ├── easyBoards.ts
-│       │   ├── mediumBoards.ts
-│       │   └── hardBoards.ts
+│       ├── shapes/                       ← the art: eight Shapes per level, for tall and wide windows
+│       │   ├── brickShape.types.ts
+│       │   ├── easyShapes.ts
+│       │   ├── mediumShapes.ts
+│       │   └── hardShapes.ts
 │       ├── logic/                        ← pure functions, no React
 │       │   ├── board.types.ts            ← also the measures of a Board
+│       │   ├── pickShapes.ts             ← 3 different random Shapes
 │       │   ├── buildBoard.ts             ← every Brick in place, from a plan
 │       │   ├── findBoardWidth.ts         ← as wide as the window allows, within limits
 │       │   ├── resizeBoard.ts
@@ -402,7 +403,7 @@ No changes to `screens` or `app` should be needed. Its Game screen uses `GameLay
 ## State Management
 React only, no state library.
 
-- **Play Session:** `useReducer` inside the game. For Block Swap it holds the starting arrangement, the current arrangement, the picked block and the move count. Solved is computed from the board, never stored. For Garden Maze it holds the Maze and the trail of Squares the Mouse has been in. What is visible, and whether the Cheese is found, are computed. For Word Mix it holds the 5 Words with their Mixes and Places, and which one is current. Solved and wrong are computed. Make the Number does the same with its 5 Puzzles and their Answers; what an Answer makes is also computed. Finish the Picture holds the Lines of the current Picture, whether it is finished, and the best Stars of each Picture so far. Connect the Dots holds how many Dots of the current Hidden Picture are joined, the wrong Dot, the Hint and where the finger is. Found is computed. Hanoi Tower holds the Peg of each Ring, the Moves, the picked up Ring, the Hint and whether the last Ring was too big. Whether the Tower is moved is computed. Brick Breaker keeps the moving Board outside React, because it changes on every frame. Its reducer holds only what the texts and buttons show: which Board, whether the Ball waits, flies or the Board is cleared, the Bricks left and the Drops.
+- **Play Session:** `useReducer` inside the game. For Block Swap it holds the starting arrangement, the current arrangement, the picked block and the move count. Solved is computed from the board, never stored. For Garden Maze it holds the Maze and the trail of Squares the Mouse has been in. What is visible, and whether the Cheese is found, are computed. For Word Mix it holds the 5 Words with their Mixes and Places, and which one is current. Solved and wrong are computed. Make the Number does the same with its 5 Puzzles and their Answers; what an Answer makes is also computed. Finish the Picture holds the Lines of the current Picture, whether it is finished, and the best Stars of each Picture so far. Connect the Dots holds how many Dots of the current Hidden Picture are joined, the wrong Dot, the Hint and where the finger is. Found is computed. Hanoi Tower holds the Peg of each Ring, the Moves, the picked up Ring, the Hint and whether the last Ring was too big. Whether the Tower is moved is computed. Brick Breaker keeps the moving Board outside React, because it changes on every frame. Its reducer holds the picked Shapes and what the texts and buttons show: which Board, whether the Ball waits, flies or the Board is cleared, the Bricks left and the Drops.
 - **Saved Progress:** one context, loaded once at startup. Updates change memory first, then write to storage.
 - **Selected level:** read directly from saved progress, so it is also right after Next. The first level if there is none.
 - `onFinish` is called exactly once per solved board, finished Maze, fifth solved Word, fifth solved Puzzle, third finished Picture, third found Hidden Picture, moved Tower or third cleared Board.

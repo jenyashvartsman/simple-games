@@ -5,9 +5,9 @@ Make the Boards of Brick Breaker more fun: replace the nine plain Boards, which 
 
 ## Context
 
-- [ ] Read .factory/docs/app.md — Brick Breaker
-- [ ] Read .factory/docs/frontend.md
-- [ ] Read .factory/docs/ux.md — Brick Breaker
+- [x] Read .factory/docs/app.md — Brick Breaker
+- [x] Read .factory/docs/frontend.md
+- [x] Read .factory/docs/ux.md — Brick Breaker
 
 ### Rules that change
 To be updated in app.md in this task.
@@ -39,30 +39,30 @@ To be updated in app.md in this task.
 ## Acceptance Criteria
 
 ### Functional (happy path)
-- [ ] Every level has 8 different Shapes, each for tall and wide windows, and a child can tell what they are
-- [ ] Opening a level and Play again pick 3 different Shapes in a random order. Over many starts, every Shape comes up
-- [ ] Start over and Do it again keep the Shape, also after the window has turned
-- [ ] A turned window keeps the Bricks during play, as before
-- [ ] The message about Gray Bricks shows on every Hard Board, and only there
-- [ ] Finishing three Boards still saves the level once, and earlier saved levels stay finished
+- [x] Every level has 8 different Shapes, each for tall and wide windows, and a child can tell what they are
+- [x] Opening a level and Play again pick 3 different Shapes in a random order. Over many starts, every Shape comes up
+- [x] Start over and Do it again keep the Shape, also after the window has turned
+- [x] A turned window keeps the Bricks during play, as before
+- [x] The message about Gray Bricks shows on every Hard Board, and only there
+- [x] Finishing three Boards still saves the level once, and earlier saved levels stay finished
 
 ### Rules
-- [ ] A simulated player clears all 48 drawings many times over without getting stuck
-- [ ] No Shape reaches lower than the plain Boards did, so the message and the Paddle stay free
+- [x] A simulated player clears all 48 drawings many times over without getting stuck
+- [x] No Shape reaches lower than the plain Boards did, so the message and the Paddle stay free
 
 ### Layout
-- [ ] All Shapes look right at 390 and 1280 wide, and fit at 320×568 and 568×320
+- [x] All Shapes look right at 390 and 1280 wide, and fit at 320×568 and 568×320
 
 ### Empty, error and loading states
-- [ ] Unchanged
+- [x] Unchanged
 
 ### Animation
-- [ ] Unchanged
+- [x] Unchanged
 
 ### Technical
-- [ ] Type check passes
-- [ ] Build succeeds
-- [ ] Lint passes
+- [x] Type check passes
+- [x] Build succeeds
+- [x] Lint passes
 
 ## Dependencies
 - Task 034 — Brick Breaker: Play (done)
@@ -80,3 +80,13 @@ To be updated in app.md in this task.
 - As in Finish the Picture and Connect the Dots, the Play Session holds the picked Shapes.
 - Check the rules with a temporary script. Do not add automated tests.
 - No new packages are needed.
+
+**Completed 2026-12-25.**
+
+- The Shapes are 7, 9 and 11 Bricks across on tall windows and 15, 17 and 21 on wide ones, not 11, 15 and 19 as planned: wide Bricks made the pictures look stretched. Colored Bricks are 26 to 45 at Easy, 35 to 66 at Medium and 50 to 81 at Hard.
+- Where a Shape is narrow, a wide window has more around it, such as a tree and the sun next to the house.
+- A simulated player cleared all 48 drawings 30 times each. This found one problem: Gray clouds below the ends of the rainbow kept the Ball from the Bricks above them for more than 4 minutes. They are now in the sky.
+- A Hard Board now takes the simulated player about 2 minutes, at most 5. It was 3 to 4 before.
+- "Shape" now means the picture, so the shape of the window is called `windowShape` in this game.
+
+Checked in Chrome only, on the exported web build, not on Android or iPhone: all 48 drawings by eye, picking, Start over, Do it again, Play again, turning and saving.

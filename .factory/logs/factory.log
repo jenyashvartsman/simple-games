@@ -40,3 +40,4 @@
 [2026-12-25] TASK-032 | STATUS: done | Word Mix and Make the Number fill the screen with larger tiles; old layout parts removed
 [2026-12-25] TASK-033 | STATUS: done | Brick Breaker in the Games Directory with its picture, 3 levels, 18 boards, rules and Game Details; playing comes in Task 034
 [2026-12-25] TASK-034 | STATUS: done | Brick Breaker playable at Easy, Medium and Hard on a shared canvas: finger, mouse and keyboard, no losing, finished levels saved; the phone canvas is not tried on a device yet
+[2026-12-25] TASK-035 | STATUS: done | Brick Breaker boards are now 24 pictures made of bricks, 8 per level, with 3 picked at random each time a level starts

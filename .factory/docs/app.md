@@ -169,24 +169,25 @@ Today these families use free games that come with ads, subscriptions, purchases
 
 ### Brick Breaker
 - A **Board** has rows of **Bricks** at the top, a **Paddle** at the bottom and one **Ball**.
-- There are three levels with three Boards each, played in order. Nothing about a Board is random.
+- The Bricks of a Board make a **Shape**, such as a heart or a robot. Each of the three levels has eight Shapes of its own:
 
-| Level | Ball | Paddle | Bricks in a row, tall / wide window |
+| Level | Ball | Paddle | Shapes |
 |---|---|---|---|
-| Easy | Slow | Wide | 5 / 9 |
-| Medium | Quick | Medium | 7 / 13 |
-| Hard | Fast | Narrow | 9 / 17 |
+| Easy | Slow | Wide | Heart, house, tree, fish, boat, mushroom, smile, flower |
+| Medium | Quick | Medium | Butterfly, rocket, cat, crown, car, umbrella, duck, ghost |
+| Hard | Fast | Narrow | Robot, castle, owl, dinosaur, rainbow, spaceship, crab, whale |
 
-- To fill the screen, a Board has other Bricks on a tall window than on a wide one. The window counts when the Board is opened; after that, the Board keeps its Bricks.
+- A Play Session is 3 Boards with different Shapes, picked at random from the level's eight.
+- To fill the screen, each Shape is drawn once for tall windows and once for wide ones. The window counts when the Board is opened; after that, the Board keeps its Bricks.
 - The child slides the Paddle left and right. The Ball waits on the Paddle until the child taps, and is then **launched**.
 - The Ball bounces off the sides, the top, the Paddle and the Bricks. Its speed never changes during a level.
 - Where the Ball lands on the Paddle decides where it goes: the further from the middle, the wider the bounce. It never goes straight up.
-- A colored Brick **breaks** when the Ball touches it. Color makes no difference. **Gray Bricks** never break, and are only on Hard Boards.
+- A colored Brick **breaks** when the Ball touches it. Color makes no difference. **Gray Bricks** never break. Every Hard Board has some, and the other levels have none. They never stand right below a whole group of colored Bricks, because the Ball could hardly reach those.
 - A Ball that falls past the Paddle is a **Drop**. It comes back to the Paddle, and the broken Bricks stay broken. There are no lives, and a child cannot lose.
 - With fewer than 7 colored Bricks left, the Paddle often aims the Ball at one of them, so the end does not take long. A Ball caught between Gray Bricks turns a little until it gets out.
 - The Board is **cleared** when all colored Bricks are broken. The child is told how many Drops there were.
 - The level is **finished** when all 3 Boards are cleared. There is nothing to measure.
-- **Start over** and **Do it again** put back all Bricks of the same Board. **Play again** starts the level at its first Board.
+- **Start over** and **Do it again** put back all Bricks of the same Shape. Opening a level and **Play again** both pick new Shapes.
 
 ## Core Features (v1)
 1. A child can browse all games in the Games Directory.
@@ -199,7 +200,7 @@ Today these families use free games that come with ads, subscriptions, purchases
 8. A child can play Finish the Picture at Easy, Medium and Hard, drawing the missing half of 3 random pictures each time for stars.
 9. A child can play Connect the Dots at Easy, Medium and Hard, joining numbered dots to find 3 random pictures each time, with free hints.
 10. A child can play Hanoi Tower at Easy, Medium and Hard, moving a tower of 3, 4 or 5 rings to another peg, with free hints.
-11. A child can play Brick Breaker at Easy, Medium and Hard, breaking the bricks of 3 boards with a bouncing ball, without lives or losing.
+11. A child can play Brick Breaker at Easy, Medium and Hard, breaking 3 random pictures made of bricks with a bouncing ball, without lives or losing.
 12. A child can stop playing at any time, and can start a Block Swap, Garden Maze or Hanoi Tower level, or a Brick Breaker board, over.
 13. A child sees a result after finishing and can go to the next level or play again.
 14. The app remembers the last level picked and the best result per level, on the device only.
@@ -248,7 +249,7 @@ Today these families use free games that come with ads, subscriptions, purchases
 - `mockups/finish-the-picture.html` — Finish the Picture: directory, details and all levels, including a half-drawn and a finished picture. The app differs: it has twelve Pictures per level, not three, and picks 3 at random. It saves the best total of Stars, and has "Play again" after the third Picture.
 - `mockups/connect-the-dots.html` — Connect the Dots: directory, details and all levels, including half-joined dots and a found picture. The app differs: it has twelve Hidden Pictures per level, not three, and picks 3 at random. It shows a star on finished levels, and has "Play again" after the third Hidden Picture.
 - `mockups/hanoi-tower.html` — Hanoi Tower: directory, details and all levels, including a dragged ring and the moved tower. The app differs: tapping works as well as dragging, it counts the Moves during play and saves the fewest, and it has "All games" and "Play again" at the end like the other games.
-- `mockups/brick-breaker.html` — Brick Breaker: directory, details and all nine Boards, including the Ball in the air and a cleared Board. The app differs: it saves finished levels, has "Play again" after the third Board and "All games" after Hard, and limits how far a Board stretches.
+- `mockups/brick-breaker.html` — Brick Breaker: directory, details and all nine Boards, including the Ball in the air and a cleared Board. The app differs: its Boards are 24 Shapes, picked at random, not three fixed Boards per level. It saves finished levels, has "Play again" after the third Board and "All games" after Hard, and limits how far a Board stretches.
 
 ## Open Questions
 - [x] Languages: English only in v1. More will be added later.

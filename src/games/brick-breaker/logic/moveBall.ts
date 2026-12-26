@@ -1,4 +1,4 @@
-import { ballRadius, boardShapes, type Ball, type Board, type PickRandom } from './board.types';
+import { ballRadius, boardMeasures, type Ball, type Board, type PickRandom } from './board.types';
 import { bounceOffPaddle } from './bounceOffPaddle';
 import { hitBrick } from './hitBrick';
 import { isBoardCleared } from './isBoardCleared';
@@ -19,7 +19,7 @@ export function moveBall(board: Board, seconds: number, pickRandom: PickRandom):
     moved = bounceOffPaddle(moved, hopBall(moved.ball, moved.width, seconds / hops), pickRandom);
     if (moved.ball) moved = hitBrick(moved, moved.ball);
     if (isBoardCleared(moved)) return { ...moved, ball: null };
-    if (moved.ball && moved.ball.y > boardShapes[moved.shape].height + dropDepth) {
+    if (moved.ball && moved.ball.y > boardMeasures[moved.windowShape].height + dropDepth) {
       return { ...moved, ball: null, drops: moved.drops + 1 };
     }
   }

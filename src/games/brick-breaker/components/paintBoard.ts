@@ -2,7 +2,13 @@ import type { Brush } from '@/shared/canvas/brush.types';
 import { colors } from '@/shared/theme/theme';
 
 import { brickBreakerColors, brickColors } from '../brickBreakerColors';
-import { ballRadius, boardShapes, brickHeight, type Board, type Brick } from '../logic/board.types';
+import {
+  ballRadius,
+  boardMeasures,
+  brickHeight,
+  type Board,
+  type Brick,
+} from '../logic/board.types';
 import { findBrickPlace } from '../logic/findBrickPlace';
 import { findWaitingBall } from '../logic/findWaitingBall';
 
@@ -103,7 +109,7 @@ function paintSleepingFace(brush: Brush) {
 
 export function paintPaddleAndBall(brush: Brush, { board, scale }: BoardPainting) {
   const { paddle } = brickBreakerColors;
-  const { paddleTop, paddleHeight } = boardShapes[board.shape];
+  const { paddleTop, paddleHeight } = boardMeasures[board.windowShape];
   const height = paddleHeight * scale;
   const box = {
     left: (board.paddleX - board.paddleWidth / 2) * scale,

@@ -24,20 +24,18 @@ export function BrickBreakerPlay({
   onStop,
   onAllGames,
 }: PlayProps) {
-  const brickBreakerLevel = findBrickBreakerLevel(level);
-  const session = useBrickBreakerSession(brickBreakerLevel, useWindowShape(), onFinish);
-  const { boardIndex, boardCount, shape, stage, bricksLeft, drops, isFinished } = session;
+  const session = useBrickBreakerSession(findBrickBreakerLevel(level), useWindowShape(), onFinish);
+  const { shapes, boardIndex, windowShape, stage, bricksLeft, drops, isFinished } = session;
+  const boardCount = shapes.length;
   const isCleared = stage === 'cleared';
-  const layout = useBrickBreakerLayout(shape);
+  const layout = useBrickBreakerLayout(windowShape);
 
   const board = useRef<ComponentRef<typeof View>>(null);
   const result = useRef<ComponentRef<typeof View>>(null);
   const shouldMoveFocus = useRef(false);
 
   const { play, cleared } = brickBreakerText;
-  const hasGrayBricks = brickBreakerLevel.boards[shape][boardIndex].some((row) =>
-    row.includes('X'),
-  );
+  const hasGrayBricks = shapes[boardIndex].plans[windowShape].some((row) => row.includes('X'));
   const firstMessage = hasGrayBricks ? play.grayBricks : play.howToStart;
   const message = drops > 0 ? play.dropped : firstMessage;
   const score = cleared.score(drops);

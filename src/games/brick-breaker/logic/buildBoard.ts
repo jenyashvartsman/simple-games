@@ -1,7 +1,7 @@
 import type { WindowShape } from '@/shared/theme/useWindowShape';
 
 import {
-  boardShapes,
+  boardMeasures,
   brickGap,
   brickHeight,
   type Board,
@@ -15,11 +15,11 @@ const spaceAboveBricks = 4;
 /** A new Board with every Brick in place, and the Ball waiting on the Paddle in the middle. */
 export function buildBoard(
   plan: BoardPlan,
-  { shape, ...rules }: BoardRules & { shape: WindowShape },
+  { windowShape, ...rules }: BoardRules & { windowShape: WindowShape },
 ): Board {
-  const { minWidth } = boardShapes[shape];
+  const { minWidth } = boardMeasures[windowShape];
   return {
-    shape,
+    windowShape,
     width: minWidth,
     bricks: plan.flatMap(layBrickRow),
     ...rules,

@@ -6,7 +6,7 @@
 Current: **EXECUTE**
 
 ## Current Task
-035 — Brick Breaker: Random Shapes
+036 — Brick Breaker: Drag Only on Touch Screens
 
 ## Factory Phase (execution)
 `INIT` → `SCAFFOLD` → `CORE` → `FEATURES` → `POLISH`
@@ -54,16 +54,16 @@ Current: **POLISH**
 | 032 | Word Mix and Make the Number: Bigger Tiles | 2026-12-25 |
 | 033 | Brick Breaker: Art and Rules | 2026-12-25 |
 | 034 | Brick Breaker: Play | 2026-12-25 |
+| 035 | Brick Breaker: Random Shapes | 2026-12-25 |
 
 ## Pending Tasks
 
 | Task | Title | Phase |
 |------|-------|-------|
-| 035 | Brick Breaker: Random Shapes | POLISH |
 | 036 | Brick Breaker: Drag Only on Touch Screens | POLISH |
 
 ## Blockers
 _None_
 
 ## Last Note
-Task 034 is done: Brick Breaker is playable at every level, drawn on a canvas. The canvas for Android and iPhone still has to be tried on a real phone.
+Task 035 is done: Brick Breaker has random picture boards. Task 036 makes touch screens drag only.
