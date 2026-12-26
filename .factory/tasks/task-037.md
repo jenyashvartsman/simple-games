@@ -5,12 +5,12 @@ Add Space Fighter as the ninth game, up to the point of playing it: its scope an
 
 ## Context
 
-- [ ] Read .factory/docs/app.md
-- [ ] Read .factory/docs/architecture.md
-- [ ] Read .factory/docs/frontend.md — the Game contract and "Adding a game"
-- [ ] Read .factory/docs/ux.md
-- [ ] Read .factory/docs/database.md — the save format does not change
-- [ ] Check mockups/space-fighter.html (open in a browser)
+- [x] Read .factory/docs/app.md
+- [x] Read .factory/docs/architecture.md
+- [x] Read .factory/docs/frontend.md — the Game contract and "Adding a game"
+- [x] Read .factory/docs/ux.md
+- [x] Read .factory/docs/database.md — the save format does not change
+- [x] Check mockups/space-fighter.html (open in a browser)
 
 ### Space Fighter rules
 To be added to app.md in this task.
@@ -54,42 +54,42 @@ To be added to app.md in this task.
 ## Acceptance Criteria
 
 ### Functional (happy path)
-- [ ] The Games Directory shows Space Fighter as the ninth card: 2 columns on phones, 3 from 700 wide
-- [ ] All cards are readable and nothing is cut off at 320, 390, 700 and 1280 wide
-- [ ] Game Details matches the mockup at 390 and 1280 wide: picture, text, three level buttons in one row ("Easy" over "calm aliens"), and blue level colors
-- [ ] The game id is `space-fighter`; level ids are `easy`, `medium` and `hard`
-- [ ] The game picture matches the mockup art
-- [ ] The shell contains no Space Fighter names or rules
+- [x] The Games Directory shows Space Fighter as the ninth card: 2 columns on phones, 3 from 700 wide
+- [x] All cards are readable and nothing is cut off at 320, 390, 700 and 1280 wide
+- [x] Game Details matches the mockup at 390 and 1280 wide: picture, text, three level buttons in one row ("Easy" over "calm aliens"), and blue level colors
+- [x] The game id is `space-fighter`; level ids are `easy`, `medium` and `hard`
+- [x] The game picture matches the mockup art
+- [x] The shell contains no Space Fighter names or rules
 
 ### Rules
-- [ ] The 9 Waves of the mockup are among the 27, with the same Aliens on tall and wide windows
-- [ ] All rows of a plan are equally long, no two Waves of a level are alike, and no Alien stands behind a Big Alien
-- [ ] A Play Session has 2 different plain Waves and then one with a Big Alien, and all of them turn up
-- [ ] With the same start, steering and random numbers, everything moves as in the mockup's own code
-- [ ] A simulated player clears all 27 Waves many times over, at the smallest and largest widths, and no Wave gets stuck
-- [ ] A Bump never ends the Wave or brings back an Alien
+- [x] The 9 Waves of the mockup are among the 27, with the same Aliens on tall and wide windows
+- [x] All rows of a plan are equally long, no two Waves of a level are alike, and no Alien stands behind a Big Alien
+- [x] A Play Session has 2 different plain Waves and then one with a Big Alien, and all of them turn up
+- [x] With the same start, steering and random numbers, everything moves as in the mockup's own code
+- [x] A simulated player clears all 27 Waves many times over, at the smallest and largest widths, and no Wave gets stuck
+- [x] A Bump never ends the Wave or brings back an Alien
 
 ### Empty state
-- [ ] With nothing finished, the level buttons show no stars
+- [x] With nothing finished, the level buttons show no stars
 
 ### Error state
-- [ ] An unknown Space Fighter level in the web address goes to the Games Directory
+- [x] An unknown Space Fighter level in the web address goes to the Games Directory
 
 ### Loading state
-- [ ] Not applicable: the art ships inside the app
+- [x] Not applicable: the art ships inside the app
 
 ### Animation
-- [ ] Only the existing screen fade; instant with reduced motion
+- [x] Only the existing screen fade; instant with reduced motion
 
 ### Docs
-- [ ] app.md: vision, target user, journey, domain model, core features, out of scope, the "turn-based" constraint and design sources include Space Fighter
-- [ ] ux.md: Space Fighter screens, colors, motion, accessibility and references
-- [ ] frontend.md: folder tree and state. README.md: summary and features
+- [x] app.md: vision, target user, journey, domain model, core features, out of scope, the "turn-based" constraint and design sources include Space Fighter
+- [x] ux.md: Space Fighter screens, colors, motion, accessibility and references
+- [x] frontend.md: folder tree and state. README.md: summary and features
 
 ### Technical
-- [ ] Type check passes
-- [ ] Build succeeds
-- [ ] Lint passes
+- [x] Type check passes
+- [x] Build succeeds
+- [x] Lint passes
 
 ## Dependencies
 - Task 036 — Brick Breaker: Drag Only on Touch Screens (done)
@@ -130,3 +130,12 @@ To be added to app.md in this task.
 - The rules are pure functions that take the time passed and a random number source, so Task 038 only has to draw what they return.
 - Check the rules with a temporary script. Do not add automated tests.
 - No new packages are needed.
+
+**Completed 2026-12-25.**
+
+- A temporary script ran the mockup's own code next to these rules on all 18 plans of its Waves, with the same steering and random numbers. All 115,000 steps gave the same Ship, Aliens, Zaps, Goo, Stars and Bumps.
+- A simulated player then cleared each of the 27 Waves 36 times, at the smallest, usual and largest widths of tall and wide windows. None got stuck. A Wave takes about 12 seconds at Easy on a phone, and 35 at Hard; on wide windows 18 and 56, at most 76. A child who aims less well needs longer.
+- The Waves of a level each have their own plans for tall and wide windows. At the smallest widths too, no Alien is behind the Big Alien.
+- The step that moves everything is split into one file per thing that happens: see `moveSky.ts`.
+
+Checked in Chrome only, on the exported web build, not on Android or iPhone.

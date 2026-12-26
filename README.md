@@ -1,8 +1,8 @@
 # Simple Games
 
-A small collection of simple games for kids aged 4–10, on Android, iPhone, tablets and the web. No ads, no sign-up, no tracking, and it works offline. It has eight games: Block Swap, a color-sorting puzzle; Garden Maze, where a mouse looks for cheese in the dark; Word Mix, where the letters of a word go back in order; Make the Number, where a child adds, subtracts and multiplies to reach a big number; Finish the Picture, where a child draws the missing half of a picture; Connect the Dots, where a child joins numbered dots to find a hidden picture; Hanoi Tower, where a child moves a tower ring by ring to another peg; and Brick Breaker, where a child bounces a ball to break rows of bricks.
+A small collection of simple games for kids aged 4–10, on Android, iPhone, tablets and the web. No ads, no sign-up, no tracking, and it works offline. It has nine games: Block Swap, a color-sorting puzzle; Garden Maze, where a mouse looks for cheese in the dark; Word Mix, where the letters of a word go back in order; Make the Number, where a child adds, subtracts and multiplies to reach a big number; Finish the Picture, where a child draws the missing half of a picture; Connect the Dots, where a child joins numbered dots to find a hidden picture; Hanoi Tower, where a child moves a tower ring by ring to another peg; Brick Breaker, where a child bounces a ball to break rows of bricks; and Space Fighter, where a child flies a rocket ship and zaps silly aliens.
 
-All eight games are playable at every level. The app is not released yet, and has been checked on the web only. See [.factory/status.md](.factory/status.md) for progress.
+Eight of them are playable at every level; Space Fighter can be seen, but not played yet. The app is not released yet, and has been checked on the web only. See [.factory/status.md](.factory/status.md) for progress.
 
 ## Features
 
@@ -16,6 +16,7 @@ All eight games are playable at every level. The app is not released yet, and ha
 - **Connect the Dots:** join 10, 20 or 40 numbered dots in order, by tapping or drawing, to find 3 random hidden pictures, with free hints. Play again picks new pictures
 - **Hanoi Tower:** move a tower of 3, 4 or 5 rings to the peg with the star, by dragging or tapping, with free hints. A big ring never goes on a small one
 - **Brick Breaker:** slide the paddle to bounce the ball and break 3 random pictures made of bricks, at Easy, Medium or Hard. A dropped ball comes back, so nobody can lose. Play again picks new pictures. On touch screens, drag the paddle and let go to start the ball. On the web, the arrow keys and Space work too
+- **Space Fighter:** slide the ship, which zaps by itself, past the goo and clear 3 random waves of aliens, at Easy, Medium or Hard. The last wave has a big alien. A bump only makes the ship dizzy, so nobody can lose. Play again picks new waves. On touch screens, drag the ship and let go to start. On the web, the arrow keys and Space work too
 - **Best results:** finished levels show a star, and the best result if the game has one
 - **About:** a page for grown-ups, with the app version and an optional contact email
 - **Saved progress:** kept on the device only. Missing or damaged data never stops play
@@ -51,7 +52,7 @@ Install packages with `npx expo install <package>` so versions match the Expo SD
 
 ## Architecture
 
-One React Native app built with Expo and TypeScript. There is no backend: everything runs and stays on the device. Games in constant motion, such as Brick Breaker, are drawn on a canvas: the browser's own on the web, and Skia on Android and iPhone.
+One React Native app built with Expo and TypeScript. There is no backend: everything runs and stays on the device. Games in constant motion, such as Brick Breaker and Space Fighter, are drawn on a canvas: the browser's own on the web, and Skia on Android and iPhone.
 
 | Folder | Contents |
 |---|---|

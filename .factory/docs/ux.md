@@ -53,6 +53,7 @@ The Game screen depends on the shape of the window instead: see Game Layout belo
 - **Connect the Dots:** how to play is text only, because the picture already shows dots being joined. The level buttons are as in Garden Maze, with "Easy" over "10 dots". A finished level shows a star and no number.
 - **Hanoi Tower:** how to play is text only, because the picture already shows a ring on its way to the star. The level buttons are as in Garden Maze, with "Easy" over "3 rings". A finished level shows a star and the fewest Moves so far.
 - **Brick Breaker:** how to play is text only, because the picture already shows the Ball and the Paddle. The level buttons are as in Garden Maze, with "Easy" over "slow ball". A finished level shows a star and no number.
+- **Space Fighter:** how to play is text only, because the picture already shows the Ship zapping Aliens. The level buttons are as in Garden Maze, with "Easy" over "calm aliens". A finished level shows a star and no number.
 
 ### Game Layout
 The play area fills the screen, and everything else takes as little room as it can.
@@ -72,7 +73,7 @@ The play area fills the screen, and everything else takes as little room as it c
 - The play area stays still when the message or the buttons change, also at the end of a level.
 - Below 700 high on tall windows and 480 on wide ones, texts, buttons and spaces shrink. Everything fits without scrolling from 320×568 and 568×320 up, unless the device uses very large text.
 - Below 600 high on tall windows, a message may leave out its text and keep its title.
-- Block Swap, Garden Maze, Finish the Picture and Connect the Dots are placed this way. Hanoi Tower, Word Mix, Make the Number and Brick Breaker have the same sizes, but one column on every window: the top bar is above everything, and Hint is a round button with a light bulb in it.
+- Block Swap, Garden Maze, Finish the Picture and Connect the Dots are placed this way. Hanoi Tower, Word Mix, Make the Number, Brick Breaker and Space Fighter have the same sizes, but one column on every window: the top bar is above everything, and Hint is a round button with a light bulb in it.
 
 ### Game (Block Swap)
 - Status: "Moves N".
@@ -216,6 +217,25 @@ The Board has a padding of 5 on tall windows and 8 on wide ones. Corners and edg
 - Stopping before the third Board saves nothing. The next visit starts with new Shapes.
 - When the window turns, the Board keeps its Bricks and is drawn as large as fits.
 
+### Game (Space Fighter)
+- Top bar as in Brick Breaker, with "16 aliens to go" below "Easy 1/3".
+- The Sky fills everything below the top bar, with corner radius 26. It is drawn on a canvas, and stretches within the same limits as the Board in Brick Breaker. Small stars drift down slowly, and a dim ringed planet is in the bottom right corner.
+- The Ship is steered as the Paddle in Brick Breaker. Letting go after a drag, a click or Space starts the Wave. In the mockup the Ship jumps to the finger, and a tap starts.
+- Before the start, a message is in the Sky, above the Ship:
+
+| When | Touch | Mouse |
+|---|---|---|
+| Plain Wave | "Drag to fly. Let go to start." | "Slide to fly. Tap to start." |
+| Helmets | "Helmets take two hits! Drag, then let go." | "Helmets take two hits! Tap to start." |
+| Big Alien | "Here comes the big one! Drag, then let go." | "Here comes the big one! Tap to start." |
+
+- A Helmet is a glass ball around an Alien. The Big Alien has a yellow bar above it that gets shorter with each hit. An Alien that is hit but not gone shrinks for a moment.
+- After a Bump the Ship wobbles, and then blinks for as long as nothing can bump it. With Star Power it has a yellow ring.
+- Cleared: a large Ship, "You did it!" and "Nothing bumped your ship!", "Your ship got bumped once." or "Your ship got bumped 3 times.", with a large "Next wave" button and a smaller "Do it again".
+- After the third Wave they are "Next: Medium", or "All games" after Hard, and "Play again". The mockup has "Do it again" there, and "Play again" after Hard.
+- Stopping before the third Wave saves nothing. The next visit starts with new Waves.
+- When the window turns, the Wave keeps its Aliens and is drawn as large as fits.
+
 ## Color & Typography
 
 ### Palette
@@ -326,6 +346,17 @@ Rings, smallest first, face / edge: red #F0433A / #B92A22, yellow #FFD23F / #D9A
 
 Bricks have the same five colors as the Rings in Hanoi Tower. All colored Bricks work the same, so color is never needed.
 
+### Space Fighter Colors
+| Color | Value | Usage |
+|---|---|---|
+| Background | #2B3FA6 | Game background, and the empty part of the Big Alien's bar |
+| Sky | #0B1240 | Picture, behind the Aliens, and the Start over button |
+| Zap | primary | Zaps, the Big Alien's bar and the ring of Star Power |
+| Level, selected | #2B3FA6, white text | Level buttons |
+| Level, unselected | #E3E8FC, #2B3FA6 text | Level buttons |
+
+The five Aliens also differ in shape, and all work the same, so color is never needed. Their drawings are in `src/games/space-fighter/art/`.
+
 Card picture backgrounds, for future games: #8FD3F7, #FF9CC6, #8FDDA8, #C3ACFF, #FFB27A, #FF938A.
 
 ### Block Colors
@@ -393,9 +424,10 @@ Every visible button reacts to touch, in the app shell and in every game, includ
 - Connect the Dots: Dots are joined at once. The glow grows and shrinks in 1100 ms each way, and the found picture appears in 350 ms, growing slightly. Its other screens use only the fade below.
 - Hanoi Tower: a dragged Ring follows the finger at once. A Ring slides to its place in 220 ms. Its other screens use only the fade below.
 - Brick Breaker: a broken Brick grows and fades in 180 ms, and a cleared Board appears in 350 ms, growing slightly. The Ball never changes speed during a level.
+- Space Fighter: a zapped Alien bursts in 380 ms, and a cleared Wave appears in 350 ms, growing slightly.
 - Screens and cards: a short fade in, at most 200 ms. It must never delay a tap.
 - Buttons: see Button Feedback above.
-- When the device asks for reduced motion, all of these become instant, the glow stays still, and buttons do not change size. The Ball in Brick Breaker still moves, because it is the game.
+- When the device asks for reduced motion, all of these become instant, the glow stays still, and buttons do not change size. The Ball in Brick Breaker still moves, because it is the game. So do the Aliens and Zaps in Space Fighter, but its background stands still, and its Ship does not tilt, wobble or blink.
 
 ## Accessibility
 - Every block has a label such as "Red, row 1, column 2" and reports whether it is picked.
@@ -414,6 +446,8 @@ Every visible button reacts to touch, in the app shell and in every game, includ
 - Hanoi Tower by keyboard: Enter or Space on a Peg picks up its Top Ring, and on another Peg puts it there. When the Tower is moved, focus goes to the Stand, just before the Next button; after "Play again" it goes to the first Peg.
 - Brick Breaker: the Board says how to play it by keyboard. The messages and the result are announced, and the count reads "Board 1 of 3, 25 bricks to go". **Following the Ball needs sight.** This is an exception to the rules here, like drawing in Finish the Picture.
 - Brick Breaker by keyboard: Left and Right slide the Paddle for as long as they are held, and Space or Up launches the Ball, wherever the focus is. Space on a button presses that button. When a Board is cleared, focus goes to the result, just before the Next button; a new Board has the focus itself.
+- Space Fighter: the Sky says how to play it by keyboard. The messages and the result are announced, and the count reads "Wave 1 of 3, 16 aliens to go". **Playing needs sight**, as in Brick Breaker.
+- Space Fighter by keyboard: Left and Right slide the Ship for as long as they are held, and Space or Up starts the Wave. Focus moves as in Brick Breaker.
 - Icon-only buttons have labels: "Back to all games", "Stop playing".
 - On the web, everything works by keyboard with a visible 4 px focus ring, except drawing in Finish the Picture.
 
@@ -434,6 +468,7 @@ The app loads nothing from a network, so these are rare:
 - `mockups/connect-the-dots.html` — Connect the Dots, phone and web, all levels
 - `mockups/hanoi-tower.html` — Hanoi Tower, phone and web, all levels
 - `mockups/brick-breaker.html` — Brick Breaker, phone and web, all Boards
+- `mockups/space-fighter.html` — Space Fighter, phone and web, three Waves per level
 
 All are bundled exports: open them in a browser to view.
 

@@ -6,6 +6,7 @@ import type { Game, Level } from './game.types';
 import { gardenMazeGame } from './garden-maze/gardenMazeGame';
 import { hanoiTowerGame } from './hanoi-tower/hanoiTowerGame';
 import { makeTheNumberGame } from './make-the-number/makeTheNumberGame';
+import { spaceFighterGame } from './space-fighter/spaceFighterGame';
 import { wordMixGame } from './word-mix/wordMixGame';
 
 /** All games, in the order the Games Directory shows them. */
@@ -18,6 +19,7 @@ export const gamesDirectory: readonly Game[] = [
   connectTheDotsGame,
   hanoiTowerGame,
   brickBreakerGame,
+  spaceFighterGame,
 ];
 
 export function findGame(gameId: string): Game | undefined {

@@ -36,7 +36,7 @@ Main parts:
 Install native libraries with `npx expo install` so versions match the SDK.
 
 ## Canvas
-Games where things move all the time, such as Brick Breaker, are drawn on a canvas. Turn-based games are not: they use normal components and `react-native-svg`.
+Games where things move all the time, such as Brick Breaker and Space Fighter, are drawn on a canvas. Turn-based games are not: they use normal components and `react-native-svg`.
 
 - On the web it is the browser's own `<canvas>`. React Native has no canvas, so Android and iPhone use `@shopify/react-native-skia`.
 - Skia also works on the web, but would add several MB to the first visit. It must not get into the web version.

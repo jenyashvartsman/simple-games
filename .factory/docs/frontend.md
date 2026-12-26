@@ -258,46 +258,96 @@ src/
 │   │       ├── MovedPanel.tsx            ← result, Next, Play again
 │   │       ├── HanoiTowerPicture.tsx     ← picture for the card and details
 │   │       └── HanoiTowerHowToPlay.tsx
-│   └── brick-breaker/
-│       ├── brickBreakerGame.ts           ← implements the Game contract
-│       ├── brickBreakerText.ts
-│       ├── brickBreakerLevels.ts         ← Easy, Medium and Hard, with their Shapes, Paddle and Ball speed
-│       ├── brickBreakerColors.ts         ← Brick and Board colors and level button colors
-│       ├── shapes/                       ← the art: eight Shapes per level, for tall and wide windows
-│       │   ├── brickShape.types.ts
-│       │   ├── easyShapes.ts
-│       │   ├── mediumShapes.ts
-│       │   └── hardShapes.ts
+│   ├── brick-breaker/
+│   │   ├── brickBreakerGame.ts           ← implements the Game contract
+│   │   ├── brickBreakerText.ts
+│   │   ├── brickBreakerLevels.ts         ← Easy, Medium and Hard, with their Shapes, Paddle and Ball speed
+│   │   ├── brickBreakerColors.ts         ← Brick and Board colors and level button colors
+│   │   ├── shapes/                       ← the art: eight Shapes per level, for tall and wide windows
+│   │   │   ├── brickShape.types.ts
+│   │   │   ├── easyShapes.ts
+│   │   │   ├── mediumShapes.ts
+│   │   │   └── hardShapes.ts
+│   │   ├── logic/                        ← pure functions, no React
+│   │   │   ├── board.types.ts            ← also the measures of a Board
+│   │   │   ├── pickShapes.ts             ← 3 different random Shapes
+│   │   │   ├── buildBoard.ts             ← every Brick in place, from a plan
+│   │   │   ├── findBoardWidth.ts         ← as wide as the window allows, within limits
+│   │   │   ├── resizeBoard.ts
+│   │   │   ├── findBrickPlace.ts
+│   │   │   ├── findWaitingBall.ts        ← on the Paddle
+│   │   │   ├── slidePaddle.ts
+│   │   │   ├── aimBall.ts                ← a speed at an angle
+│   │   │   ├── launchBall.ts
+│   │   │   ├── moveBall.ts               ← everything that happens in a short time
+│   │   │   ├── bounceOffPaddle.ts        ← and the help with the last Bricks
+│   │   │   ├── hitBrick.ts
+│   │   │   ├── findBricksLeft.ts
+│   │   │   └── isBoardCleared.ts
+│   │   ├── state/
+│   │   │   ├── brickBreakerReducer.ts
+│   │   │   └── useBrickBreakerSession.ts
+│   │   └── components/
+│   │       ├── BrickBreakerPlay.tsx      ← the whole play area
+│   │       ├── Board.tsx                 ← the canvases, and playing on them
+│   │       ├── paintBoard.ts             ← what the Bricks, the Paddle and the Ball look like
+│   │       ├── useSteering.ts            ← drags the Paddle with a finger, or follows the mouse
+│   │       ├── usePaddleKeys.ts          ← and with the arrow keys, web only
+│   │       ├── ClearedPanel.tsx          ← result, Next, Do it again
+│   │       ├── useBrickBreakerLayout.ts  ← sizes of the Board and the texts for the window
+│   │       ├── BrickBreakerPicture.tsx   ← picture for the card and details
+│   │       ├── BrickBreakerHowToPlay.tsx
+│   │       └── BallFace.tsx              ← shapes only, for use inside an Svg
+│   └── space-fighter/
+│       ├── spaceFighterGame.ts           ← implements the Game contract
+│       ├── spaceFighterText.ts
+│       ├── spaceFighterLevels.ts         ← Easy, Medium and Hard, with their Waves and rules
+│       ├── spaceFighterColors.ts         ← Sky colors and level button colors
+│       ├── waves/                        ← nine Waves per level, for tall and wide windows
+│       │   ├── wave.types.ts
+│       │   ├── easyWaves.ts
+│       │   ├── mediumWaves.ts
+│       │   └── hardWaves.ts
+│       ├── art/                          ← drawings that an Svg and the canvas can both show
+│       │   ├── art.types.ts
+│       │   ├── shapes.ts                 ← circles, lines and eyes
+│       │   ├── alienArt.ts
+│       │   ├── shipArt.ts
+│       │   ├── flyingArt.ts              ← Goo, the Star and the burst
+│       │   └── smallStars.ts             ← behind everything
 │       ├── logic/                        ← pure functions, no React
-│       │   ├── board.types.ts            ← also the measures of a Board
-│       │   ├── pickShapes.ts             ← 3 different random Shapes
-│       │   ├── buildBoard.ts             ← every Brick in place, from a plan
-│       │   ├── findBoardWidth.ts         ← as wide as the window allows, within limits
-│       │   ├── resizeBoard.ts
-│       │   ├── findBrickPlace.ts
-│       │   ├── findWaitingBall.ts        ← on the Paddle
-│       │   ├── slidePaddle.ts
-│       │   ├── aimBall.ts                ← a speed at an angle
-│       │   ├── launchBall.ts
-│       │   ├── moveBall.ts               ← everything that happens in a short time
-│       │   ├── bounceOffPaddle.ts        ← and the help with the last Bricks
-│       │   ├── hitBrick.ts
-│       │   ├── findBricksLeft.ts
-│       │   └── isBoardCleared.ts
+│       │   ├── sky.types.ts              ← also the measures of the Sky
+│       │   ├── pickWaves.ts              ← 2 random plain Waves, then one with a Big Alien
+│       │   ├── buildSky.ts               ← every Alien in place, from a plan
+│       │   ├── findSkyWidth.ts           ← as wide as the window allows, within limits
+│       │   ├── resizeSky.ts
+│       │   ├── findAlienPlace.ts         ← where an Alien is now, also in a Dive
+│       │   ├── findAliensLeft.ts
+│       │   ├── isWaveCleared.ts
+│       │   ├── isNear.ts
+│       │   ├── steerShip.ts
+│       │   ├── startWave.ts
+│       │   ├── moveSky.ts                ← everything that happens in a short time, with the next eight
+│       │   ├── flyShip.ts
+│       │   ├── zapUp.ts
+│       │   ├── moveFlyingThings.ts       ← Zaps, Goo, Stars and bursts
+│       │   ├── moveAliens.ts             ← Dives
+│       │   ├── dropGoo.ts
+│       │   ├── hitAliens.ts
+│       │   ├── catchStars.ts
+│       │   └── bumpShip.ts
 │       ├── state/
-│       │   ├── brickBreakerReducer.ts
-│       │   └── useBrickBreakerSession.ts
+│       │   ├── spaceFighterReducer.ts
+│       │   └── useSpaceFighterSession.ts
 │       └── components/
-│           ├── BrickBreakerPlay.tsx      ← the whole play area
-│           ├── Board.tsx                 ← the canvases, and playing on them
-│           ├── paintBoard.ts             ← what the Bricks, the Paddle and the Ball look like
-│           ├── useSteering.ts            ← drags the Paddle with a finger, or follows the mouse
-│           ├── usePaddleKeys.ts          ← and with the arrow keys, web only
+│           ├── SpaceFighterPlay.tsx      ← the whole play area
+│           ├── Sky.tsx                   ← the canvas, and playing on it
+│           ├── paintSky.ts               ← what everything in the Sky looks like
 │           ├── ClearedPanel.tsx          ← result, Next, Do it again
-│           ├── useBrickBreakerLayout.ts  ← sizes of the Board and the texts for the window
-│           ├── BrickBreakerPicture.tsx   ← picture for the card and details
-│           ├── BrickBreakerHowToPlay.tsx
-│           └── BallFace.tsx              ← shapes only, for use inside an Svg
+│           ├── useSpaceFighterLayout.ts  ← sizes of the Sky and the texts for the window
+│           ├── SpaceFighterPicture.tsx   ← picture for the card and details
+│           ├── SpaceFighterHowToPlay.tsx
+│           └── ArtShapes.tsx             ← shapes only, for use inside an Svg
 └── shared/                               ← not specific to any game
     ├── art/                              ← shapes only, for use inside an Svg
     │   ├── paper.ts                      ← the paper that fills the play area, and the Sheet on it
@@ -404,10 +454,10 @@ No changes to `screens` or `app` should be needed. Its Game screen uses `GameLay
 ## State Management
 React only, no state library.
 
-- **Play Session:** `useReducer` inside the game. For Block Swap it holds the starting arrangement, the current arrangement, the picked block and the move count. Solved is computed from the board, never stored. For Garden Maze it holds the Maze and the trail of Squares the Mouse has been in. What is visible, and whether the Cheese is found, are computed. For Word Mix it holds the 5 Words with their Mixes and Places, and which one is current. Solved and wrong are computed. Make the Number does the same with its 5 Puzzles and their Answers; what an Answer makes is also computed. Finish the Picture holds the Lines of the current Picture, whether it is finished, and the best Stars of each Picture so far. Connect the Dots holds how many Dots of the current Hidden Picture are joined, the wrong Dot, the Hint and where the finger is. Found is computed. Hanoi Tower holds the Peg of each Ring, the Moves, the picked up Ring, the Hint and whether the last Ring was too big. Whether the Tower is moved is computed. Brick Breaker keeps the moving Board outside React, because it changes on every frame. Its reducer holds the picked Shapes and what the texts and buttons show: which Board, whether the Ball waits, flies or the Board is cleared, the Bricks left and the Drops.
+- **Play Session:** `useReducer` inside the game. For Block Swap it holds the starting arrangement, the current arrangement, the picked block and the move count. Solved is computed from the board, never stored. For Garden Maze it holds the Maze and the trail of Squares the Mouse has been in. What is visible, and whether the Cheese is found, are computed. For Word Mix it holds the 5 Words with their Mixes and Places, and which one is current. Solved and wrong are computed. Make the Number does the same with its 5 Puzzles and their Answers; what an Answer makes is also computed. Finish the Picture holds the Lines of the current Picture, whether it is finished, and the best Stars of each Picture so far. Connect the Dots holds how many Dots of the current Hidden Picture are joined, the wrong Dot, the Hint and where the finger is. Found is computed. Hanoi Tower holds the Peg of each Ring, the Moves, the picked up Ring, the Hint and whether the last Ring was too big. Whether the Tower is moved is computed. Brick Breaker keeps the moving Board outside React, because it changes on every frame. Its reducer holds the picked Shapes and what the texts and buttons show: which Board, whether the Ball waits, flies or the Board is cleared, the Bricks left and the Drops. Space Fighter does the same with its Sky: the reducer holds the picked Waves, which one is current, whether it waits, flies or is cleared, the Aliens left and the Bumps.
 - **Saved Progress:** one context, loaded once at startup. Updates change memory first, then write to storage.
 - **Selected level:** read directly from saved progress, so it is also right after Next. The first level if there is none.
-- `onFinish` is called exactly once per solved board, finished Maze, fifth solved Word, fifth solved Puzzle, third finished Picture, third found Hidden Picture, moved Tower or third cleared Board.
+- `onFinish` is called exactly once per solved board, finished Maze, fifth solved Word, fifth solved Puzzle, third finished Picture, third found Hidden Picture, moved Tower, third cleared Board or third cleared Wave.
 
 ## API Layer
 None. The app makes no network requests, apart from the web version loading its own files.

@@ -6,7 +6,7 @@
 Current: **EXECUTE**
 
 ## Current Task
-037 — Space Fighter: Art and Rules
+038 — Space Fighter: Play
 
 ## Factory Phase (execution)
 `INIT` → `SCAFFOLD` → `CORE` → `FEATURES` → `POLISH`
@@ -56,16 +56,16 @@ Current: **POLISH**
 | 034 | Brick Breaker: Play | 2026-12-25 |
 | 035 | Brick Breaker: Random Shapes | 2026-12-25 |
 | 036 | Brick Breaker: Drag Only on Touch Screens | 2026-12-25 |
+| 037 | Space Fighter: Art and Rules | 2026-12-25 |
 
 ## Pending Tasks
 
 | Task | Title | Phase |
 |------|-------|-------|
-| 037 | Space Fighter: Art and Rules | POLISH |
 | 038 | Space Fighter: Play | POLISH |
 
 ## Blockers
 _None_
 
 ## Last Note
-Task 036 is done: on touch screens the paddle is dragged and a tap does nothing. Brick Breaker still needs a try on a real phone.
+Task 037 is done: Space Fighter is in the Games Directory with its Game Details and rules. Task 038 makes it playable.
