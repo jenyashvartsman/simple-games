@@ -1,8 +1,8 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import type { Game } from '@/games/game.types';
+import { AppButton } from '@/shared/components/AppButton';
 import { Body, Heading } from '@/shared/components/AppText';
-import { useFocusRing } from '@/shared/components/useFocusRing';
 import { appText } from '@/shared/text/appText';
 import { colors, radii, spaceUnit } from '@/shared/theme/theme';
 import { useFluidSize } from '@/shared/theme/useFluidSize';
@@ -17,16 +17,14 @@ type GameFeatureCardProps = {
 export function GameFeatureCard({ game, onPress }: GameFeatureCardProps) {
   const isWide = useWideLayout();
   const fluidSize = useFluidSize();
-  const { focusRingStyle, focusHandlers } = useFocusRing();
   const { Picture } = game;
 
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={appText.gamesDirectory.gameCard(game.name, game.shortDescription)}
+    <AppButton
+      label={appText.gamesDirectory.gameCard(game.name, game.shortDescription)}
       onPress={onPress}
-      {...focusHandlers}
-      style={[styles.card, isWide && styles.cardWide, focusRingStyle]}
+      size="card"
+      style={[styles.card, isWide && styles.cardWide]}
     >
       <View style={isWide ? styles.pictureWide : styles.picture}>
         <Picture />
@@ -48,7 +46,7 @@ export function GameFeatureCard({ game, onPress }: GameFeatureCardProps) {
           {game.shortDescription}
         </Body>
       </View>
-    </Pressable>
+    </AppButton>
   );
 }
 

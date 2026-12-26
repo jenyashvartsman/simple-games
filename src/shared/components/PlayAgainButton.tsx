@@ -1,8 +1,8 @@
-import { Pressable, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
 
 import { colors } from '../theme/theme';
+import { AppButton } from './AppButton';
 import { Body } from './AppText';
-import { useFocusRing } from './useFocusRing';
 
 type PlayAgainButtonProps = {
   /** Such as "Play again" or "Draw it again". */
@@ -13,20 +13,12 @@ type PlayAgainButtonProps = {
 
 /** The text-only button below the main one at the end of a level. */
 export function PlayAgainButton({ label, textSize = 18, onPress }: PlayAgainButtonProps) {
-  const { focusRingStyle, focusHandlers } = useFocusRing(true);
-
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      onPress={onPress}
-      {...focusHandlers}
-      style={[styles.button, focusRingStyle]}
-    >
+    <AppButton label={label} onPress={onPress} onDark style={styles.button}>
       <Body weight="heavy" style={[styles.label, { fontSize: textSize }]}>
         {label}
       </Body>
-    </Pressable>
+    </AppButton>
   );
 }
 

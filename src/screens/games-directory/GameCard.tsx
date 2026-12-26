@@ -1,8 +1,8 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import type { Game } from '@/games/game.types';
+import { AppButton } from '@/shared/components/AppButton';
 import { Body, Heading } from '@/shared/components/AppText';
-import { useFocusRing } from '@/shared/components/useFocusRing';
 import { appText } from '@/shared/text/appText';
 import { colors, radii, spaceUnit } from '@/shared/theme/theme';
 import { useWideLayout } from '@/shared/theme/useWideLayout';
@@ -15,16 +15,15 @@ type GameCardProps = {
 /** One card of the grid shown from two games up. */
 export function GameCard({ game, onPress }: GameCardProps) {
   const isWide = useWideLayout();
-  const { focusRingStyle, focusHandlers } = useFocusRing();
   const { Picture } = game;
 
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={appText.gamesDirectory.gameCard(game.name, game.shortDescription)}
+    <AppButton
+      label={appText.gamesDirectory.gameCard(game.name, game.shortDescription)}
       onPress={onPress}
-      {...focusHandlers}
-      style={[styles.card, isWide && styles.cardWide, focusRingStyle]}
+      size="card"
+      placeStyle={styles.place}
+      style={[styles.card, isWide && styles.cardWide]}
     >
       <View style={styles.picture}>
         <Picture />
@@ -41,12 +40,13 @@ export function GameCard({ game, onPress }: GameCardProps) {
           {game.shortDescription}
         </Body>
       </View>
-    </Pressable>
+    </AppButton>
   );
 }
 
 const styles = StyleSheet.create({
-  card: { flex: 1, borderRadius: 22, overflow: 'hidden', backgroundColor: colors.surface },
+  place: { flex: 1 },
+  card: { borderRadius: 22, overflow: 'hidden', backgroundColor: colors.surface },
   cardWide: { borderRadius: radii.md },
   picture: { width: '100%', aspectRatio: 4 / 3 },
   text: { padding: 14, paddingBottom: 18, gap: spaceUnit },

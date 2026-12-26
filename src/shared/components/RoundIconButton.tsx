@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
-import { Pressable, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
 
 import { colors, layout } from '../theme/theme';
-import { useFocusRing } from './useFocusRing';
+import { AppButton } from './AppButton';
 
 type RoundIconButtonProps = {
   /** Read by screen readers, since the button shows only an icon. */
@@ -13,22 +13,22 @@ type RoundIconButtonProps = {
 };
 
 export function RoundIconButton({ label, icon, onPress, onDark }: RoundIconButtonProps) {
-  const { focusRingStyle, focusHandlers } = useFocusRing(onDark);
-
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={label}
+    <AppButton
+      label={label}
       onPress={onPress}
-      {...focusHandlers}
-      style={[styles.button, focusRingStyle]}
+      onDark={onDark}
+      placeStyle={styles.place}
+      style={styles.button}
     >
       {icon}
-    </Pressable>
+    </AppButton>
   );
 }
 
 const styles = StyleSheet.create({
+  // Without a width, the area that can be tapped would fill the row.
+  place: { width: layout.minTouchTarget },
   button: {
     width: layout.minTouchTarget,
     height: layout.minTouchTarget,

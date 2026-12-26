@@ -1,8 +1,8 @@
-import { Pressable, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
 
 import { colors, layout, spaceUnit } from '../theme/theme';
+import { AppButton } from './AppButton';
 import { Body } from './AppText';
-import { useFocusRing } from './useFocusRing';
 
 type PanelButtonProps = {
   label: string;
@@ -20,24 +20,17 @@ export function PanelButton({
   minHeight = layout.minTouchTarget,
   onPress,
 }: PanelButtonProps) {
-  const { focusRingStyle, focusHandlers } = useFocusRing(true);
-
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={label}
+    <AppButton
+      label={label}
       onPress={onPress}
-      {...focusHandlers}
-      style={[
-        styles.button,
-        { minHeight, paddingHorizontal: sidePadding, backgroundColor },
-        focusRingStyle,
-      ]}
+      onDark
+      style={[styles.button, { minHeight, paddingHorizontal: sidePadding, backgroundColor }]}
     >
       <Body weight="heavy" style={styles.label}>
         {label}
       </Body>
-    </Pressable>
+    </AppButton>
   );
 }
 

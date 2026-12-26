@@ -1,8 +1,10 @@
 import type { ComponentRef, Ref } from 'react';
 import { Pressable, StyleSheet, View, type GestureResponderEvent } from 'react-native';
+import Animated from 'react-native-reanimated';
 
 import { useFocusRing } from '@/shared/components/useFocusRing';
 import { grabCursor } from '@/shared/drag/dragCursor';
+import { usePressFeedback } from '@/shared/motion/usePressFeedback';
 import { colors } from '@/shared/theme/theme';
 
 import type { Letter } from '../logic/word.types';
@@ -39,13 +41,15 @@ export function LetterTile({
   onGrab,
 }: LetterTileProps) {
   const { isRingVisible, focusRingStyle, focusHandlers } = useFocusRing(true);
+  const { pressStyle, pressHandlers } = usePressFeedback();
   const borderRadius = tileWidth * 0.22;
 
   const tile = (
-    <View
+    <Animated.View
       style={[
         { width: tileWidth, height: tileWidth, borderRadius },
         focusRingStyle,
+        pressStyle,
         isTarget && styles.target,
         isDragged && styles.ghost,
       ]}
@@ -56,7 +60,7 @@ export function LetterTile({
         letterSize={letterSize}
         isSolved={isSolved}
       />
-    </View>
+    </Animated.View>
   );
   const cellStyle = { paddingHorizontal: tileGap / 2 };
 
@@ -75,6 +79,7 @@ export function LetterTile({
       accessibilityLabel={label}
       onPress={onPress}
       onStartShouldSetResponderCapture={onGrab}
+      {...pressHandlers}
       {...focusHandlers}
       style={[
         styles.button,

@@ -1,9 +1,9 @@
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import type { Game } from '@/games/game.types';
+import { AppButton } from '@/shared/components/AppButton';
 import { Body, Heading } from '@/shared/components/AppText';
-import { useFocusRing } from '@/shared/components/useFocusRing';
 import { FadeIn } from '@/shared/motion/FadeIn';
 import { appText } from '@/shared/text/appText';
 import { colors, layout, spaceUnit } from '@/shared/theme/theme';
@@ -23,7 +23,6 @@ export function GamesDirectoryScreen({ games, onPickGame, onAbout }: GamesDirect
   const isWide = useWideLayout();
   const fluidSize = useFluidSize();
   const insets = useSafeAreaInsets();
-  const { focusRingStyle, focusHandlers } = useFocusRing();
 
   const sidePadding = fluidSize(16, 0.04, 56);
   const gridGap = isWide ? fluidSize(12, 0.02, 28) : 14;
@@ -48,16 +47,15 @@ export function GamesDirectoryScreen({ games, onPickGame, onAbout }: GamesDirect
               <Heading style={[styles.title, isWide && { fontSize: fluidSize(42, 0.05, 64) }]}>
                 {appText.gamesDirectory.title}
               </Heading>
-              <Pressable
-                accessibilityRole="button"
+              <AppButton
+                label={appText.gamesDirectory.about}
                 onPress={onAbout}
-                {...focusHandlers}
-                style={[styles.aboutButton, focusRingStyle]}
+                style={styles.aboutButton}
               >
                 <Body weight="heavy" style={styles.aboutLabel}>
                   {appText.gamesDirectory.about}
                 </Body>
-              </Pressable>
+              </AppButton>
             </View>
 
             {games.length === 1 ? (

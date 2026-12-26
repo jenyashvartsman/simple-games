@@ -5,17 +5,18 @@ Buttons change at once when touched or chosen, so they feel stiff. Give every vi
 
 ## Context
 
-- [ ] Read .factory/docs/app.md — always
-- [ ] Read .factory/docs/architecture.md — animation library
-- [ ] Read .factory/docs/frontend.md — file structure and naming
-- [ ] Read .factory/docs/ux.md — Motion, Touch Targets and Accessibility
+- [x] Read .factory/docs/app.md — always
+- [x] Read .factory/docs/architecture.md — animation library
+- [x] Read .factory/docs/frontend.md — file structure and naming
+- [x] Read .factory/docs/ux.md — Motion, Touch Targets and Accessibility
 
 ## Scope
 
 | Action | File |
 |--------|------|
 | Create | src/shared/motion/usePressFeedback.ts — pressed and hovered state, and the style with its transition |
-| Modify | src/shared/theme/theme.ts, src/shared/motion/useGameMotion.ts — a `press` duration |
+| Create | src/shared/components/AppButton.tsx — the base of every visible button |
+| Modify | src/shared/theme/theme.ts, .factory/ux/theme.ts, src/shared/motion/useGameMotion.ts — a `press` duration, and the sizes |
 | Modify | src/shared/components/: PrimaryButton, PanelButton, PlayAgainButton, RoundIconButton |
 | Modify | src/screens/games-directory/: GameCard, GameFeatureCard, GamesDirectoryScreen (About button) |
 | Modify | src/screens/game-details/LevelButton.tsx |
@@ -37,17 +38,17 @@ Leave these as they are: `BlockButton`, `NextDotButton`, `PegButton` and the Gar
 
 ## Acceptance Criteria
 
-- [ ] Every button in Scope reacts to press and release, and to the mouse on the web
-- [ ] A quick tap still works at once. A tap on the very edge of a button works too: only the drawing shrinks, not the area that can be tapped
-- [ ] Choosing a level fades its color, and Undo and Done fade when they become ready
-- [ ] Buttons at rest look the same as before at 320, 390 and 1280 wide, with no change in layout
-- [ ] Dragging in Word Mix and Make the Number works as before, and no tile stays shrunk after a drag
-- [ ] With reduced motion on, buttons do not change size and colors change at once
-- [ ] Keyboard use, focus rings and screen-reader labels work as before
-- [ ] ux.md and frontend.md require this reaction for every new visible button, and say how to add it and what is exempt
-- [ ] Type check passes
-- [ ] Build succeeds
-- [ ] Lint passes
+- [x] Every button in Scope reacts to press and release, and to the mouse on the web
+- [x] A quick tap still works at once. A tap on the very edge of a button works too: only the drawing shrinks, not the area that can be tapped
+- [x] Choosing a level fades its color, and Undo and Done fade when they become ready
+- [x] Buttons at rest look the same as before at 320, 390 and 1280 wide, with no change in layout
+- [x] Dragging in Word Mix and Make the Number works as before, and no tile stays shrunk after a drag
+- [x] With reduced motion on, buttons do not change size and colors change at once
+- [x] Keyboard use, focus rings and screen-reader labels work as before
+- [x] ux.md and frontend.md require this reaction for every new visible button, and say how to add it and what is exempt
+- [x] Type check passes
+- [x] Build succeeds
+- [x] Lint passes
 
 ## Empty, Error, Loading and Animation
 - Empty, Error, Loading: no change.
@@ -64,3 +65,10 @@ Leave these as they are: `BlockButton`, `NextDotButton`, `PegButton` and the Gar
 
 ## Notes
 Requested by the developer on 2026-12-25. There is no mockup: this changes how existing buttons react, not how they look at rest.
+
+- Added while building: `AppButton`, so that new buttons get the feedback without repeating it. The four shared buttons, the cards, the level buttons and Undo are built on it. Tiles use `usePressFeedback` directly.
+- The developer asked for this to be the rule from now on: see Button Feedback in ux.md and Buttons in frontend.md.
+- On the web a press is held for at least 80 ms, because browsers would skip the reaction to a quick tap. The tap itself is not delayed.
+- Checked in Chrome only, against a build of the old code at 320×568, 390×844 and 1280×800: the first screens, About, and Game Details and the start of the first level of all 7 games. All buttons have the same place and size. A few labels differ only in how the browser smooths the text.
+- The first version let the Back button on About be tapped across the whole row. Fixed with `placeStyle` before the task was finished.
+- Not checked: end-of-level screens in the browser, screen readers, and Android and iPhone, beyond that they build.

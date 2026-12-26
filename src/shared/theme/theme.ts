@@ -58,7 +58,14 @@ export const layout = {
 /** For buttons that cannot be used yet. */
 export const notReadyOpacity = 0.45;
 
+/** How much a button shrinks while pressed, and grows under the mouse. */
+export const pressScales = {
+  button: { pressed: 0.96, hovered: 1.02 },
+  card: { pressed: 0.98, hovered: 1.01 },
+} as const;
+
 export const durations = {
+  press: 120,
   swap: 220,
   pickUp: 150,
   mouseStep: 180,

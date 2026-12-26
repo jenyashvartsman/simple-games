@@ -280,6 +280,7 @@ src/
     │   └── useWideLayout.ts              ← true from 700 wide
     ├── components/
     │   ├── AppText.tsx                   ← Heading and Body text
+    │   ├── AppButton.tsx                 ← the base of every visible button
     │   ├── RoundIconButton.tsx           ← Back and Stop
     │   ├── PrimaryButton.tsx             ← Start and Next
     │   ├── PanelButton.tsx               ← Hint and Start over; each game gives its color
@@ -298,6 +299,7 @@ src/
     ├── motion/
     │   ├── FadeIn.tsx                    ← fades a screen in
     │   ├── useShake.ts                   ← shakes for each wrong answer
+    │   ├── usePressFeedback.ts           ← how a button reacts to a press and the mouse
     │   └── useGameMotion.ts              ← durations and the reduced-motion guard
     ├── random/
     │   └── inRandomOrder.ts              ← shuffles a list
@@ -350,7 +352,7 @@ Every game provides:
 1. Create `src/games/<new-game>/` that implements the contract.
 2. Add one line to `gamesDirectory.ts`.
 
-No changes to `screens` or `app` should be needed.
+No changes to `screens` or `app` should be needed. Build its buttons as described under Buttons.
 
 ## State Management
 React only, no state library.
@@ -370,6 +372,14 @@ No automated tests: no test files, test libraries or test scripts. Each task is 
 - React Native `StyleSheet`, declared at the bottom of the component file.
 - Colors, fonts, radii and durations come from `theme.ts`; no raw color values in components, except inside block faces and pictures.
 - Wide and stacked layouts use `useWideLayout`, not platform checks.
+
+## Buttons
+Every visible button has the feedback described in ux.md. Never use a bare `Pressable` for one.
+
+- Use `PrimaryButton`, `PanelButton`, `PlayAgainButton` or `RoundIconButton` if one fits.
+- Otherwise build it on `AppButton`, which adds the feedback, color fades, focus ring and label. `style` is how it looks; `placeStyle` is its place among its neighbors, such as `flex`. A button with a fixed width needs that width in `placeStyle`, or it can be tapped across the whole row.
+- Tiles that can be dragged use `usePressFeedback` directly: `pressHandlers` on the `Pressable`, and `pressStyle` on an `Animated.View` inside it.
+- A bare `Pressable` with `useFocusRing` is only for invisible buttons over a drawing, such as `BlockButton`.
 
 ## Text
 - App shell text lives in `appText.ts`; each game keeps its own text file.

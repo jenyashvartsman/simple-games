@@ -1,8 +1,10 @@
 import type { ComponentRef, Ref } from 'react';
 import { Pressable, StyleSheet, View, type GestureResponderEvent } from 'react-native';
+import Animated from 'react-native-reanimated';
 
 import { useFocusRing } from '@/shared/components/useFocusRing';
 import { grabCursor } from '@/shared/drag/dragCursor';
+import { usePressFeedback } from '@/shared/motion/usePressFeedback';
 import { colors } from '@/shared/theme/theme';
 
 import type { Sign } from '../logic/puzzle.types';
@@ -41,19 +43,21 @@ export function SignButton({
   onGrab,
 }: SignButtonProps) {
   const { isRingVisible, focusRingStyle, focusHandlers } = useFocusRing(true);
+  const { pressStyle, pressHandlers } = usePressFeedback();
 
   const circle = (
-    <View
+    <Animated.View
       style={[
         styles.circle,
         { width: size, height: size },
         focusRingStyle,
+        pressStyle,
         isTarget && styles.target,
         isDragged && styles.ghost,
       ]}
     >
       <SignFace sign={sign} size={size} />
-    </View>
+    </Animated.View>
   );
   const cellStyle = [styles.cell, { height: tapHeight, paddingHorizontal: gap / 2 }];
 
@@ -71,6 +75,7 @@ export function SignButton({
       accessibilityLabel={label}
       onPress={onPress}
       onStartShouldSetResponderCapture={onGrab}
+      {...pressHandlers}
       {...focusHandlers}
       style={[
         styles.button,

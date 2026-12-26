@@ -1,8 +1,10 @@
 import type { ComponentRef, Ref } from 'react';
 import { Pressable, StyleSheet, View, type GestureResponderEvent } from 'react-native';
+import Animated from 'react-native-reanimated';
 
 import { useFocusRing } from '@/shared/components/useFocusRing';
 import { grabCursor } from '@/shared/drag/dragCursor';
+import { usePressFeedback } from '@/shared/motion/usePressFeedback';
 import { colors } from '@/shared/theme/theme';
 
 import { NumberFace } from './NumberFace';
@@ -40,19 +42,21 @@ export function NumberTile({
   onGrab,
 }: NumberTileProps) {
   const { isRingVisible, focusRingStyle, focusHandlers } = useFocusRing(true);
+  const { pressStyle, pressHandlers } = usePressFeedback();
   const borderRadius = tileSize * 0.22;
 
   const tile = (
-    <View
+    <Animated.View
       style={[
         { width: tileSize, height: tileSize, borderRadius },
         focusRingStyle,
+        pressStyle,
         isTarget && styles.target,
         isDragged && styles.ghost,
       ]}
     >
       <NumberFace number={number} tileSize={tileSize} isSolved={isSolved} />
-    </View>
+    </Animated.View>
   );
   const cellStyle = { paddingHorizontal: gap / 2, paddingVertical: rowGap / 2 };
 
@@ -71,6 +75,7 @@ export function NumberTile({
       accessibilityLabel={label}
       onPress={onPress}
       onStartShouldSetResponderCapture={onGrab}
+      {...pressHandlers}
       {...focusHandlers}
       style={[
         styles.button,

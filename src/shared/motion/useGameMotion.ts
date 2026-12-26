@@ -5,6 +5,7 @@ import { durations } from '../theme/theme';
 type GameMotion = Record<keyof typeof durations, number>;
 
 const instant: GameMotion = {
+  press: 0,
   swap: 0,
   pickUp: 0,
   mouseStep: 0,

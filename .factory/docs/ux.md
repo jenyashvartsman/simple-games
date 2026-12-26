@@ -287,6 +287,19 @@ Main sizes, phone / wide: page title 42 / 64, details title 42 / 68, win title 4
 - Main controls are at least 56 tall. The About and Play again buttons are 48.
 - Blocks are the exception: at 10×10 on a phone they are about 36 wide. The whole cell is tappable, including the gap.
 
+## Button Feedback
+Every visible button reacts to touch, in the app shell and in every game, including new ones. A button that does not react feels broken to a child.
+
+| Reaction | Buttons and tiles | Game cards |
+|----------|-------------------|------------|
+| Pressed | Shrinks to 96% | Shrinks to 98% |
+| Mouse over, web only | Grows to 102% | Grows to 101% |
+
+- Both take 120 ms, ease-out. Color changes, and a button becoming ready, fade in 150 ms.
+- Only the drawing changes size. The area that can be tapped stays the same, and a tap is never delayed.
+- Exempt: invisible buttons over a drawing, such as Blocks, Squares, Dots and Pegs. There the drawing has its own motion.
+- `frontend.md` says how to build a button with it.
+
 ## Motion
 - Block swap: 220 ms ease. Pick up and fade: 150 ms ease. A dragged block follows the finger at once.
 - Garden Maze: the Mouse moves one Square in 180 ms, always along its path, also when the child taps quickly. Start over puts it back at once. Its other screens use only the fade below.
@@ -296,7 +309,8 @@ Main sizes, phone / wide: page title 42 / 64, details title 42 / 68, win title 4
 - Connect the Dots: Dots are joined at once. The glow grows and shrinks in 1100 ms each way, and the found picture appears in 350 ms, growing slightly. Its other screens use only the fade below.
 - Hanoi Tower: a dragged Ring follows the finger at once. A Ring slides to its place in 220 ms. Its other screens use only the fade below.
 - Screens and cards: a short fade in, at most 200 ms. It must never delay a tap.
-- When the device asks for reduced motion, all of these become instant, and the glow stays still.
+- Buttons: see Button Feedback above.
+- When the device asks for reduced motion, all of these become instant, the glow stays still, and buttons do not change size.
 
 ## Accessibility
 - Every block has a label such as "Red, row 1, column 2" and reports whether it is picked.
