@@ -5,12 +5,12 @@ Add Brick Breaker as the eighth game, up to the point of playing it: its scope a
 
 ## Context
 
-- [ ] Read .factory/docs/app.md
-- [ ] Read .factory/docs/architecture.md
-- [ ] Read .factory/docs/frontend.md — the Game contract and "Adding a game"
-- [ ] Read .factory/docs/ux.md
-- [ ] Read .factory/docs/database.md — the save format does not change
-- [ ] Check mockups/brick-breaker.html (open in a browser)
+- [x] Read .factory/docs/app.md
+- [x] Read .factory/docs/architecture.md
+- [x] Read .factory/docs/frontend.md — the Game contract and "Adding a game"
+- [x] Read .factory/docs/ux.md
+- [x] Read .factory/docs/database.md — the save format does not change
+- [x] Check mockups/brick-breaker.html (open in a browser)
 
 ### Brick Breaker rules
 To be added to app.md in this task.
@@ -49,40 +49,40 @@ To be added to app.md in this task.
 ## Acceptance Criteria
 
 ### Functional (happy path)
-- [ ] The Games Directory shows Brick Breaker as the eighth card: 2 columns on phones, 3 from 700 wide
-- [ ] All cards are readable and nothing is cut off at 320, 390, 700 and 1280 wide
-- [ ] Game Details matches the mockup at 390 and 1280 wide: picture, text, three level buttons in one row ("Easy" over "slow ball"), and brown level colors
-- [ ] The game id is `brick-breaker`; level ids are `easy`, `medium` and `hard`
-- [ ] The game picture matches the mockup art
-- [ ] The shell contains no Brick Breaker names or rules
+- [x] The Games Directory shows Brick Breaker as the eighth card: 2 columns on phones, 3 from 700 wide
+- [x] All cards are readable and nothing is cut off at 320, 390, 700 and 1280 wide
+- [x] Game Details matches the mockup at 390 and 1280 wide: picture, text, three level buttons in one row ("Easy" over "slow ball"), and brown level colors
+- [x] The game id is `brick-breaker`; level ids are `easy`, `medium` and `hard`
+- [x] The game picture matches the mockup art
+- [x] The shell contains no Brick Breaker names or rules
 
 ### Rules
-- [ ] All 18 Boards have the same Bricks as the mockup
-- [ ] With the same start and the same random numbers, the Ball moves as in the mockup's own code
-- [ ] A simulated player clears all 18 Boards many times over, and the Ball never gets stuck, leaves the Board or jumps through a Brick
-- [ ] A Drop keeps the broken Bricks
+- [x] All 18 Boards have the same Bricks as the mockup
+- [x] With the same start and the same random numbers, the Ball moves as in the mockup's own code
+- [x] A simulated player clears all 18 Boards many times over, and the Ball never gets stuck, leaves the Board or jumps through a Brick
+- [x] A Drop keeps the broken Bricks
 
 ### Empty state
-- [ ] With nothing finished, the level buttons show no stars
+- [x] With nothing finished, the level buttons show no stars
 
 ### Error state
-- [ ] An unknown Brick Breaker level in the web address goes to the Games Directory
+- [x] An unknown Brick Breaker level in the web address goes to the Games Directory
 
 ### Loading state
-- [ ] Not applicable: the art ships inside the app
+- [x] Not applicable: the art ships inside the app
 
 ### Animation
-- [ ] Only the existing screen fade; instant with reduced motion
+- [x] Only the existing screen fade; instant with reduced motion
 
 ### Docs
-- [ ] app.md: vision, target user, journey, domain model, core features, out of scope, the "turn-based" constraint and design sources include Brick Breaker
-- [ ] ux.md: Brick Breaker screens, colors, motion, accessibility and references
-- [ ] frontend.md: folder tree and state. README.md: summary and features
+- [x] app.md: vision, target user, journey, domain model, core features, out of scope, the "turn-based" constraint and design sources include Brick Breaker
+- [x] ux.md: Brick Breaker screens, colors, motion, accessibility and references
+- [x] frontend.md: folder tree and state. README.md: summary and features
 
 ### Technical
-- [ ] Type check passes
-- [ ] Build succeeds
-- [ ] Lint passes
+- [x] Type check passes
+- [x] Build succeeds
+- [x] Lint passes
 
 ## Dependencies
 - Task 032 — Word Mix and Make the Number: Bigger Tiles (done)
@@ -108,3 +108,13 @@ To be added to app.md in this task.
 - The rules are pure functions that take the time passed and a random number source, so Task 034 only has to draw what they return.
 - Check the rules with a temporary script. Do not add automated tests.
 - No new packages are needed for this task.
+
+**Completed 2026-12-25.**
+
+- A temporary script ran the mockup's own code next to these rules on all 18 Boards: from the same position and with the same random numbers, every one of about 390,000 steps gave the same Ball, Bricks and Drops.
+- A simulated player then cleared every Board 40 times, at widths over the whole range. It never got stuck. Clearing takes about 1 minute for the smallest Easy Board and 3 to 4 minutes, at most 6, for a Hard one.
+- `findBricksLeft` replaced the planned `countBricksLeft`, because the Paddle also needs to know which Bricks they are. `aimBall`, `findWaitingBall` and `BallFace` were added.
+- On tall windows the Board is 85 to 150 wide for its height of 200, and on wide ones 170 to 310 for its height of 130.
+- At 320×568 Game Details scrolls to reach Start, as in the other games.
+
+Checked in Chrome only, on the exported web build, not on Android or iPhone.

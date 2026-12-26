@@ -1,10 +1,10 @@
 # App Design — Simple Games
 
 ## Vision
-Simple Games is a small collection of simple games for kids aged 4–10, on the web, Android and iPhone. It exists because a child should be able to open an app and just play: no subscription, no ads, no unsafe clicks, no sign-up and no data tracking. Once installed, it works without internet. The first game is **Block Swap**, a color-sorting puzzle. The second is **Garden Maze**, where a mouse looks for cheese in the dark. The third is **Word Mix**, where a child puts the letters of a word back in order. The fourth is **Make the Number**, where a child adds, subtracts and multiplies to reach a big number. The fifth is **Finish the Picture**, where a child draws the missing half of a picture. The sixth is **Connect the Dots**, where a child joins numbered dots to find a hidden picture. The seventh is **Hanoi Tower**, where a child moves a tower ring by ring to another peg. The app is built so more games can be added later.
+Simple Games is a small collection of simple games for kids aged 4–10, on the web, Android and iPhone. It exists because a child should be able to open an app and just play: no subscription, no ads, no unsafe clicks, no sign-up and no data tracking. Once installed, it works without internet. The first game is **Block Swap**, a color-sorting puzzle. The second is **Garden Maze**, where a mouse looks for cheese in the dark. The third is **Word Mix**, where a child puts the letters of a word back in order. The fourth is **Make the Number**, where a child adds, subtracts and multiplies to reach a big number. The fifth is **Finish the Picture**, where a child draws the missing half of a picture. The sixth is **Connect the Dots**, where a child joins numbered dots to find a hidden picture. The seventh is **Hanoi Tower**, where a child moves a tower ring by ring to another peg. The eighth is **Brick Breaker**, where a child bounces a ball to break rows of bricks. The app is built so more games can be added later.
 
 ## Target User
-**Primary: kids aged 4–10**, playing on their own on a phone, tablet or desktop. The youngest cannot read yet, so pictures, color and icons must carry the meaning, and text only supports them. There are three exceptions. Word Mix suits children who are starting to read, Make the Number suits children who can add, and Connect the Dots suits children who know their numbers: up to 10 at Easy, 20 at Medium and 40 at Hard. Their Hints keep others from getting stuck, and at Easy the next dot always glows. Hanoi Tower needs no reading, but takes planning, so it has Hints too. They want to start playing at once and feel they succeeded.
+**Primary: kids aged 4–10**, playing on their own on a phone, tablet or desktop. The youngest cannot read yet, so pictures, color and icons must carry the meaning, and text only supports them. There are three exceptions. Word Mix suits children who are starting to read, Make the Number suits children who can add, and Connect the Dots suits children who know their numbers: up to 10 at Easy, 20 at Medium and 40 at Hard. Their Hints keep others from getting stuck, and at Easy the next dot always glows. Hanoi Tower needs no reading, but takes planning, so it has Hints too. Brick Breaker needs quick hands but no reading, and nobody can lose. They want to start playing at once and feel they succeeded.
 
 **Secondary: the grown-ups who install it.** They want something they can hand to a child without supervising every tap. The About screen is written for them.
 
@@ -18,7 +18,7 @@ Today these families use free games that come with ads, subscriptions, purchases
 ## Core User Journey
 1. The child opens the app and sees "Pick a game" with a large picture card per game.
 2. They tap a game and see its picture, a short how-to with a visual example, and its levels.
-3. They pick a level (for Block Swap, a board size from 3×3 to 10×10; for Garden Maze, Word Mix, Finish the Picture, Connect the Dots and Hanoi Tower, Easy, Medium or Hard; Make the Number adds Expert and Master).
+3. They pick a level (for Block Swap, a board size from 3×3 to 10×10; for Garden Maze, Word Mix, Finish the Picture, Connect the Dots, Hanoi Tower and Brick Breaker, Easy, Medium or Hard; Make the Number adds Expert and Master).
 4. They tap Start and the game fills the screen.
 5. They play. They can start over, or tap X to go back to the game details, at any time.
 6. They finish and see a result, such as "You did it! Solved in 4 moves".
@@ -27,9 +27,9 @@ Today these families use free games that come with ads, subscriptions, purchases
 ## Domain Model
 - The **Games Directory** lists many **Games**.
 - A **Game** has a name, picture, short description, how-to-play content and an ordered list of **Levels**.
-- A **Level** belongs to one Game. **Each Game defines its own kind of levels**: Block Swap uses board sizes, Garden Maze, Word Mix, Finish the Picture, Connect the Dots and Hanoi Tower use Easy / Medium / Hard, Make the Number adds Expert and Master. Shared code must not assume a fixed set.
+- A **Level** belongs to one Game. **Each Game defines its own kind of levels**: Block Swap uses board sizes, Garden Maze, Word Mix, Finish the Picture, Connect the Dots, Hanoi Tower and Brick Breaker use Easy / Medium / Hard, Make the Number adds Expert and Master. Shared code must not assume a fixed set.
 - A **Play Session** is one Game played at one Level. It ends in a **Result**, or is stopped early with no Result.
-- A **Result** belongs to one Play Session. Its measure depends on the Game (Block Swap and Hanoi Tower count moves; fewer is better. Finish the Picture counts Stars; more is better. Garden Maze, Word Mix, Make the Number and Connect the Dots only record that the level is finished).
+- A **Result** belongs to one Play Session. Its measure depends on the Game (Block Swap and Hanoi Tower count moves; fewer is better. Finish the Picture counts Stars; more is better. Garden Maze, Word Mix, Make the Number, Connect the Dots and Brick Breaker only record that the level is finished).
 - **Saved Progress** is kept on the device per Game: the last Level picked and the best Result for each Level.
 
 ### Block Swap
@@ -167,6 +167,27 @@ Today these families use free games that come with ads, subscriptions, purchases
 - The **Fewest Moves** are the fewest a level can be finished in. The result says whether the child did it in that many.
 - **Start over** and **Play again** both put the Tower back on the first Peg. Nothing is random.
 
+### Brick Breaker
+- A **Board** has rows of **Bricks** at the top, a **Paddle** at the bottom and one **Ball**.
+- There are three levels with three Boards each, played in order. Nothing about a Board is random.
+
+| Level | Ball | Paddle | Bricks in a row, tall / wide window |
+|---|---|---|---|
+| Easy | Slow | Wide | 5 / 9 |
+| Medium | Quick | Medium | 7 / 13 |
+| Hard | Fast | Narrow | 9 / 17 |
+
+- To fill the screen, a Board has other Bricks on a tall window than on a wide one. The window counts when the Board is opened; after that, the Board keeps its Bricks.
+- The child slides the Paddle left and right. The Ball waits on the Paddle until the child taps, and is then **launched**.
+- The Ball bounces off the sides, the top, the Paddle and the Bricks. Its speed never changes during a level.
+- Where the Ball lands on the Paddle decides where it goes: the further from the middle, the wider the bounce. It never goes straight up.
+- A colored Brick **breaks** when the Ball touches it. Color makes no difference. **Gray Bricks** never break, and are only on Hard Boards.
+- A Ball that falls past the Paddle is a **Drop**. It comes back to the Paddle, and the broken Bricks stay broken. There are no lives, and a child cannot lose.
+- With fewer than 7 colored Bricks left, the Paddle often aims the Ball at one of them, so the end does not take long. A Ball caught between Gray Bricks turns a little until it gets out.
+- The Board is **cleared** when all colored Bricks are broken. The child is told how many Drops there were.
+- The level is **finished** when all 3 Boards are cleared. There is nothing to measure.
+- **Start over** and **Do it again** put back all Bricks of the same Board. **Play again** starts the level at its first Board.
+
 ## Core Features (v1)
 1. A child can browse all games in the Games Directory.
 2. A child can view a game's details: picture, how to play and levels.
@@ -178,15 +199,16 @@ Today these families use free games that come with ads, subscriptions, purchases
 8. A child can play Finish the Picture at Easy, Medium and Hard, drawing the missing half of 3 random pictures each time for stars.
 9. A child can play Connect the Dots at Easy, Medium and Hard, joining numbered dots to find 3 random pictures each time, with free hints.
 10. A child can play Hanoi Tower at Easy, Medium and Hard, moving a tower of 3, 4 or 5 rings to another peg, with free hints.
-11. A child can stop playing at any time, and can start a Block Swap, Garden Maze or Hanoi Tower level over.
-12. A child sees a result after finishing and can go to the next level or play again.
-13. The app remembers the last level picked and the best result per level, on the device only.
-14. A child can see which levels they have finished, with the best result if the game has one.
-15. A grown-up can read the About screen.
-16. The app works without internet once installed.
+11. A child can play Brick Breaker at Easy, Medium and Hard, breaking the bricks of 3 boards with a bouncing ball, without lives or losing.
+12. A child can stop playing at any time, and can start a Block Swap, Garden Maze or Hanoi Tower level, or a Brick Breaker board, over.
+13. A child sees a result after finishing and can go to the next level or play again.
+14. The app remembers the last level picked and the best result per level, on the device only.
+15. A child can see which levels they have finished, with the best result if the game has one.
+16. A grown-up can read the About screen.
+17. The app works without internet once installed.
 
 ## Out of Scope (v1)
-- Any game other than Block Swap, Garden Maze, Word Mix, Make the Number, Finish the Picture, Connect the Dots and Hanoi Tower
+- Any game other than Block Swap, Garden Maze, Word Mix, Make the Number, Finish the Picture, Connect the Dots, Hanoi Tower and Brick Breaker
 - Free drawing, and saving or sharing drawings
 - Accounts, sign-up or profiles
 - Ads, purchases or subscriptions
@@ -214,7 +236,7 @@ Today these families use free games that come with ads, subscriptions, purchases
 | Auth required? | No |
 | Online only or offline capable? | Offline capable |
 | Desktop, mobile, or both? | Both — phone, tablet and desktop |
-| Real-time, event-driven, or CRUD-only? | Turn-based; all game logic runs on the device |
+| Real-time, event-driven, or CRUD-only? | Turn-based, except Brick Breaker, where a ball moves in real time; all game logic runs on the device |
 | Persistent data or ephemeral? | Persistent, stored on the device only |
 
 ## Design Sources
@@ -226,6 +248,7 @@ Today these families use free games that come with ads, subscriptions, purchases
 - `mockups/finish-the-picture.html` — Finish the Picture: directory, details and all levels, including a half-drawn and a finished picture. The app differs: it has twelve Pictures per level, not three, and picks 3 at random. It saves the best total of Stars, and has "Play again" after the third Picture.
 - `mockups/connect-the-dots.html` — Connect the Dots: directory, details and all levels, including half-joined dots and a found picture. The app differs: it has twelve Hidden Pictures per level, not three, and picks 3 at random. It shows a star on finished levels, and has "Play again" after the third Hidden Picture.
 - `mockups/hanoi-tower.html` — Hanoi Tower: directory, details and all levels, including a dragged ring and the moved tower. The app differs: tapping works as well as dragging, it counts the Moves during play and saves the fewest, and it has "All games" and "Play again" at the end like the other games.
+- `mockups/brick-breaker.html` — Brick Breaker: directory, details and all nine Boards, including the Ball in the air and a cleared Board. The app differs: it saves finished levels, has "Play again" after the third Board and "All games" after Hard, and limits how far a Board stretches.
 
 ## Open Questions
 - [x] Languages: English only in v1. More will be added later.

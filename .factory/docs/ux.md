@@ -52,6 +52,7 @@ The Game screen depends on the shape of the window instead: see Game Layout belo
 - **Finish the Picture:** how to play is text only, because the picture already shows a half being drawn. The level buttons are as in Garden Maze, with "Easy" over "dotted line". A finished level shows a star and the best total of Stars, such as 8 of 9.
 - **Connect the Dots:** how to play is text only, because the picture already shows dots being joined. The level buttons are as in Garden Maze, with "Easy" over "10 dots". A finished level shows a star and no number.
 - **Hanoi Tower:** how to play is text only, because the picture already shows a ring on its way to the star. The level buttons are as in Garden Maze, with "Easy" over "3 rings". A finished level shows a star and the fewest Moves so far.
+- **Brick Breaker:** how to play is text only, because the picture already shows the Ball and the Paddle. The level buttons are as in Garden Maze, with "Easy" over "slow ball". A finished level shows a star and no number.
 
 ### Game Layout
 The play area fills the screen, and everything else takes as little room as it can.
@@ -71,7 +72,7 @@ The play area fills the screen, and everything else takes as little room as it c
 - The play area stays still when the message or the buttons change, also at the end of a level.
 - Below 700 high on tall windows and 480 on wide ones, texts, buttons and spaces shrink. Everything fits without scrolling from 320×568 and 568×320 up, unless the device uses very large text.
 - Below 600 high on tall windows, a message may leave out its text and keep its title.
-- Block Swap, Garden Maze, Finish the Picture and Connect the Dots are placed this way. Hanoi Tower, Word Mix and Make the Number have the same sizes, but one column on every window: the top bar is above everything, and Hint is a round button with a light bulb in it.
+- Block Swap, Garden Maze, Finish the Picture and Connect the Dots are placed this way. Hanoi Tower, Word Mix, Make the Number and Brick Breaker have the same sizes, but one column on every window: the top bar is above everything, and Hint is a round button with a light bulb in it.
 
 ### Game (Block Swap)
 - Status: "Moves N".
@@ -195,6 +196,17 @@ The Board has a padding of 5 on tall windows and 8 on wide ones. Corners and edg
 
 - The Stand is at most 1.2 times as high as wide on tall windows. It has corner radius 28, or 36 on wide windows.
 
+### Game (Brick Breaker)
+- Top bar on all windows: Stop (X) on the left, "Easy 1/3" in the center with "25 bricks to go" below it, and Start over, a round arrow, on the right until the Board is cleared.
+- The Board fills everything below the top bar, with corner radius 26. It is drawn on a canvas. It stretches with the window, within limits: 0.43 to 0.75 times as wide as high on tall windows, and 1.3 to 2.4 times on wide ones. Otherwise it is in the middle.
+- The Paddle follows a finger anywhere on the Board, and the mouse without a button pressed. Letting go launches the Ball.
+- While the Ball waits, a message is on the Board, above the Paddle: "Slide the paddle, then tap to start.", "Gray ones never break! Tap to start." on Boards with Gray Bricks, or "Oops! Tap to try again." after a Drop.
+- Bricks have a smiling face. Gray Bricks sleep, and light up and shrink a little when hit.
+- Cleared: a large Ball, "You did it!" and "You never dropped the ball!", "You dropped the ball once." or "You dropped the ball 3 times." are on the Board, with a large "Next bricks" button and a smaller "Do it again".
+- After the third Board they are "Next: Medium", or "All games" after Hard, and "Play again". The mockup has "Do it again" there, and "Play again" after Hard.
+- Stopping before the third Board saves nothing. The next visit starts at the first Board.
+- When the window turns, the Board keeps its Bricks and is drawn as large as fits.
+
 ## Color & Typography
 
 ### Palette
@@ -292,6 +304,19 @@ Each Hidden Picture has its own colors, in `src/games/connect-the-dots/hidden-pi
 
 Rings, smallest first, face / edge: red #F0433A / #B92A22, yellow #FFD23F / #D9A514, blue #1B9AD6 / #11719F, green #3DBE6B / #27894A, pink #FF9CC6 / #D96A9C. They differ in size too, so color is never needed.
 
+### Brick Breaker Colors
+| Color | Value | Usage |
+|---|---|---|
+| Background | #7D5A48 | Picture and Game background |
+| Board | #38261F | Behind the Bricks, and the Start over button |
+| Paddle | #FFFDF8, #DDCFC5 edge | Paddle |
+| Ball | primary | Ball, with a face in ink |
+| Gray Brick | #A9A4B5, #7D778C edge | Bricks that never break; #D6D2DF when hit |
+| Level, selected | #38261F, white text | Level buttons |
+| Level, unselected | #F5EBE4, #38261F text | Level buttons |
+
+Bricks have the same five colors as the Rings in Hanoi Tower. All colored Bricks work the same, so color is never needed.
+
 Card picture backgrounds, for future games: #8FD3F7, #FF9CC6, #8FDDA8, #C3ACFF, #FFB27A, #FF938A.
 
 ### Block Colors
@@ -358,9 +383,10 @@ Every visible button reacts to touch, in the app shell and in every game, includ
 - Finish the Picture: Lines follow the finger at once. When the Picture is finished, its Details appear in 350 ms, growing slightly. Its other screens use only the fade below.
 - Connect the Dots: Dots are joined at once. The glow grows and shrinks in 1100 ms each way, and the found picture appears in 350 ms, growing slightly. Its other screens use only the fade below.
 - Hanoi Tower: a dragged Ring follows the finger at once. A Ring slides to its place in 220 ms. Its other screens use only the fade below.
+- Brick Breaker: a broken Brick grows and fades in 180 ms, and a cleared Board appears in 350 ms, growing slightly. The Ball never changes speed during a level.
 - Screens and cards: a short fade in, at most 200 ms. It must never delay a tap.
 - Buttons: see Button Feedback above.
-- When the device asks for reduced motion, all of these become instant, the glow stays still, and buttons do not change size.
+- When the device asks for reduced motion, all of these become instant, the glow stays still, and buttons do not change size. The Ball in Brick Breaker still moves, because it is the game.
 
 ## Accessibility
 - Every block has a label such as "Red, row 1, column 2" and reports whether it is picked.
@@ -372,11 +398,13 @@ Every visible button reacts to touch, in the app shell and in every game, includ
 - Make the Number: buttons such as "Number 3", "plus" and "Take back times", and the count reads "Number 1 of 5". After a Puzzle is solved the Answer reads "Your answer: 5 times 9 plus 6".
 - Make the Number by keyboard: after a Number is placed, focus goes to the next Number. A Number or Sign taken back is focused where it can be picked again. When the Puzzle is solved, focus goes to the Answer, just before the Next button; a new Puzzle starts at its first Number.
 - Finish the Picture: the Sheet reads "Half of a heart", then "Your finished heart". The count reads "Picture 1 of 3", and the result is announced with its Stars.
-- Finish the Picture by keyboard: all buttons work, but **drawing needs a finger, pen or mouse**. This is the one exception to the rules here. After Done, focus goes to the Sheet, just before the Next button; a new Picture also starts there.
+- Finish the Picture by keyboard: all buttons work, but **drawing needs a finger, pen or mouse**. This is an exception to the rules here. After Done, focus goes to the Sheet, just before the Next button; a new Picture also starts there.
 - Connect the Dots: the Next Dot is a button such as "Dot 5 of 20", and joining it says which one is next. The count reads "Picture 1 of 3". The Sheet never gives away the Hidden Picture; once found it reads "a duck".
 - Connect the Dots by keyboard: the button on the Next Dot has the focus, and Enter or Space joins it. When the picture is found, focus goes to the Sheet, just before the Next button; a new Hidden Picture starts at its first Dot.
 - Hanoi Tower: each Peg is a button such as "Peg 3, with the star, 2 rings, size 1 on top", which also says when its Top Ring is picked up and what a Hint shows. Messages and the result are announced.
 - Hanoi Tower by keyboard: Enter or Space on a Peg picks up its Top Ring, and on another Peg puts it there. When the Tower is moved, focus goes to the Stand, just before the Next button; after "Play again" it goes to the first Peg.
+- Brick Breaker: the Board says how to play it by keyboard. The messages and the result are announced, and the count reads "Board 1 of 3, 25 bricks to go". **Following the Ball needs sight.** This is an exception to the rules here, like drawing in Finish the Picture.
+- Brick Breaker by keyboard: Left and Right slide the Paddle for as long as they are held, and Space or Up launches the Ball, wherever the focus is. When a Board is cleared, focus goes to the result, just before the Next button; a new Board has the focus itself.
 - Icon-only buttons have labels: "Back to all games", "Stop playing".
 - On the web, everything works by keyboard with a visible 4 px focus ring, except drawing in Finish the Picture.
 
@@ -396,6 +424,7 @@ The app loads nothing from a network, so these are rare:
 - `mockups/finish-the-picture.html` — Finish the Picture, phone and web, all levels
 - `mockups/connect-the-dots.html` — Connect the Dots, phone and web, all levels
 - `mockups/hanoi-tower.html` — Hanoi Tower, phone and web, all levels
+- `mockups/brick-breaker.html` — Brick Breaker, phone and web, all Boards
 
 All are bundled exports: open them in a browser to view.
 

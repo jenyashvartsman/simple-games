@@ -20,6 +20,7 @@ Main parts:
 | Local storage | `@react-native-async-storage/async-storage` | Same API on Android, iOS and web. Not encrypted, which is fine: nothing personal is stored |
 | Animation | `react-native-reanimated` | Details in ux.md |
 | Vector art | `react-native-svg` | Block faces and game pictures |
+| Games in constant motion | Canvas | Browser `<canvas>` on the web, `@shopify/react-native-skia` on Android and iPhone. See Canvas |
 | Fonts | `expo-font`, with font files bundled | Grandstander and Nunito; never loaded from Google at runtime |
 | Backend runtime + framework | None | |
 | API style | None | |
@@ -33,6 +34,14 @@ Main parts:
 | Native builds | EAS Build (cloud) | Development is on Windows, and iOS cannot be built locally without a Mac |
 
 Install native libraries with `npx expo install` so versions match the SDK.
+
+## Canvas
+Games where things move all the time, such as Brick Breaker, are drawn on a canvas. Turn-based games are not: they use normal components and `react-native-svg`.
+
+- On the web it is the browser's own `<canvas>`. React Native has no canvas, so Android and iPhone use `@shopify/react-native-skia`.
+- Skia also works on the web, but would add several MB to the first visit. It must not get into the web version.
+- A game paints with a small shared Brush, so its painting code is written once.
+- Text and buttons stay normal components, for screen readers and the keyboard.
 
 ## Commands
 

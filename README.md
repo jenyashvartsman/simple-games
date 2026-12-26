@@ -1,8 +1,8 @@
 # Simple Games
 
-A small collection of simple games for kids aged 4–10, on Android, iPhone, tablets and the web. No ads, no sign-up, no tracking, and it works offline. It has seven games: Block Swap, a color-sorting puzzle; Garden Maze, where a mouse looks for cheese in the dark; Word Mix, where the letters of a word go back in order; Make the Number, where a child adds, subtracts and multiplies to reach a big number; Finish the Picture, where a child draws the missing half of a picture; Connect the Dots, where a child joins numbered dots to find a hidden picture; and Hanoi Tower, where a child moves a tower ring by ring to another peg.
+A small collection of simple games for kids aged 4–10, on Android, iPhone, tablets and the web. No ads, no sign-up, no tracking, and it works offline. It has eight games: Block Swap, a color-sorting puzzle; Garden Maze, where a mouse looks for cheese in the dark; Word Mix, where the letters of a word go back in order; Make the Number, where a child adds, subtracts and multiplies to reach a big number; Finish the Picture, where a child draws the missing half of a picture; Connect the Dots, where a child joins numbered dots to find a hidden picture; Hanoi Tower, where a child moves a tower ring by ring to another peg; and Brick Breaker, where a child bounces a ball to break rows of bricks.
 
-All seven games are playable at every level. The app is not released yet, and has been checked on the web only. See [.factory/status.md](.factory/status.md) for progress.
+Seven games are playable at every level; Brick Breaker is being built. The app is not released yet, and has been checked on the web only. See [.factory/status.md](.factory/status.md) for progress.
 
 ## Features
 
@@ -15,6 +15,7 @@ All seven games are playable at every level. The app is not released yet, and ha
 - **Finish the Picture:** draw the missing half of 3 random pictures with a finger, pen or mouse, at Easy, Medium or Hard, and get up to 3 stars for each. Play again picks new pictures. Drawings are not saved
 - **Connect the Dots:** join 10, 20 or 40 numbered dots in order, by tapping or drawing, to find 3 random hidden pictures, with free hints. Play again picks new pictures
 - **Hanoi Tower:** move a tower of 3, 4 or 5 rings to the peg with the star, by dragging or tapping, with free hints. A big ring never goes on a small one
+- **Brick Breaker:** slide the paddle to bounce the ball and break the bricks of 3 boards, at Easy, Medium or Hard. A dropped ball comes back, so nobody can lose. On the web, the arrow keys and Space work too
 - **Best results:** finished levels show a star, and the best result if the game has one
 - **About:** a page for grown-ups, with the app version and an optional contact email
 - **Saved progress:** kept on the device only. Missing or damaged data never stops play

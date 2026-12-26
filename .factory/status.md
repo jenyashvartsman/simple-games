@@ -6,12 +6,12 @@
 Current: **EXECUTE**
 
 ## Current Task
-033 — Brick Breaker: Art and Rules
+034 — Brick Breaker: Play
 
 ## Factory Phase (execution)
 `INIT` → `SCAFFOLD` → `CORE` → `FEATURES` → `POLISH`
 
-Current: **POLISH**
+Current: **FEATURES**
 
 ## Completed Tasks
 
@@ -52,16 +52,16 @@ Current: **POLISH**
 | 030 | Finish the Picture and Connect the Dots: Bigger Sheet | 2026-12-25 |
 | 031 | Hanoi Tower: Bigger Stand | 2026-12-25 |
 | 032 | Word Mix and Make the Number: Bigger Tiles | 2026-12-25 |
+| 033 | Brick Breaker: Art and Rules | 2026-12-25 |
 
 ## Pending Tasks
 
 | Task | Title | Phase |
 |------|-------|-------|
-| 033 | Brick Breaker: Art and Rules | FEATURES |
 | 034 | Brick Breaker: Play | FEATURES |
 
 ## Blockers
 _None_
 
 ## Last Note
-Task 032 is done: all seven games fill the screen on phones, tablets and the web.
+Task 033 is done: Brick Breaker is in the Games Directory with its levels and rules. Task 034 makes it playable.
