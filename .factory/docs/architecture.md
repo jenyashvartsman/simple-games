@@ -40,7 +40,7 @@ Games where things move all the time, such as Brick Breaker and Space Fighter, a
 
 - On the web it is the browser's own `<canvas>`. React Native has no canvas, so Android and iPhone use `@shopify/react-native-skia`.
 - Skia also works on the web, but would add several MB to the first visit. It must not get into the web version.
-- A game paints with a small shared Brush, so its painting code is written once.
+- A game paints with a small shared Brush, so its painting code is written once. It also paints SVG paths, so that one drawing works on the canvas and in `react-native-svg`.
 - Text and buttons stay normal components, for screen readers and the keyboard.
 
 ## Commands

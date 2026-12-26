@@ -3,10 +3,10 @@
 ## Current Phase
 `BOOTSTRAP` → `FILL DOCS` → `DISCOVERY` → `SKILLS` → `TASKS` → `EXECUTE` → `EXTRACT`
 
-Current: **EXECUTE**
+Current: **EXTRACT**
 
 ## Current Task
-038 — Space Fighter: Play
+None
 
 ## Factory Phase (execution)
 `INIT` → `SCAFFOLD` → `CORE` → `FEATURES` → `POLISH`
@@ -57,15 +57,15 @@ Current: **POLISH**
 | 035 | Brick Breaker: Random Shapes | 2026-12-25 |
 | 036 | Brick Breaker: Drag Only on Touch Screens | 2026-12-25 |
 | 037 | Space Fighter: Art and Rules | 2026-12-25 |
+| 038 | Space Fighter: Play | 2026-12-25 |
 
 ## Pending Tasks
 
 | Task | Title | Phase |
 |------|-------|-------|
-| 038 | Space Fighter: Play | POLISH |
 
 ## Blockers
 _None_
 
 ## Last Note
-Task 037 is done: Space Fighter is in the Games Directory with its Game Details and rules. Task 038 makes it playable.
+Task 038 is done: all nine games are playable. Space Fighter and Brick Breaker still need a try on a real phone, where they are drawn on another canvas than on the web.

@@ -1,24 +1,25 @@
 import { useEffect, useEffectEvent, useState } from 'react';
 import { Platform } from 'react-native';
 
-/** Which way the Paddle slides: -1 is left, and 1 is right. */
+/** Which way to slide: -1 is left, and 1 is right. */
 export type SlideDirection = -1 | 0 | 1;
 
 const slideKeys: Partial<Record<string, SlideDirection>> = { ArrowLeft: -1, ArrowRight: 1 };
 
-type PaddleKeys = {
+type SlideKeys = {
   /** Any key that plays. */
   onPress: () => void;
-  onLaunch: () => void;
+  /** Space, or the arrow up. */
+  onStart: () => void;
 };
 
 const isOnButton = () => document.activeElement?.matches('button, [role="button"], a') === true;
 
 /**
- * Slides the Paddle for as long as an arrow key is held, and launches the Ball, wherever the focus
- * is. Web only: phones do not report these keys.
+ * Slides something for as long as an arrow key is held, and starts a waiting game, wherever the
+ * focus is. Web only: phones do not report these keys.
  */
-export function usePaddleKeys({ onPress, onLaunch }: PaddleKeys): SlideDirection {
+export function useSlideKeys({ onPress, onStart }: SlideKeys): SlideDirection {
   const [heldKey, setHeldKey] = useState<string | null>(null);
 
   const pressKey = useEffectEvent((event: KeyboardEvent) => {
@@ -27,7 +28,7 @@ export function usePaddleKeys({ onPress, onLaunch }: PaddleKeys): SlideDirection
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (slideKeys[key]) setHeldKey(key);
     // Space on a button presses that button.
-    else if (key === 'ArrowUp' || (key === ' ' && !isOnButton())) onLaunch();
+    else if (key === 'ArrowUp' || (key === ' ' && !isOnButton())) onStart();
     else return;
     onPress();
     // These keys would also scroll the screen.

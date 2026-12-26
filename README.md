@@ -2,7 +2,7 @@
 
 A small collection of simple games for kids aged 4–10, on Android, iPhone, tablets and the web. No ads, no sign-up, no tracking, and it works offline. It has nine games: Block Swap, a color-sorting puzzle; Garden Maze, where a mouse looks for cheese in the dark; Word Mix, where the letters of a word go back in order; Make the Number, where a child adds, subtracts and multiplies to reach a big number; Finish the Picture, where a child draws the missing half of a picture; Connect the Dots, where a child joins numbered dots to find a hidden picture; Hanoi Tower, where a child moves a tower ring by ring to another peg; Brick Breaker, where a child bounces a ball to break rows of bricks; and Space Fighter, where a child flies a rocket ship and zaps silly aliens.
 
-Eight of them are playable at every level; Space Fighter can be seen, but not played yet. The app is not released yet, and has been checked on the web only. See [.factory/status.md](.factory/status.md) for progress.
+All nine games are playable at every level. The app is not released yet, and has been checked on the web only. See [.factory/status.md](.factory/status.md) for progress.
 
 ## Features
 

@@ -35,8 +35,17 @@ function fitToScreen(context: CanvasRenderingContext2D, width: number, height: n
   context.setTransform(density, 0, 0, density, 0, 0);
 }
 
+const paths = new Map<string, Path2D>();
+
+/** Reading a path takes time, so each is read once. */
+function findPath(path: string): Path2D {
+  const known = paths.get(path) ?? new Path2D(path);
+  paths.set(path, known);
+  return known;
+}
+
 function createBrush(context: CanvasRenderingContext2D): Brush {
-  return {
+  const brush: Brush = {
     fillBox: ({ left, top, width, height }, cornerRadius, color) => {
       context.fillStyle = color;
       context.beginPath();
@@ -58,13 +67,27 @@ function createBrush(context: CanvasRenderingContext2D): Brush {
       context.quadraticCurveTo(toward.x, toward.y, to.x, to.y);
       context.stroke();
     },
-    paintAt: ({ x, y, scale = 1, opacity = 1 }, paint) => {
+    fillPath: (path, color) => {
+      context.fillStyle = color;
+      context.fill(findPath(path));
+    },
+    drawPath: (path, lineWidth, color) => {
+      context.strokeStyle = color;
+      context.lineWidth = lineWidth;
+      context.lineCap = 'round';
+      context.lineJoin = 'round';
+      context.stroke(findPath(path));
+    },
+    paintStamp: (stamp) => stamp.paint(brush),
+    paintAt: ({ x, y, scale = 1, turn = 0, opacity = 1 }, paint) => {
       context.save();
       context.translate(x, y);
+      if (turn !== 0) context.rotate((turn * Math.PI) / 180);
       context.scale(scale, scale);
       context.globalAlpha *= opacity;
       paint();
       context.restore();
     },
   };
+  return brush;
 }

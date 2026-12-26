@@ -1,7 +1,15 @@
 export type Point = { x: number; y: number };
 
 /** Where a group of shapes goes. Its shapes are measured from this place. */
-export type Placement = Point & { scale?: number; opacity?: number };
+export type Placement = Point & {
+  scale?: number;
+  /** In degrees, clockwise. */
+  turn?: number;
+  opacity?: number;
+};
+
+/** A drawing that never changes. Keep it outside components, because canvases remember it. */
+export type Stamp = { width: number; height: number; paint: (brush: Brush) => void };
 
 /** Paints on a canvas. It works the same on the web and on phones. */
 export type Brush = {
@@ -18,6 +26,12 @@ export type Brush = {
     lineWidth: number,
     color: string,
   ) => void;
-  /** Paints a group of shapes moved, scaled and faded together. */
+  /** The shape of an SVG path. Never make up new paths while playing: canvases remember them. */
+  fillPath: (path: string, color: string) => void;
+  /** A line with round ends and corners, along an SVG path. */
+  drawPath: (path: string, lineWidth: number, color: string) => void;
+  /** Paints a drawing with many shapes, faster than shape by shape. */
+  paintStamp: (stamp: Stamp) => void;
+  /** Paints a group of shapes moved, turned, scaled and faded together. */
   paintAt: (placement: Placement, paint: () => void) => void;
 };

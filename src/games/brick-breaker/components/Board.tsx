@@ -8,6 +8,8 @@ import { Body } from '@/shared/components/AppText';
 import { evenLines } from '@/shared/components/evenLines';
 import { useFocusRing } from '@/shared/components/useFocusRing';
 import { useGameMotion } from '@/shared/motion/useGameMotion';
+import { useSlideKeys } from '@/shared/steering/useSlideKeys';
+import { useSteering } from '@/shared/steering/useSteering';
 import { colors } from '@/shared/theme/theme';
 
 import { brickBreakerColors } from '../brickBreakerColors';
@@ -15,8 +17,6 @@ import { brickBreakerText } from '../brickBreakerText';
 import type { BrickBreakerPlaySession } from '../state/useBrickBreakerSession';
 import { isAnyBrickChanging, paintBricks, paintPaddleAndBall } from './paintBoard';
 import type { BrickBreakerLayout } from './useBrickBreakerLayout';
-import { usePaddleKeys } from './usePaddleKeys';
-import { useSteering } from './useSteering';
 
 /** How long the Paddle takes from one side to the other with an arrow key, in seconds. */
 const slideTime = 1.1;
@@ -43,7 +43,7 @@ export function Board({ ref, session, size, messageSize, message, onPlay }: Boar
   const brickCanvas = useRef<GameCanvasHandle>(null);
   const ballCanvas = useRef<GameCanvasHandle>(null);
 
-  const slideDirection = usePaddleKeys({ onPress: () => onPlay(true), onLaunch: launchBall });
+  const slideDirection = useSlideKeys({ onPress: () => onPlay(true), onStart: launchBall });
   const isBallWaiting = stage === 'waiting';
 
   const steerTo = (x: number) => {
@@ -53,10 +53,10 @@ export function Board({ ref, session, size, messageSize, message, onPlay }: Boar
     if (isBallWaiting) ballCanvas.current?.repaint();
   };
   const steering = useSteering({
-    isBallWaiting,
+    isWaiting: isBallWaiting,
     onFollowMouse: (x) => steerTo(x / scale),
     onDrag: (distance) => steerTo(getBoard().paddleX + distance / scale),
-    onLaunch: launchBall,
+    onStart: launchBall,
   });
 
   useFrames(!isBallWaiting || slideDirection !== 0, (seconds) => {

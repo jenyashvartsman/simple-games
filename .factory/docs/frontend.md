@@ -291,8 +291,6 @@ src/
 │   │       ├── BrickBreakerPlay.tsx      ← the whole play area
 │   │       ├── Board.tsx                 ← the canvases, and playing on them
 │   │       ├── paintBoard.ts             ← what the Bricks, the Paddle and the Ball look like
-│   │       ├── useSteering.ts            ← drags the Paddle with a finger, or follows the mouse
-│   │       ├── usePaddleKeys.ts          ← and with the arrow keys, web only
 │   │       ├── ClearedPanel.tsx          ← result, Next, Do it again
 │   │       ├── useBrickBreakerLayout.ts  ← sizes of the Board and the texts for the window
 │   │       ├── BrickBreakerPicture.tsx   ← picture for the card and details
@@ -387,6 +385,9 @@ src/
     │   ├── GameCanvas.tsx                ← Skia, on Android and iPhone. The only file that imports it
     │   ├── GameCanvas.web.tsx            ← the browser's own canvas
     │   └── useFrames.ts                  ← calls the game before each frame
+    ├── steering/                         ← for games that slide something from side to side
+    │   ├── useSteering.ts                ← drags it with a finger, or follows the mouse
+    │   └── useSlideKeys.ts               ← and with the arrow keys, web only
     ├── drag/                             ← dragging next to tapping, for games made of buttons
     │   ├── useDrag.ts                    ← tells a drag from a tap, and follows one finger
     │   ├── findCenter.ts                 ← the middle of a view, on the screen
@@ -475,7 +476,9 @@ For games where things move all the time. `architecture.md` says why there are t
 
 - Paint with the `Brush` that `GameCanvas` passes to `onPaint`. Never import Skia in a game, or it gets into the web version.
 - Keep what moves in a ref, change it in `useFrames`, and call `repaint()`. React must not render on every frame.
-- Put what changes on every frame on its own canvas, on top of what changes now and then.
+- Put what changes on every frame on its own canvas, on top of what changes now and then. If almost everything moves, as in Space Fighter, one canvas is enough.
+- Make a `Stamp`, outside any component, of a drawing that is painted many times. Paths and Stamps are remembered, so never make new ones while playing.
+- Slide things with `useSteering` and `useSlideKeys`, so that fingers, mouse and arrow keys work the same in every game.
 - `useFrames` runs only while something moves.
 - A change to `Brush` must be made in both canvases, and checked on a phone too.
 

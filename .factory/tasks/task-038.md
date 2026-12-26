@@ -5,12 +5,12 @@ Make Space Fighter fully playable at all three levels, with the Sky drawn on the
 
 ## Context
 
-- [ ] Read .factory/docs/app.md — Space Fighter rules, added in Task 037
-- [ ] Read .factory/docs/architecture.md — Canvas, offline and privacy
-- [ ] Read .factory/docs/frontend.md — Canvas, Buttons and Domain Boundaries
-- [ ] Read .factory/docs/ux.md
-- [ ] Read .factory/docs/database.md
-- [ ] Check mockups/space-fighter.html (open in a browser)
+- [x] Read .factory/docs/app.md — Space Fighter rules, added in Task 037
+- [x] Read .factory/docs/architecture.md — Canvas, offline and privacy
+- [x] Read .factory/docs/frontend.md — Canvas, Buttons and Domain Boundaries
+- [x] Read .factory/docs/ux.md
+- [x] Read .factory/docs/database.md
+- [x] Check mockups/space-fighter.html (open in a browser)
 
 ### Shared code
 - The Brush can only paint boxes, circles and curves. It gets paths, see-through colors and turning, in both canvases, so that the Aliens look as in the mockup.
@@ -31,56 +31,56 @@ Make Space Fighter fully playable at all three levels, with the Sky drawn on the
 ## Acceptance Criteria
 
 ### Functional (happy path)
-- [ ] A finger anywhere on the Sky drags the Ship as far as it moves, and letting go after a drag starts the Wave. A tap does nothing
-- [ ] The Ship follows the mouse without a button pressed, and a click starts the Wave. The Ship never leaves the Sky
-- [ ] The Ship zaps by itself. Aliens burst, Helmets break at the first hit, and the count goes down: "16 aliens to go", "1 alien to go", "All done!"
-- [ ] The Big Alien has a yellow bar that gets shorter with each hit
-- [ ] At Medium and Hard, Aliens dive and drop Goo. At Easy only the Big Alien drops Goo
-- [ ] A Bump makes the Ship dizzy, and it zaps again soon after. Nothing is lost
-- [ ] A caught Star gives three Zaps at a time and a yellow ring around the Ship, for 6 seconds
-- [ ] Before the start, the message fits the Wave and the way of steering, as listed in the Notes
-- [ ] Start over and Do it again bring back all Aliens of the same Wave. Play again and opening the level pick new Waves
-- [ ] A cleared Wave shows a large Ship, "You did it!" and "Nothing bumped your ship!", "Your ship got bumped once." or "Your ship got bumped 3 times."
-- [ ] The buttons are then "Next wave" and "Do it again". After the third Wave they are "Next: Medium", or "All games" after Hard, and "Play again"
-- [ ] The top bar shows Stop, "Easy 1/3" with the Aliens left below it, and Start over
-- [ ] The level is saved once, after its third Wave. Its button then shows a star, also after closing and reopening the app
-- [ ] A finger still on the Sky when the Wave is cleared presses no button by accident
+- [x] A finger anywhere on the Sky drags the Ship as far as it moves, and letting go after a drag starts the Wave. A tap does nothing
+- [x] The Ship follows the mouse without a button pressed, and a click starts the Wave. The Ship never leaves the Sky
+- [x] The Ship zaps by itself. Aliens burst, Helmets break at the first hit, and the count goes down: "16 aliens to go", "1 alien to go", "All done!"
+- [x] The Big Alien has a yellow bar that gets shorter with each hit
+- [x] At Medium and Hard, Aliens dive and drop Goo. At Easy only the Big Alien drops Goo
+- [x] A Bump makes the Ship dizzy, and it zaps again soon after. Nothing is lost
+- [x] A caught Star gives three Zaps at a time and a yellow ring around the Ship, for 6 seconds
+- [x] Before the start, the message fits the Wave and the way of steering, as listed in the Notes
+- [x] Start over and Do it again bring back all Aliens of the same Wave. Play again and opening the level pick new Waves
+- [x] A cleared Wave shows a large Ship, "You did it!" and "Nothing bumped your ship!", "Your ship got bumped once." or "Your ship got bumped 3 times."
+- [x] The buttons are then "Next wave" and "Do it again". After the third Wave they are "Next: Medium", or "All games" after Hard, and "Play again"
+- [x] The top bar shows Stop, "Easy 1/3" with the Aliens left below it, and Start over
+- [x] The level is saved once, after its third Wave. Its button then shows a star, also after closing and reopening the app
+- [x] A finger still on the Sky when the Wave is cleared presses no button by accident
 - [ ] Stop and the device Back button return to Game Details, and nothing keeps running
-- [ ] A second finger does not disturb the first. Playing never scrolls the page
+- [x] A second finger does not disturb the first. Playing never scrolls the page
 - [ ] When the app is in the background or the tab is hidden, everything stands still, and does not jump when the child returns
-- [ ] When the window turns, the Wave keeps its Aliens and everything stays on the Sky
-- [ ] Everything fits without scrolling, while playing and when cleared: at 320×568, 390×844, 568×320, 700×800 and 1280×800
-- [ ] The nine Waves of the mockup, a Dive with Goo and the cleared Wave match the mockup at 390 and 1280 wide
+- [x] When the window turns, the Wave keeps its Aliens and everything stays on the Sky
+- [x] Everything fits without scrolling, while playing and when cleared: at 320×568, 390×844, 568×320, 700×800 and 1280×800
+- [x] The nine Waves of the mockup, a Dive with Goo and the cleared Wave match the mockup at 390 and 1280 wide
 
 ### Brick Breaker
-- [ ] Mouse, touch and keyboard steering work as before, and its Bricks look the same
+- [x] Mouse, touch and keyboard steering work as before, and its Bricks look the same
 
 ### Canvas
 - [ ] The Sky is sharp on screens with a high pixel density
-- [ ] At Hard, with all Aliens, drawing a frame takes well under 16 ms, and React does not render on every frame
-- [ ] The web version does not contain Skia
+- [x] At Hard, with all Aliens, drawing a frame takes well under 16 ms, and React does not render on every frame
+- [x] The web version does not contain Skia
 
 ### Accessibility
-- [ ] By keyboard: Left and Right slide the Ship for as long as they are held, and Space or Up starts the Wave. Focus is visible, and goes to the cleared Wave, just before the Next button
+- [x] By keyboard: Left and Right slide the Ship for as long as they are held, and Space or Up starts the Wave. Focus is visible, and goes to the cleared Wave, just before the Next button
 - [ ] The count, the messages and the result are available to screen readers
 
 ### Empty state
-- [ ] At the start the Ship is in the middle, with every Alien in place
+- [x] At the start the Ship is in the middle, with every Alien in place
 
 ### Error state
-- [ ] An unknown level goes to the Games Directory; if saving fails, the child still sees the result
+- [x] An unknown level goes to the Games Directory; if saving fails, the child still sees the result
 
 ### Loading state
-- [ ] Not applicable: the Sky appears at once
+- [x] Not applicable: the Sky appears at once
 
 ### Animation
-- [ ] A cleared Wave appears in 350 ms. With reduced motion it is instant, the stars in the background stand still, and the Ship neither tilts, wobbles nor blinks. The Aliens still move, because it is the game
+- [x] A cleared Wave appears in 350 ms. With reduced motion it is instant, the stars in the background stand still, and the Ship neither tilts, wobbles nor blinks. The Aliens still move, because it is the game
 
 ### Technical
-- [ ] Works offline in the web build (`npm run build:web`)
-- [ ] Type check passes
-- [ ] Build succeeds, for Android and iPhone too
-- [ ] Lint passes
+- [x] Works offline in the web build (`npm run build:web`)
+- [x] Type check passes
+- [x] Build succeeds, for Android and iPhone too
+- [x] Lint passes
 
 ## Dependencies
 - Task 037 — Space Fighter: Art and Rules
@@ -117,3 +117,20 @@ Make Space Fighter fully playable at all three levels, with the Sky drawn on the
 **Implementation**
 - As in Brick Breaker, everything that moves is in a ref, and the reducer holds only what the screen shows.
 - No new packages are needed.
+
+**Completed 2026-12-25.**
+
+Decisions:
+- One canvas is enough, because almost everything in the Sky moves.
+- The Brush also got `Stamp`: a drawing that Skia records once and then paints with a single call. Up to 96 Aliens with about ten shapes each would otherwise be about a thousand calls per frame on a phone. In the browser a Stamp is painted shape by shape, which is fast enough.
+- With the processor slowed down 4 times, a frame at Hard on a wide window took 4.8 ms on average and 10.7 ms at most.
+- The web version grew by about 23 KB, with Task 037, and contains no Skia.
+- Steering moved to `src/shared/steering/`. The same script of taps, drags, keys and clicks gave the same answers for Brick Breaker before and after, and its screens look the same.
+
+Not ticked, because only part could be checked here:
+- Back: Stop, and that nothing runs afterwards, were tried. Android's Back button was not.
+- Background: a pause of 1.5 seconds in the browser made no jump. A phone in the background was not tried.
+- Canvas: in the browser it is right and sharp. For Android and iPhone only the type check and the bundles were checked, so **nobody has seen the new paths and Stamps in the Skia canvas yet**.
+- Screen reader: labels and the live area were checked in the page. No real screen reader was used.
+
+Checked with temporary scripts in Chrome only, on the exported web build: Easy, Medium and Hard played to the end at 390 wide, and Medium and Hard at 1280, by a simulated player at high speed; six window sizes from 320×568 to 1280×800, turning, simulated touch with a second finger and an interrupted touch, mouse, keyboard, reduced motion, saving, a failing save, and offline play. Lifting the second finger before the first could not be simulated.
