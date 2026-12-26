@@ -2,6 +2,7 @@ import { useEffect, useRef, type ComponentRef } from 'react';
 import { AccessibilityInfo, Platform, StyleSheet, View } from 'react-native';
 
 import { StartOverIcon } from '@/shared/components/icons/StartOverIcon';
+import { isTouchScreen } from '@/shared/components/isTouchScreen';
 import { isUsingKeyboard } from '@/shared/components/isUsingKeyboard';
 import { RoundIconButton } from '@/shared/components/RoundIconButton';
 import { StackedGameLayout } from '@/shared/game-layout/StackedGameLayout';
@@ -36,8 +37,9 @@ export function BrickBreakerPlay({
 
   const { play, cleared } = brickBreakerText;
   const hasGrayBricks = shapes[boardIndex].plans[windowShape].some((row) => row.includes('X'));
-  const firstMessage = hasGrayBricks ? play.grayBricks : play.howToStart;
-  const message = drops > 0 ? play.dropped : firstMessage;
+  const messages = isTouchScreen() ? play.touchMessages : play.mouseMessages;
+  const firstMessage = hasGrayBricks ? messages.grayBricks : messages.howToStart;
+  const message = drops > 0 ? messages.dropped : firstMessage;
   const score = cleared.score(drops);
 
   const news = isCleared ? `${cleared.title} ${score}` : stage === 'waiting' ? message : '';

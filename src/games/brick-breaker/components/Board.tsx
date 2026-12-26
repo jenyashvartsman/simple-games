@@ -47,16 +47,15 @@ export function Board({ ref, session, size, messageSize, message, onPlay }: Boar
   const isBallWaiting = stage === 'waiting';
 
   const steerTo = (x: number) => {
+    onPlay(false);
     session.slidePaddleTo(x);
     // While the Ball flies, the next frame shows it.
     if (isBallWaiting) ballCanvas.current?.repaint();
   };
   const steering = useSteering({
     isBallWaiting,
-    onSteer: (x) => {
-      onPlay(false);
-      steerTo(x / scale);
-    },
+    onFollowMouse: (x) => steerTo(x / scale),
+    onDrag: (distance) => steerTo(getBoard().paddleX + distance / scale),
     onLaunch: launchBall,
   });
 

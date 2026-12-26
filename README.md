@@ -15,7 +15,7 @@ All eight games are playable at every level. The app is not released yet, and ha
 - **Finish the Picture:** draw the missing half of 3 random pictures with a finger, pen or mouse, at Easy, Medium or Hard, and get up to 3 stars for each. Play again picks new pictures. Drawings are not saved
 - **Connect the Dots:** join 10, 20 or 40 numbered dots in order, by tapping or drawing, to find 3 random hidden pictures, with free hints. Play again picks new pictures
 - **Hanoi Tower:** move a tower of 3, 4 or 5 rings to the peg with the star, by dragging or tapping, with free hints. A big ring never goes on a small one
-- **Brick Breaker:** slide the paddle to bounce the ball and break 3 random pictures made of bricks, at Easy, Medium or Hard. A dropped ball comes back, so nobody can lose. Play again picks new pictures. On the web, the arrow keys and Space work too
+- **Brick Breaker:** slide the paddle to bounce the ball and break 3 random pictures made of bricks, at Easy, Medium or Hard. A dropped ball comes back, so nobody can lose. Play again picks new pictures. On touch screens, drag the paddle and let go to start the ball. On the web, the arrow keys and Space work too
 - **Best results:** finished levels show a star, and the best result if the game has one
 - **About:** a page for grown-ups, with the app version and an optional contact email
 - **Saved progress:** kept on the device only. Missing or damaged data never stops play

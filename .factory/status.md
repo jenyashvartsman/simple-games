@@ -3,10 +3,10 @@
 ## Current Phase
 `BOOTSTRAP` → `FILL DOCS` → `DISCOVERY` → `SKILLS` → `TASKS` → `EXECUTE` → `EXTRACT`
 
-Current: **EXECUTE**
+Current: **EXTRACT**
 
 ## Current Task
-036 — Brick Breaker: Drag Only on Touch Screens
+None
 
 ## Factory Phase (execution)
 `INIT` → `SCAFFOLD` → `CORE` → `FEATURES` → `POLISH`
@@ -55,15 +55,15 @@ Current: **POLISH**
 | 033 | Brick Breaker: Art and Rules | 2026-12-25 |
 | 034 | Brick Breaker: Play | 2026-12-25 |
 | 035 | Brick Breaker: Random Shapes | 2026-12-25 |
+| 036 | Brick Breaker: Drag Only on Touch Screens | 2026-12-25 |
 
 ## Pending Tasks
 
 | Task | Title | Phase |
 |------|-------|-------|
-| 036 | Brick Breaker: Drag Only on Touch Screens | POLISH |
 
 ## Blockers
 _None_
 
 ## Last Note
-Task 035 is done: Brick Breaker has random picture boards. Task 036 makes touch screens drag only.
+Task 036 is done: on touch screens the paddle is dragged and a tap does nothing. Brick Breaker still needs a try on a real phone.

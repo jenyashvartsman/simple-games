@@ -179,7 +179,9 @@ Today these families use free games that come with ads, subscriptions, purchases
 
 - A Play Session is 3 Boards with different Shapes, picked at random from the level's eight.
 - To fill the screen, each Shape is drawn once for tall windows and once for wide ones. The window counts when the Board is opened; after that, the Board keeps its Bricks.
-- The child slides the Paddle left and right. The Ball waits on the Paddle until the child taps, and is then **launched**.
+- The child slides the Paddle left and right. The Ball waits on the Paddle until it is **launched**.
+  - With a finger, the child drags the Paddle: it moves as far as the finger, from where it is. The finger can be anywhere on the Board. Letting go after a drag launches a waiting Ball. A tap does nothing.
+  - The Paddle follows the mouse, and a click launches the Ball. On a keyboard, the arrow keys and Space do the same.
 - The Ball bounces off the sides, the top, the Paddle and the Bricks. Its speed never changes during a level.
 - Where the Ball lands on the Paddle decides where it goes: the further from the middle, the wider the bounce. It never goes straight up.
 - A colored Brick **breaks** when the Ball touches it. Color makes no difference. **Gray Bricks** never break. Every Hard Board has some, and the other levels have none. They never stand right below a whole group of colored Bricks, because the Ball could hardly reach those.
@@ -249,7 +251,7 @@ Today these families use free games that come with ads, subscriptions, purchases
 - `mockups/finish-the-picture.html` — Finish the Picture: directory, details and all levels, including a half-drawn and a finished picture. The app differs: it has twelve Pictures per level, not three, and picks 3 at random. It saves the best total of Stars, and has "Play again" after the third Picture.
 - `mockups/connect-the-dots.html` — Connect the Dots: directory, details and all levels, including half-joined dots and a found picture. The app differs: it has twelve Hidden Pictures per level, not three, and picks 3 at random. It shows a star on finished levels, and has "Play again" after the third Hidden Picture.
 - `mockups/hanoi-tower.html` — Hanoi Tower: directory, details and all levels, including a dragged ring and the moved tower. The app differs: tapping works as well as dragging, it counts the Moves during play and saves the fewest, and it has "All games" and "Play again" at the end like the other games.
-- `mockups/brick-breaker.html` — Brick Breaker: directory, details and all nine Boards, including the Ball in the air and a cleared Board. The app differs: its Boards are 24 Shapes, picked at random, not three fixed Boards per level. It saves finished levels, has "Play again" after the third Board and "All games" after Hard, and limits how far a Board stretches.
+- `mockups/brick-breaker.html` — Brick Breaker: directory, details and all nine Boards, including the Ball in the air and a cleared Board. The app differs: its Boards are 24 Shapes, picked at random, not three fixed Boards per level. A finger drags the Paddle, which does not jump to it, and a tap does not launch the Ball. It saves finished levels, has "Play again" after the third Board and "All games" after Hard, and limits how far a Board stretches.
 
 ## Open Questions
 - [x] Languages: English only in v1. More will be added later.

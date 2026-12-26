@@ -291,7 +291,7 @@ src/
 │           ├── BrickBreakerPlay.tsx      ← the whole play area
 │           ├── Board.tsx                 ← the canvases, and playing on them
 │           ├── paintBoard.ts             ← what the Bricks, the Paddle and the Ball look like
-│           ├── useSteering.ts            ← slides the Paddle with a finger or the mouse
+│           ├── useSteering.ts            ← drags the Paddle with a finger, or follows the mouse
 │           ├── usePaddleKeys.ts          ← and with the arrow keys, web only
 │           ├── ClearedPanel.tsx          ← result, Next, Do it again
 │           ├── useBrickBreakerLayout.ts  ← sizes of the Board and the texts for the window
@@ -319,6 +319,7 @@ src/
     │   ├── HowToPlayText.tsx             ← how to play, for games that need text only
     │   ├── chosenState.ts                ← tells screen readers which button is chosen
     │   ├── evenLines.ts                  ← keeps one word from being alone on the last line, web only
+    │   ├── isTouchScreen.ts              ← which text to show, such as "drag" or "tap"
     │   ├── isUsingKeyboard.ts            ← whether focus should follow the game, web only
     │   └── icons/                        ← Back, Stop, Start, Star, Hint, Start over
     ├── game-layout/                      ← the Game screen of every game, see Game Layout in ux.md
