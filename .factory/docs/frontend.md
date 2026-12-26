@@ -60,7 +60,7 @@ src/
 │   ├── garden-maze/
 │   │   ├── gardenMazeGame.ts             ← implements the Game contract
 │   │   ├── gardenMazeText.ts
-│   │   ├── gardenMazeLevels.ts           ← Easy, Medium and Hard, with their Maze sizes
+│   │   ├── gardenMazeLevels.ts           ← Easy, Medium and Hard, with their Maze sizes for tall and wide windows
 │   │   ├── gardenMazeColors.ts           ← Maze colors and level button colors
 │   │   ├── logic/                        ← pure functions, no React
 │   │   │   ├── maze.types.ts
@@ -77,16 +77,14 @@ src/
 │   │   │   ├── gardenMazeReducer.ts
 │   │   │   └── useGardenMazeSession.ts
 │   │   └── components/
-│   │       ├── GardenMazePlay.tsx        ← the whole play area
+│   │       ├── GardenMazePlay.tsx        ← the whole Game screen
 │   │       ├── Maze.tsx                  ← frame, taps and keyboard focus
 │   │       ├── Path.tsx                  ← shapes only, for use inside an Svg
 │   │       ├── Walls.tsx                 ← shapes only, for use inside an Svg
 │   │       ├── StepButton.tsx            ← covers a Square next to the Mouse, with its arrow
 │   │       ├── WalkingMouse.tsx          ← moves the Mouse along its trail
 │   │       ├── useArrowKeys.ts           ← steps with the arrow keys, web only
-│   │       ├── useGardenMazeLayout.ts    ← Maze size and spacing for the window
-│   │       ├── PlayingPanel.tsx          ← title, Start over
-│   │       ├── FoundPanel.tsx            ← Next, Play again
+│   │       ├── useGardenMazeLayout.ts    ← size of the Squares and the frame for the window
 │   │       ├── Mouse.tsx                 ← shapes only, for use inside an Svg
 │   │       ├── Cheese.tsx                ← shapes only, for use inside an Svg
 │   │       ├── GardenMazePicture.tsx     ← picture for the card and details
@@ -274,6 +272,7 @@ src/
     │   └── Stroke.tsx                    ← a line with round ends
     ├── theme/
     │   ├── theme.ts                      ← copied from .factory/ux/theme.ts
+    │   ├── useWindowShape.ts             ← tall or wide, for the Game screen
     │   ├── useFluidSize.ts               ← sizes that grow with the window, between two limits
     │   └── useWideLayout.ts              ← true from 700 wide
     ├── components/
@@ -345,7 +344,7 @@ Every game provides:
 | `Picture`, `pictureLabel` | Picture component and its screen-reader label |
 | `isPictureDark` | Whether the picture's background is dark, so the status bar stays readable over it |
 | `HowToPlay` | Component shown on Game Details. Receives the selected level |
-| `levels` | Ordered list; each has an `id` (such as `3x3`) and a `name` (such as `3×3`). Optional `detail`: a smaller second line, such as `5×5` under Easy. |
+| `levels` | Ordered list; each has an `id` (such as `3x3`) and a `name` (such as `3×3`). Optional `detail`: a smaller second line, such as `3 letters` under Easy. It can be one text, or one each for tall and wide windows |
 | `levelColors` | Optional. Selected and unselected level button colors; the app's own if left out |
 | `isBetterResult(next, best)` | Compares two results; for Block Swap, fewer moves wins |
 | `formatBestResult(result)` | Optional. Short text for the level button. If left out, a finished level shows only a star |

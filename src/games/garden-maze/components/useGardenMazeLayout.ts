@@ -1,72 +1,42 @@
-import { useWindowDimensions } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useGameLayout, type MessageSizes } from '@/shared/game-layout/useGameLayout';
 
-import { layout } from '@/shared/theme/theme';
-import { useFluidSize } from '@/shared/theme/useFluidSize';
-import { useWideLayout } from '@/shared/theme/useWideLayout';
+import type { MazeSize } from '../logic/maze.types';
 
-// Below this height, spacing shrinks to leave more room for the Maze.
-const roomyMinHeight = 700;
-const panelMinWidth = 280;
+const findMessageHeight = ({ titleLine, textLine, gap }: MessageSizes) =>
+  titleLine + gap + textLine;
 
-/** Sizes of the Game screen. The Maze always fits fully on screen, below the top bar. */
-export function useGardenMazeLayout() {
-  const window = useWindowDimensions();
-  const insets = useSafeAreaInsets();
-  const isWide = useWideLayout();
-  const fluidSize = useFluidSize();
-  const isRoomy = window.height >= roomyMinHeight;
+/** Squares fill the screen, but are never longer than this share of their shorter side. */
+const maxSquareRatio = 1.25;
 
-  const sidePadding = isWide ? fluidSize(16, 0.025, 32) : 16;
-  const columnGap = fluidSize(24, 0.06, 88);
-  const roomySpacing = isWide
-    ? { top: 28, belowTopBar: 24, bottom: 40 }
-    : { top: 20, belowTopBar: 36, bottom: 24 };
-  const spacing = isRoomy ? roomySpacing : { top: 12, belowTopBar: 12, bottom: 12 };
+/** Sizes of the Game screen. The Maze always fits fully on it, whatever its shape. */
+export function useGardenMazeLayout({ columns, rows }: MazeSize) {
+  const layout = useGameLayout({ findMessageHeight, isStretched: true });
+  const { area, isWide } = layout;
 
-  const contentWidth = Math.min(
-    layout.gameMaxWidth,
-    window.width - insets.left - insets.right - sidePadding * 2,
-  );
-  const heightBelowTopBar =
-    window.height -
-    insets.top -
-    insets.bottom -
-    spacing.top -
-    layout.minTouchTarget -
-    spacing.belowTopBar -
-    spacing.bottom;
-  const mazeWidth = isWide
-    ? Math.min(
-        layout.boardMaxWidth,
-        window.height * layout.boardMaxHeightRatio,
-        contentWidth - columnGap - panelMinWidth,
-        heightBelowTopBar,
-      )
-    : Math.min(contentWidth, heightBelowTopBar);
+  // The hedge around the Maze.
+  const frame = isWide
+    ? { framePadding: layout.isShort ? 10 : 16, frameRadius: 36, groundRadius: 20 }
+    : { framePadding: 10, frameRadius: 28, groundRadius: 18 };
 
-  // The hedge around the Maze. A thick one would leave too little room on short screens.
-  const frame =
-    isWide && isRoomy
-      ? { framePadding: 26, frameRadius: 44, groundRadius: 22 }
-      : { framePadding: 16, frameRadius: 30, groundRadius: 16 };
-
-  return {
-    isWide,
-    isRoomy,
-    mazeWidth,
-    columnGap,
-    frame,
-    topBarPadding: {
-      paddingTop: insets.top + spacing.top,
-      paddingLeft: insets.left + sidePadding,
-      paddingRight: insets.right + sidePadding,
-    },
-    contentPadding: {
-      paddingTop: spacing.belowTopBar,
-      paddingBottom: insets.bottom + spacing.bottom,
-      paddingLeft: insets.left + sidePadding,
-      paddingRight: insets.right + sidePadding,
-    },
+  const widest = (area.width - frame.framePadding * 2) / columns;
+  const highest = (area.height - frame.framePadding * 2) / rows;
+  const square: SquareSize = {
+    width: Math.min(widest, highest * maxSquareRatio),
+    height: Math.min(highest, widest * maxSquareRatio),
   };
+  // From the mockup. The limit is for very small Squares.
+  const pathRadius = Math.min(
+    (isWide ? 260 : 150) / Math.max(columns, rows),
+    findShortSide(square) * 0.36,
+  );
+
+  return { layout, mazeLayout: { ...frame, square, pathRadius } };
 }
+
+/** Squares are not always square on the screen. */
+export type SquareSize = { width: number; height: number };
+
+/** For everything that must not be stretched, such as the arrows. */
+export const findShortSide = ({ width, height }: SquareSize) => Math.min(width, height);
+
+export type MazeLayout = ReturnType<typeof useGardenMazeLayout>['mazeLayout'];

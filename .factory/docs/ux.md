@@ -46,7 +46,7 @@ The Game screen depends on the shape of the window instead: see Game Layout belo
 - Block Swap has 8 level buttons in 4 columns, 3×3 to 10×10. The last level picked is selected; on a first visit, the first level is.
 - **Best result:** a finished level shows a small star and its best move count under the level name. Unfinished levels show only the name. This is not in the mockups.
 - Start is the largest button on the screen.
-- **Garden Maze:** how to play is text only, because the picture already shows the mouse, the arrows and the cheese. Three level buttons in one row, 72 tall, with the size as a smaller second line: "Easy" over "5×5". A finished level shows a star and no number.
+- **Garden Maze:** how to play is text only, because the picture already shows the mouse, the arrows and the cheese. Three level buttons in one row, 72 tall, with the size as a smaller second line, such as "Easy" over "5×6". It is the size for the shape of the window: see app.md. A finished level shows a star and no number.
 - **Word Mix:** how to play is text only, because the picture already shows a letter going into its place. The level buttons are as in Garden Maze, with "Easy" over "3 letters".
 - **Make the Number:** how to play is text only, and says what the selected level needs, such as "Use four numbers and three signs to make the big number at the top." Five level buttons in rows of three and two, with "Easy" over "+". The mockup has one row, numbered 1 to 5.
 - **Finish the Picture:** how to play is text only, because the picture already shows a half being drawn. The level buttons are as in Garden Maze, with "Easy" over "dotted line". A finished level shows a star and the best total of Stars, such as 8 of 9.
@@ -71,7 +71,7 @@ The play area fills the screen, and everything else takes as little room as it c
 - The play area stays still when the message or the buttons change, also at the end of a level.
 - Below 700 high on tall windows and 480 on wide ones, texts, buttons and spaces shrink. Everything fits without scrolling from 320×568 and 568×320 up, unless the device uses very large text.
 - Below 600 high on tall windows, a message may leave out its text and keep its title.
-- Block Swap uses this layout. The other games move to it in Tasks 029 to 032; until then their own sections below apply.
+- Block Swap and Garden Maze use this layout. The other games move to it in Tasks 030 to 032; until then their own sections below apply.
 
 ### Game (Block Swap)
 - Status: "Moves N".
@@ -96,14 +96,16 @@ The play area fills the screen, and everything else takes as little room as it c
 The Board has a padding of 5 on tall windows and 8 on wide ones. Corners and edges shrink on small Blocks.
 
 ### Game (Garden Maze)
-- Top bar: Stop (X) on the left, the level name in the center, with no background behind it.
-- Playing: "Find the cheese" and Start over. There is no hint and no step count.
+- Uses the Game Layout. Status: the level name.
+- Playing: "Find the cheese.", "Tap an arrow to move the mouse." and Start over. There is no hint and no step count.
 - Arrows show the ways out that have not been visited. Visited Squares have a dot, and untried ways fade into the dark.
 - A tap anywhere on the Maze steps toward that side, so small Squares are easy to hit. A tap toward a Wall, or on the Mouse, does nothing.
 - Visited Squares have no arrow, but can be tapped when the Mouse is next to them.
 - The Cheese is hidden until the Mouse reaches it. The way to it has an arrow and a label like any other. Once found, it is shown in front of the Mouse. In the mockup it is always visible.
-- Finished: the whole Maze lights up, with "You found it!", a large "Next: Medium" button and a "Play again" button. After Hard, the large button is "All games". The mockup has only one button.
-- The Maze uses the board width below. Its hedge frame has padding 16 and corner radius 30, or 26 and 44 on wide windows at least 700 tall.
+- Finished: the whole Maze lights up, with "You found it!", a large "Next: Medium" button and a "Play again" button. After Hard, the large button is "All games". The mockup labels the second button "Play this one again".
+- The Maze fills the play area, which has the same limits as in Block Swap. Squares may be up to 1.25 times as long as they are wide; if that is not enough, the Maze is smaller. The Mouse, the Cheese and the arrows are never stretched.
+- Its hedge frame has padding 10 and corner radius 28, or 16 and 36 on wide windows.
+- A Maze keeps its shape when the window turns, and is drawn as large as fits.
 
 ### Game (Word Mix)
 - Top bar: Stop (X) on the left, the level name in the center with no background behind it, and the word count on the right, such as "1/5".

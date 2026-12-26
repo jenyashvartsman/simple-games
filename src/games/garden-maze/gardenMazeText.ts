@@ -7,7 +7,7 @@ export const gardenMazeText = {
     easy: 'Easy',
     medium: 'Medium',
     hard: 'Hard',
-    mazeSize: (size: number) => `${size}×${size}`,
+    mazeSize: (columns: number, rows: number) => `${columns}×${rows}`,
   },
   howToPlay:
     'It’s night in the garden! You can only see your next step. Help the mouse find the cheese.',
@@ -17,7 +17,8 @@ export const gardenMazeText = {
     cheese: (row: number, column: number) => `Cheese, row ${row}, column ${column}`,
     step: { up: 'Step up', left: 'Step left', right: 'Step right', down: 'Step down' },
     stepBack: (step: string) => `${step}, already visited`,
-    title: 'Find the cheese',
+    title: 'Find the cheese.',
+    howToMove: 'Tap an arrow to move the mouse.',
     startOver: 'Start over',
   },
   found: {

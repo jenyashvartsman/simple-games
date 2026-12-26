@@ -12,20 +12,21 @@ import { useGameMotion } from '@/shared/motion/useGameMotion';
 
 import { gardenMazeText } from '../gardenMazeText';
 import { findPlace } from '../logic/findPlace';
-import type { Square } from '../logic/maze.types';
+import type { MazeSize, Square } from '../logic/maze.types';
 import { Mouse } from './Mouse';
+import { findShortSide, type SquareSize } from './useGardenMazeLayout';
 
 type WalkingMouseProps = {
   trail: readonly [Square, ...Square[]];
-  mazeSize: number;
-  squareWidth: number;
+  mazeSize: MazeSize;
+  squareSize: SquareSize;
 };
 
 /**
  * The Mouse in its Square. It moves along its trail, not straight to the new Square, so it never
  * cuts through a Wall when the child taps quickly.
  */
-export function WalkingMouse({ trail, mazeSize, squareWidth }: WalkingMouseProps) {
+export function WalkingMouse({ trail, mazeSize, squareSize }: WalkingMouseProps) {
   const { mouseStep } = useGameMotion();
   const lastStep = trail.length - 1;
   /** How far along the trail the Mouse is shown. */
@@ -46,8 +47,8 @@ export function WalkingMouse({ trail, mazeSize, squareWidth }: WalkingMouseProps
     const share = step - Math.floor(step);
     return {
       transform: [
-        { translateX: (from.column + (to.column - from.column) * share) * squareWidth },
-        { translateY: (from.row + (to.row - from.row) * share) * squareWidth },
+        { translateX: (from.column + (to.column - from.column) * share) * squareSize.width },
+        { translateY: (from.row + (to.row - from.row) * share) * squareSize.height },
       ],
     };
   });
@@ -60,7 +61,7 @@ export function WalkingMouse({ trail, mazeSize, squareWidth }: WalkingMouseProps
       aria-label={gardenMazeText.play.mouse(row + 1, column + 1)}
       style={[
         styles.mouse,
-        { width: squareWidth, height: squareWidth, padding: squareWidth * 0.05 },
+        { ...squareSize, padding: findShortSide(squareSize) * 0.05 },
         walkStyle,
       ]}
     >

@@ -6,7 +6,7 @@
 Current: **EXECUTE**
 
 ## Current Task
-Task 029 — Garden Maze: Bigger Maze
+Task 030 — Finish the Picture and Connect the Dots: Bigger Sheet
 
 ## Factory Phase (execution)
 `INIT` → `SCAFFOLD` → `CORE` → `FEATURES` → `POLISH`
@@ -48,12 +48,12 @@ Current: **POLISH**
 | 026 | Make the Number: Drag Numbers and Signs | 2026-12-25 |
 | 027 | Livelier Buttons | 2026-12-25 |
 | 028 | Full-Screen Game Layout, and Block Swap | 2026-12-25 |
+| 029 | Garden Maze: Bigger Maze | 2026-12-25 |
 
 ## Pending Tasks
 
 | Task | Title | Phase |
 |------|-------|-------|
-| 029 | Garden Maze: Bigger Maze | POLISH |
 | 030 | Finish the Picture and Connect the Dots: Bigger Sheet | POLISH |
 | 031 | Hanoi Tower: Bigger Stand | POLISH |
 | 032 | Word Mix and Make the Number: Bigger Tiles | POLISH |
@@ -62,4 +62,4 @@ Current: **POLISH**
 _None_
 
 ## Last Note
-Task 028 is done: Block Swap fills the screen with the new shared game layout. The other six games follow in Tasks 029 to 032.
+Task 029 is done: Garden Maze fills the screen, with mazes shaped for the window. Five games still have the old layout, until Tasks 030 to 032.

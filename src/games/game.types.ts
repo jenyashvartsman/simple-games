@@ -1,12 +1,14 @@
 import type { ComponentType } from 'react';
 
+import type { WindowShape } from '@/shared/theme/useWindowShape';
+
 /** One way to play a Game. Each Game defines its own kind of levels. */
 export type Level = {
   /** Used in web addresses and saved progress. Never change it after release. */
   id: string;
   name: string;
-  /** Smaller second line under the name, such as the size. */
-  detail?: string;
+  /** Smaller second line under the name, such as the size. It can depend on the window. */
+  detail?: string | Readonly<Record<WindowShape, string>>;
 };
 
 /** Colors of the level buttons in Game Details. */

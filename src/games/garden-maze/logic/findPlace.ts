@@ -1,6 +1,6 @@
-import type { Square } from './maze.types';
+import type { MazeSize, Square } from './maze.types';
 
 /** The row and column of a Square, counted from 0 at the top left. */
-export function findPlace(size: number, square: Square) {
-  return { row: Math.floor(square / size), column: square % size };
+export function findPlace({ columns }: MazeSize, square: Square) {
+  return { row: Math.floor(square / columns), column: square % columns };
 }

@@ -3,7 +3,8 @@ import { Defs, G, LinearGradient, Rect, Stop } from 'react-native-svg';
 import { gardenMazeColors } from '../gardenMazeColors';
 import { findPlace } from '../logic/findPlace';
 import type { VisibleMaze } from '../logic/findVisibleMaze';
-import type { Direction, Passage, Square } from '../logic/maze.types';
+import type { Direction, MazeSize, Passage, Square } from '../logic/maze.types';
+import type { SquareSize } from './useGardenMazeLayout';
 
 /** Shares of a Square, from the mockup. */
 const pathGap = 0.08;
@@ -20,22 +21,22 @@ const directions = Object.keys(fades) as Direction[];
 const fadeId = (direction: Direction) => `garden-maze-fade-${direction}`;
 
 type PathProps = Pick<VisibleMaze, 'passages' | 'untriedWays'> & {
-  mazeSize: number;
-  squareWidth: number;
+  mazeSize: MazeSize;
+  squareSize: SquareSize;
   cornerRadius: number;
 };
 
 /** The sandy path the child can see. Shapes only: place it inside an Svg. */
-export function Path({ passages, untriedWays, mazeSize, squareWidth, cornerRadius }: PathProps) {
+export function Path({ passages, untriedWays, mazeSize, squareSize, cornerRadius }: PathProps) {
   /** Covers both Squares of a Passage. */
   const passageShape = ([lower, higher]: Passage) => {
     const start = findPlace(mazeSize, lower);
     const end = findPlace(mazeSize, higher);
     return {
-      x: (start.column + pathGap) * squareWidth,
-      y: (start.row + pathGap) * squareWidth,
-      width: (end.column - start.column + 1 - pathGap * 2) * squareWidth,
-      height: (end.row - start.row + 1 - pathGap * 2) * squareWidth,
+      x: (start.column + pathGap) * squareSize.width,
+      y: (start.row + pathGap) * squareSize.height,
+      width: (end.column - start.column + 1 - pathGap * 2) * squareSize.width,
+      height: (end.row - start.row + 1 - pathGap * 2) * squareSize.height,
     };
   };
 
@@ -47,10 +48,10 @@ export function Path({ passages, untriedWays, mazeSize, squareWidth, cornerRadiu
     const middle = (place: number, isBackward: boolean) =>
       place + 0.5 - (isBackward ? untriedWayLength : 0);
     return {
-      x: (isSideways ? middle(column, direction === 'left') : column + pathGap) * squareWidth,
-      y: (isSideways ? row + pathGap : middle(row, direction === 'up')) * squareWidth,
-      width: (isSideways ? untriedWayLength : across) * squareWidth,
-      height: (isSideways ? across : untriedWayLength) * squareWidth,
+      x: (isSideways ? middle(column, direction === 'left') : column + pathGap) * squareSize.width,
+      y: (isSideways ? row + pathGap : middle(row, direction === 'up')) * squareSize.height,
+      width: (isSideways ? untriedWayLength : across) * squareSize.width,
+      height: (isSideways ? across : untriedWayLength) * squareSize.height,
     };
   };
 

@@ -44,7 +44,14 @@ Today these families use free games that come with ads, subscriptions, purchases
 - The Board is **solved** when every row is a single color, or every column is a single color.
 
 ### Garden Maze
-- A **Maze** is an N×N grid of **Squares**. Levels: Easy 5×5, Medium 7×7, Hard 10×10.
+- A **Maze** is a grid of **Squares**. To fill the screen, it has more rows on a window at least as high as wide, and more columns on a wider one. The window counts when the Maze is made; after that, the Maze keeps its shape.
+
+| Level | Tall window | Wide window |
+|---|---|---|
+| Easy | 5×6 | 6×5 |
+| Medium | 7×8 | 9×7 |
+| Hard | 9×11 | 13×10 |
+
 - A **Passage** joins two touching Squares. A **Wall** stands between touching Squares with no Passage.
 - There is exactly one route between any two Squares, with no loops, so the cheese can always be reached.
 - The **Mouse** starts in a random Square. The **Cheese** is hidden in another random Square, at least half of the longest possible walk away, so it is never right next door.

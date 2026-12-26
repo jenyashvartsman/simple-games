@@ -1,12 +1,12 @@
 import { findPlace } from './findPlace';
-import type { Direction, Square } from './maze.types';
+import type { Direction, MazeSize, Square } from './maze.types';
 
 /**
  * Which way a tap on the Maze points, seen from the Mouse, or null for a tap on the Mouse itself.
  * The tap is measured in Squares from the top left corner of the Maze.
  */
 export function findTapDirection(
-  size: number,
+  size: MazeSize,
   mouseSquare: Square,
   tap: { x: number; y: number },
 ): Direction | null {

@@ -2,6 +2,7 @@ import { useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { gameLayout, layout } from '../theme/theme';
+import { useWindowShape } from '../theme/useWindowShape';
 
 /** Heights of one line of the title and of the text, and the space between them. */
 export type MessageSizes = {
@@ -15,8 +16,8 @@ export type MessageSizes = {
 type GameLayoutOptions = {
   /** Height of the tallest message, so that the play area stays still when the message changes. */
   findMessageHeight: (sizes: MessageSizes) => number;
-  /** Widest play area next to the panel, as a function of the window height. */
-  findMaxWideWidth?: (windowHeight: number) => number;
+  /** For play areas that stretch to fill their room, such as a Board. Too much would look odd. */
+  isStretched?: boolean;
 };
 
 const between = (min: number, size: number, max: number) => Math.min(max, Math.max(min, size));
@@ -25,10 +26,10 @@ const between = (min: number, size: number, max: number) => Math.min(max, Math.m
  * Sizes of the Game screen. The play area gets all the room that is left by the message and the
  * buttons: above and below it on tall windows, and in a panel beside it on wide ones.
  */
-export function useGameLayout({ findMessageHeight, findMaxWideWidth }: GameLayoutOptions) {
+export function useGameLayout({ findMessageHeight, isStretched = false }: GameLayoutOptions) {
   const { width, height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
-  const isWide = width > height;
+  const isWide = useWindowShape() === 'wide';
   const { tall, wide, topBarHeight, playAgainHeight } = gameLayout;
   const isShort = height < (isWide ? wide.shortHeight : tall.shortHeight);
 
@@ -79,11 +80,9 @@ export function useGameLayout({ findMessageHeight, findMaxWideWidth }: GameLayou
   const buttonsHeight = button.next + playAgainHeight;
 
   const slimPanel = between(wide.minPanelWidth, width * 0.24, 330);
-  const maxWideWidth = findMaxWideWidth?.(height);
-  const wideAreaWidth =
-    maxWideWidth === undefined
-      ? contentWidth - columnGap - slimPanel
-      : Math.min(contentWidth - columnGap - wide.minPanelWidth, maxWideWidth);
+  const wideAreaWidth = isStretched
+    ? Math.min(contentWidth - columnGap - wide.minPanelWidth, height * 1.28 - 60)
+    : contentWidth - columnGap - slimPanel;
   const tallAreaHeight =
     contentHeight -
     topBarHeight -

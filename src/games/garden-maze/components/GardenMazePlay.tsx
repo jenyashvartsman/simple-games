@@ -1,17 +1,18 @@
-import { useEffect, useRef, type ComponentRef } from 'react';
-import { AccessibilityInfo, Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { useEffect } from 'react';
+import { AccessibilityInfo, Platform } from 'react-native';
 
-import { GameTopBar } from '@/shared/components/GameTopBar';
-import { useGameMotion } from '@/shared/motion/useGameMotion';
+import { EndButtons } from '@/shared/game-layout/EndButtons';
+import { GameButton } from '@/shared/game-layout/GameButton';
+import { GameLayout } from '@/shared/game-layout/GameLayout';
+import { GameMessage } from '@/shared/game-layout/GameMessage';
+import { useWindowShape } from '@/shared/theme/useWindowShape';
 
 import type { PlayProps } from '../../game.types';
 import { gardenMazeColors } from '../gardenMazeColors';
 import { findMazeSize } from '../gardenMazeLevels';
 import { gardenMazeText } from '../gardenMazeText';
 import { useGardenMazeSession } from '../state/useGardenMazeSession';
-import { FoundPanel } from './FoundPanel';
 import { Maze } from './Maze';
-import { PlayingPanel } from './PlayingPanel';
 import { useGardenMazeLayout } from './useGardenMazeLayout';
 
 export function GardenMazePlay({
@@ -23,15 +24,13 @@ export function GardenMazePlay({
   onAllGames,
 }: PlayProps) {
   const { maze, trail, isFound, step, startOver, playAgain } = useGardenMazeSession(
-    findMazeSize(level),
+    findMazeSize(level, useWindowShape()),
     onFinish,
   );
-  const { isWide, isRoomy, mazeWidth, columnGap, frame, topBarPadding, contentPadding } =
-    useGardenMazeLayout();
-  const { enter } = useGameMotion();
-  const scrollArea = useRef<ComponentRef<typeof ScrollView>>(null);
+  const { layout, mazeLayout } = useGardenMazeLayout(maze.size);
+  const { play, found } = gardenMazeText;
 
-  // Android and browsers announce the live region below; iPhones have no live regions.
+  // Android and browsers announce the message by themselves; iPhones do not.
   useEffect(() => {
     if (Platform.OS !== 'ios' || !isFound) return;
     AccessibilityInfo.announceForAccessibilityWithOptions(gardenMazeText.found.title, {
@@ -39,62 +38,38 @@ export function GardenMazePlay({
     });
   }, [isFound]);
 
-  // On a short screen the result is below the Maze, so bring it into view.
-  useEffect(() => {
-    const animated = enter > 0;
-    if (isFound) scrollArea.current?.scrollToEnd({ animated });
-    else scrollArea.current?.scrollTo({ y: 0, animated });
-  }, [isFound, enter]);
-
   return (
-    <View style={styles.playArea}>
-      <View style={topBarPadding}>
-        <GameTopBar status={level.name} isPlain onStop={onStop} />
-      </View>
-      <ScrollView
-        ref={scrollArea}
-        alwaysBounceVertical={false}
-        contentContainerStyle={[
-          styles.content,
-          contentPadding,
-          isWide && [styles.contentWide, { columnGap }],
-        ]}
-      >
-        <Maze
-          maze={maze}
-          trail={trail}
-          isFound={isFound}
-          width={mazeWidth}
-          {...frame}
-          onStep={step}
-        />
-        <View
-          accessibilityLiveRegion="polite"
-          style={[styles.panel, isWide ? styles.panelWide : styles.panelStacked]}
-        >
-          {isFound ? (
-            <FoundPanel
-              isRoomy={isRoomy}
-              nextLevel={nextLevel}
-              onNextLevel={onNextLevel}
-              onAllGames={onAllGames}
-              onPlayAgain={playAgain}
-            />
-          ) : (
-            <PlayingPanel onStartOver={startOver} />
-          )}
-        </View>
-      </ScrollView>
-    </View>
+    <GameLayout
+      layout={layout}
+      backgroundColor={gardenMazeColors.night}
+      topBar={{ status: level.name, onStop }}
+      message={
+        isFound ? (
+          <GameMessage layout={layout} title={found.title} isCheer />
+        ) : (
+          <GameMessage layout={layout} title={play.title} text={play.howToMove} />
+        )
+      }
+      buttons={
+        isFound ? (
+          <EndButtons
+            layout={layout}
+            nextLabel={nextLevel ? found.nextLevel(nextLevel.name) : found.allGames}
+            onNext={nextLevel ? onNextLevel : onAllGames}
+            againLabel={found.playAgain}
+            onAgain={playAgain}
+          />
+        ) : (
+          <GameButton
+            layout={layout}
+            label={play.startOver}
+            backgroundColor={gardenMazeColors.startOverButton}
+            onPress={startOver}
+          />
+        )
+      }
+    >
+      <Maze maze={maze} trail={trail} isFound={isFound} layout={mazeLayout} onStep={step} />
+    </GameLayout>
   );
 }
-
-const styles = StyleSheet.create({
-  playArea: { flex: 1, backgroundColor: gardenMazeColors.night },
-  content: { flexGrow: 1, alignItems: 'center', gap: 14 },
-  contentWide: { flexDirection: 'row', justifyContent: 'center' },
-  panel: { justifyContent: 'center' },
-  panelStacked: { flexGrow: 1, alignSelf: 'stretch' },
-  // With the widest Maze and gap, this fills the 1100 the Game screen may use.
-  panelWide: { flexShrink: 1, flexGrow: 1, maxWidth: 480 },
-});

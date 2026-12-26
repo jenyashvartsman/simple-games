@@ -9,9 +9,14 @@ export type Passage = readonly [Square, Square];
 /** Stands between two touching Squares. The lower Square comes first. */
 export type Wall = readonly [Square, Square];
 
+/** How many Squares there are across and down. */
+export type MazeSize = {
+  columns: number;
+  rows: number;
+};
+
 export type Maze = {
-  /** Squares along each side. */
-  size: number;
+  size: MazeSize;
   /** Touching Squares with no Passage between them have a Wall. */
   passages: readonly Passage[];
   /** Where the Mouse starts. */

@@ -15,6 +15,7 @@ import { Cheese } from './Cheese';
 import { Path } from './Path';
 import { StepButton } from './StepButton';
 import { useArrowKeys } from './useArrowKeys';
+import { findShortSide, type MazeLayout } from './useGardenMazeLayout';
 import { WalkingMouse } from './WalkingMouse';
 import { Walls } from './Walls';
 
@@ -25,11 +26,7 @@ type MazeProps = {
   maze: MazeState;
   trail: readonly [Square, ...Square[]];
   isFound: boolean;
-  /** Width of the Maze with its hedge frame. */
-  width: number;
-  framePadding: number;
-  frameRadius: number;
-  groundRadius: number;
+  layout: MazeLayout;
   onStep: (direction: Direction) => void;
 };
 
@@ -40,19 +37,13 @@ function findTapPoint({ nativeEvent }: GestureResponderEvent) {
   return { x: offsetX, y: offsetY };
 }
 
-export function Maze({
-  maze,
-  trail,
-  isFound,
-  width,
-  framePadding,
-  frameRadius,
-  groundRadius,
-  onStep,
-}: MazeProps) {
+export function Maze({ maze, trail, isFound, layout, onStep }: MazeProps) {
   const { size, cheeseSquare } = maze;
-  const groundWidth = width - framePadding * 2;
-  const squareWidth = groundWidth / size;
+  const { framePadding, frameRadius, groundRadius, square: squareSize, pathRadius } = layout;
+  const groundWidth = squareSize.width * size.columns;
+  const groundHeight = squareSize.height * size.rows;
+  const shortSide = findShortSide(squareSize);
+  const cheeseSize = cheeseShare * shortSide;
 
   const mouseSquare = trail[trail.length - 1];
   const cheesePlace = findPlace(size, cheeseSquare);
@@ -98,7 +89,7 @@ export function Maze({
 
   const stepTowardTap = (event: GestureResponderEvent) => {
     const { x, y } = findTapPoint(event);
-    const tap = { x: x / squareWidth, y: y / squareWidth };
+    const tap = { x: x / squareSize.width, y: y / squareSize.height };
     const direction = findTapDirection(size, mouseSquare, tap);
     if (direction) onStep(direction);
   };
@@ -113,9 +104,9 @@ export function Maze({
     return (
       <Circle
         key={square}
-        cx={(column + 0.5) * squareWidth}
-        cy={(row + 0.5) * squareWidth}
-        r={radius * squareWidth}
+        cx={(column + 0.5) * squareSize.width}
+        cy={(row + 0.5) * squareSize.height}
+        r={radius * shortSide}
         fill={color}
       />
     );
@@ -132,24 +123,28 @@ export function Maze({
       onBlur={focusHandlers.onBlur}
       style={[
         styles.hedge,
-        { width, height: width, padding: framePadding, borderRadius: frameRadius },
+        {
+          width: groundWidth + framePadding * 2,
+          height: groundHeight + framePadding * 2,
+          padding: framePadding,
+          borderRadius: frameRadius,
+        },
         focusRingStyle,
       ]}
     >
       <View style={[styles.ground, { borderRadius: groundRadius }]}>
-        <Svg aria-hidden width={groundWidth} height={groundWidth} style={styles.drawing}>
-          {Array.from({ length: size * size }, (_, square) =>
+        <Svg aria-hidden width={groundWidth} height={groundHeight} style={styles.drawing}>
+          {Array.from({ length: size.columns * size.rows }, (_, square) =>
             dot(square, 0.05, gardenMazeColors.groundDot),
           )}
           <Path
             passages={passages}
             untriedWays={untriedWays}
             mazeSize={size}
-            squareWidth={squareWidth}
-            // From the mockup. The limit is for very small Squares.
-            cornerRadius={Math.min(130 / size, squareWidth * 0.36)}
+            squareSize={squareSize}
+            cornerRadius={pathRadius}
           />
-          <Walls walls={walls} mazeSize={size} squareWidth={squareWidth} />
+          <Walls walls={walls} mazeSize={size} squareSize={squareSize} />
           {[...visited]
             .filter((square) => square !== mouseSquare)
             .map((square) => dot(square, 0.12, gardenMazeColors.visitedDot))}
@@ -173,12 +168,12 @@ export function Maze({
             direction={way.direction}
             label={stepLabel(way)}
             {...findPlace(size, way.square)}
-            squareWidth={squareWidth}
+            squareSize={squareSize}
             hasArrow={!visited.has(way.square)}
             onStep={stepByButton}
           />
         ))}
-        <WalkingMouse trail={trail} mazeSize={size} squareWidth={squareWidth} />
+        <WalkingMouse trail={trail} mazeSize={size} squareSize={squareSize} />
         {/* A secret until the Mouse is there. In front of the Mouse, so both can be seen. */}
         {isFound && (
           <View
@@ -187,10 +182,10 @@ export function Maze({
             style={[
               styles.cheese,
               {
-                top: (cheesePlace.row + 1 - cheeseShare) * squareWidth,
-                left: (cheesePlace.column + 1 - cheeseShare) * squareWidth,
-                width: cheeseShare * squareWidth,
-                height: cheeseShare * squareWidth,
+                top: (cheesePlace.row + 1) * squareSize.height - cheeseSize,
+                left: (cheesePlace.column + 1) * squareSize.width - cheeseSize,
+                width: cheeseSize,
+                height: cheeseSize,
               },
             ]}
           >

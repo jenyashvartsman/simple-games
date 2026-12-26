@@ -6,6 +6,7 @@ import { useFocusRing } from '@/shared/components/useFocusRing';
 import { colors } from '@/shared/theme/theme';
 
 import type { Direction } from '../logic/maze.types';
+import { findShortSide, type SquareSize } from './useGardenMazeLayout';
 
 const arrowTurns: Record<Direction, string> = {
   up: '0deg',
@@ -21,7 +22,7 @@ type StepButtonProps = {
   /** Counted from 0. */
   row: number;
   column: number;
-  squareWidth: number;
+  squareSize: SquareSize;
   hasArrow: boolean;
   /** `isByKeyboard` is true when the button was showing its focus ring. */
   onStep: (direction: Direction, isByKeyboard: boolean) => void;
@@ -34,11 +35,12 @@ export function StepButton({
   label,
   row,
   column,
-  squareWidth,
+  squareSize,
   hasArrow,
   onStep,
 }: StepButtonProps) {
   const { isRingVisible, focusRingStyle, focusHandlers } = useFocusRing(true);
+  const arrowSize = findShortSide(squareSize) * 0.56;
 
   return (
     <Pressable
@@ -50,11 +52,10 @@ export function StepButton({
       style={[
         styles.button,
         {
-          top: row * squareWidth,
-          left: column * squareWidth,
-          width: squareWidth,
-          height: squareWidth,
-          borderRadius: squareWidth * 0.22,
+          top: row * squareSize.height,
+          left: column * squareSize.width,
+          ...squareSize,
+          borderRadius: findShortSide(squareSize) * 0.22,
         },
         focusRingStyle,
         // Stays inside the Square, where the path is.
@@ -64,8 +65,8 @@ export function StepButton({
       {hasArrow && (
         <Svg
           aria-hidden
-          width={squareWidth * 0.56}
-          height={squareWidth * 0.56}
+          width={arrowSize}
+          height={arrowSize}
           viewBox="0 0 24 24"
           style={{ transform: [{ rotate: arrowTurns[direction] }] }}
         >

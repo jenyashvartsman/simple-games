@@ -3,14 +3,17 @@ import { useEffect, useEffectEvent, useReducer } from 'react';
 import type { Result } from '../../game.types';
 import { growMaze } from '../logic/growMaze';
 import { isCheeseFound } from '../logic/isCheeseFound';
-import type { Direction } from '../logic/maze.types';
+import type { Direction, MazeSize } from '../logic/maze.types';
 import { findMouse, gardenMazeReducer, startSession } from './gardenMazeReducer';
 
 /** Only says that the level is finished: Garden Maze measures nothing. */
 const finishedResult: Result = 1;
 
-/** One Play Session of Garden Maze, starting with a new Maze. */
-export function useGardenMazeSession(mazeSize: number, onFinish: (result: Result) => void) {
+/**
+ * One Play Session of Garden Maze, starting with a new Maze. A change of size counts from the next
+ * Maze on, so turning the window does not end the one that is being played.
+ */
+export function useGardenMazeSession(mazeSize: MazeSize, onFinish: (result: Result) => void) {
   const [session, dispatch] = useReducer(gardenMazeReducer, mazeSize, (size) =>
     startSession(growMaze(size)),
   );

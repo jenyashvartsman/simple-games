@@ -6,9 +6,6 @@ import { useGameLayout, type MessageSizes } from '@/shared/game-layout/useGameLa
 const findMessageHeight = ({ titleLine, textLine, gap, isTitleOnly }: MessageSizes) =>
   titleLine * 2 + (isTitleOnly ? 0 : gap + textLine * 2);
 
-/** Wider Boards would stretch the Blocks too much. */
-const findMaxWideWidth = (windowHeight: number) => windowHeight * 1.28 - 60;
-
 /** Read from the mockup, which has a Board of every size. */
 function findShapes(boardSize: number, isWide: boolean) {
   const isLarge = boardSize <= 5;
@@ -26,7 +23,7 @@ function findShapes(boardSize: number, isWide: boolean) {
 
 /** Sizes of the Game screen. The Board fills the play area, so its Blocks are not square. */
 export function useBlockSwapLayout(boardSize: number) {
-  const layout = useGameLayout({ findMessageHeight, findMaxWideWidth });
+  const layout = useGameLayout({ findMessageHeight, isStretched: true });
   const { width, height } = layout.area;
   const { padding, borderRadius, gap, cornerRadius, edge } = findShapes(boardSize, layout.isWide);
   const cellWidth = (width - padding * 2) / boardSize;

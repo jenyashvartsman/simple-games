@@ -20,7 +20,8 @@ export function findVisibleMaze(
   mouseSquare: Square,
 ): VisibleMaze {
   if (isCheeseFound(maze, mouseSquare)) {
-    const everySquare = Array.from({ length: maze.size * maze.size }, (_, square) => square);
+    const { columns, rows } = maze.size;
+    const everySquare = Array.from({ length: columns * rows }, (_, square) => square);
     return { passages: maze.passages, untriedWays: [], walls: findWallsAround(maze, everySquare) };
   }
 
