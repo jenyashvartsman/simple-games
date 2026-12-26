@@ -5,9 +5,9 @@ Make `npx expo lint` fail when code crosses the Domain Boundaries in frontend.md
 
 ## Context
 
-- [ ] Read .factory/docs/app.md — always
-- [ ] Read .factory/docs/frontend.md — Domain Boundaries, and Adding a game
-- [ ] Read .factory/docs/architecture.md — Stack Decisions, code style enforcement
+- [x] Read .factory/docs/app.md — always
+- [x] Read .factory/docs/frontend.md — Domain Boundaries, and Adding a game
+- [x] Read .factory/docs/architecture.md — Stack Decisions, code style enforcement
 
 ## Scope
 
@@ -28,17 +28,17 @@ Read the game folder names from `src/games` in the config, so a new game is cove
 
 ## Acceptance Criteria
 
-- [ ] Lint passes on the current code, with no `eslint-disable` added
-- [ ] Lint fails when a game imports another game, both through `@/games/...` and through `../<other-game>/...`
-- [ ] Lint fails when shared code imports a game, or `game.types.ts`
-- [ ] Lint fails when a screen imports a specific game
-- [ ] A type-only import across a boundary fails too
-- [ ] A new folder in `src/games` is covered without changing the config
-- [ ] The files made to try the failures are deleted
-- [ ] No package is added; package.json and package-lock.json are unchanged
-- [ ] Type check passes
-- [ ] Build succeeds
-- [ ] Lint passes
+- [x] Lint passes on the current code, with no `eslint-disable` added
+- [x] Lint fails when a game imports another game, both through `@/games/...` and through `../<other-game>/...`
+- [x] Lint fails when shared code imports a game, or `game.types.ts`
+- [x] Lint fails when a screen imports a specific game
+- [x] A type-only import across a boundary fails too
+- [x] A new folder in `src/games` is covered without changing the config
+- [x] The files made to try the failures are deleted
+- [x] No package is added; package.json and package-lock.json are unchanged
+- [x] Type check passes
+- [x] Build succeeds
+- [x] Lint passes
 
 ## Dependencies
 None.
@@ -51,3 +51,9 @@ None.
 Requested by the developer on 2026-12-25, instead of moving to an Nx monorepo.
 
 Tried while planning, with a temporary config outside the project: the current code passes, and imports from game to game (both path styles), shared to `game.types.ts` and screen to game all fail.
+
+- Lint also stops games from importing `src/screens` and `src/app`, shared code from importing `src/screens` and `src/app`, and screens from importing `gamesDirectory.ts`.
+- Each failure was tried with temporary files, including a new game folder, which was covered without changing the config. The files are deleted.
+- Not checked by lint: that `logic/` has no React, storage or timers, and that screens do not import routes. Neither was in this task's scope.
+
+**Completed 2026-12-25.** No app code changed. The Games Directory, a Game Details screen and a play screen were opened in Chrome only.

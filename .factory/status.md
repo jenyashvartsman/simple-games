@@ -6,12 +6,12 @@
 Current: **EXTRACT**
 
 ## Current Task
-_None in progress. Next: Task 022_
+_None in progress. Next: Task 023_
 
 ## Factory Phase (execution)
 `INIT` → `SCAFFOLD` → `CORE` → `FEATURES` → `POLISH`
 
-Current: **FEATURES**
+Current: **POLISH**
 
 ## Completed Tasks
 
@@ -41,16 +41,16 @@ Current: **FEATURES**
 | 019 | Hanoi Tower: Art and Rules | 2026-12-24 |
 | 020 | Hanoi Tower: Play | 2026-12-24 |
 | 021 | Hanoi Tower: Show Moves | 2026-12-24 |
+| 022 | Keep Games Separate with Lint | 2026-12-25 |
 
 ## Pending Tasks
 
 | Task | Title | Phase |
 |------|-------|-------|
-| 022 | Keep Games Separate with Lint | POLISH |
 | 023 | Share Repeated Panel Parts | POLISH |
 
 ## Blockers
 _None_
 
 ## Last Note
-Task 021 is done: Hanoi Tower shows its moves during play. All seven games are playable, and were checked in Chrome only. The web version is published on the next push to `main`, once Pages is set to "GitHub Actions" in the repository settings. Before a store release, choose the app ids, add a contact, and try the games on a real Android phone and iPhone.
+Task 022 is done: lint fails when games import each other, or when shared code or screens import a game. All seven games are playable, and were checked in Chrome only. The web version is published on the next push to `main`, once Pages is set to "GitHub Actions" in the repository settings. Before a store release, choose the app ids, add a contact, and try the games on a real Android phone and iPhone.

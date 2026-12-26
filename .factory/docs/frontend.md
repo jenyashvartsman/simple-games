@@ -309,6 +309,8 @@ src/
 - `src/shared` imports nothing from `app`, `screens` or `games`.
 - `logic/` has no React, storage or timers. This keeps the rules easy to read and change.
 
+`npx expo lint` checks the boundaries of `src/screens`, `src/games` and `src/shared`, including type-only imports. They are set in `eslint.config.js`, which reads the game folders from `src/games`, so a new game is covered without changing it. What `src/app` and `logic/` may contain is not checked by lint.
+
 ### The Game contract
 Every game provides:
 
