@@ -3,10 +3,10 @@
 ## Current Phase
 `BOOTSTRAP` → `FILL DOCS` → `DISCOVERY` → `SKILLS` → `TASKS` → `EXECUTE` → `EXTRACT`
 
-Current: **EXTRACT**
+Current: **EXECUTE**
 
 ## Current Task
-_None in progress. No tasks are pending_
+Task 027 — Livelier Buttons
 
 ## Factory Phase (execution)
 `INIT` → `SCAFFOLD` → `CORE` → `FEATURES` → `POLISH`
@@ -51,6 +51,7 @@ Current: **POLISH**
 
 | Task | Title | Phase |
 |------|-------|-------|
+| 027 | Livelier Buttons | POLISH |
 
 ## Blockers
 _None_
