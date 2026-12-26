@@ -4,12 +4,11 @@ import {
   StyleSheet,
   View,
   type GestureResponderEvent,
-  type NativeTouchEvent,
   type ViewStyle,
 } from 'react-native';
 import Svg from 'react-native-svg';
 
-import { sheetSize } from '@/shared/art/sheetSize';
+import { findPaperViewBox, findSheetPlace, findSheetPoint, type Paper } from '@/shared/art/paper';
 import { useFocusRing } from '@/shared/components/useFocusRing';
 
 import { connectTheDotsColors } from '../connectTheDotsColors';
@@ -34,8 +33,7 @@ type SheetProps = {
   isFound: boolean;
   /** Shows where the Next Dot is. */
   isGlowing: boolean;
-  width: number;
-  cornerRadius: number;
+  paper: Paper;
   /** The button on the Next Dot. */
   children: ReactNode;
   onTouch: (point: Point) => void;
@@ -43,7 +41,7 @@ type SheetProps = {
   onLiftFinger: () => void;
 };
 
-/** The paper with the Dots on it, where the child taps and draws. */
+/** The paper with the Sheet in the middle of it, where the child taps and draws. */
 export function Sheet({
   ref,
   hiddenPicture,
@@ -51,8 +49,7 @@ export function Sheet({
   finger,
   isFound,
   isGlowing,
-  width,
-  cornerRadius,
+  paper,
   children,
   onTouch,
   onMoveFinger,
@@ -66,15 +63,10 @@ export function Sheet({
   const joinedDots = dots.slice(0, joinedCount);
   const line = finger ? [...joinedDots, [finger.x, finger.y] as const] : joinedDots;
 
-  const findPoint = ({ locationX, locationY }: NativeTouchEvent): Point => ({
-    x: (locationX / width) * sheetSize,
-    y: (locationY / width) * sheetSize,
-  });
-
   const startTouch = ({ nativeEvent }: GestureResponderEvent) => {
     // A palm resting between the Dots must not keep the finger from joining them.
     if (drawingTouch.current?.startedOnDot) return;
-    const point = findPoint(nativeEvent);
+    const point = findSheetPoint(paper, nativeEvent);
     const startedOnDot = isOnDot(dots, point);
     if (drawingTouch.current && !startedOnDot) return;
     drawingTouch.current = { id: String(nativeEvent.identifier), startedOnDot };
@@ -84,7 +76,7 @@ export function Sheet({
     const touch = nativeEvent.touches.find(
       ({ identifier }) => String(identifier) === drawingTouch.current?.id,
     );
-    if (touch) onMoveFinger(findPoint(touch));
+    if (touch) onMoveFinger(findSheetPoint(paper, touch));
   };
   const stopDrawing = () => {
     drawingTouch.current = null;
@@ -116,40 +108,43 @@ export function Sheet({
       // Scrolling must not take over a line.
       onResponderTerminationRequest={() => false}
       style={[
-        styles.sheet,
-        { width, height: width, borderRadius: cornerRadius },
+        styles.paper,
+        { width: paper.width, height: paper.height, borderRadius: paper.cornerRadius },
         Platform.OS === 'web' && (isFound ? webStyles.found : webStyles.playing),
         isFound && focusRingStyle,
       ]}
     >
       <View aria-hidden importantForAccessibility="no-hide-descendants" style={styles.drawing}>
-        {isFound ? (
-          <FoundPicture hiddenPicture={hiddenPicture} />
-        ) : (
-          <>
-            <Svg width={width} height={width} viewBox={`0 0 ${sheetSize} ${sheetSize}`}>
-              {joinedCount > 0 && (
-                <JoinedLine points={line} width={joinedLineWidth} color={lineColor} />
-              )}
-            </Svg>
-            {isGlowing && <Glow nextDot={dots[joinedCount]} sheetWidth={width} />}
-            <NumberedDots
-              dots={dots}
-              joinedCount={joinedCount}
-              wrongDot={wrongDot}
-              lineColor={lineColor}
-              sheetWidth={width}
-            />
-          </>
+        {!isFound && joinedCount > 0 && (
+          <Svg width={paper.width} height={paper.height} viewBox={findPaperViewBox(paper)}>
+            <JoinedLine points={line} width={joinedLineWidth} color={lineColor} />
+          </Svg>
         )}
+        <View style={findSheetPlace(paper)}>
+          {isFound ? (
+            <FoundPicture hiddenPicture={hiddenPicture} />
+          ) : (
+            <>
+              {isGlowing && <Glow nextDot={dots[joinedCount]} sheetWidth={paper.sheetWidth} />}
+              <NumberedDots
+                dots={dots}
+                joinedCount={joinedCount}
+                wrongDot={wrongDot}
+                lineColor={lineColor}
+                sheetWidth={paper.sheetWidth}
+              />
+            </>
+          )}
+        </View>
       </View>
-      {children}
+      <View style={[styles.buttonPlace, findSheetPlace(paper)]}>{children}</View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  sheet: { backgroundColor: connectTheDotsColors.sheet, overflow: 'hidden' },
+  paper: { backgroundColor: connectTheDotsColors.sheet, overflow: 'hidden' },
+  buttonPlace: { pointerEvents: 'none' },
   drawing: { ...StyleSheet.absoluteFill, pointerEvents: 'none' },
 });
 

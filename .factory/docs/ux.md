@@ -71,7 +71,7 @@ The play area fills the screen, and everything else takes as little room as it c
 - The play area stays still when the message or the buttons change, also at the end of a level.
 - Below 700 high on tall windows and 480 on wide ones, texts, buttons and spaces shrink. Everything fits without scrolling from 320×568 and 568×320 up, unless the device uses very large text.
 - Below 600 high on tall windows, a message may leave out its text and keep its title.
-- Block Swap and Garden Maze use this layout. The other games move to it in Tasks 030 to 032; until then their own sections below apply.
+- Block Swap, Garden Maze, Finish the Picture and Connect the Dots use this layout. The other games move to it in Tasks 031 and 032; until then their own sections below apply.
 
 ### Game (Block Swap)
 - Status: "Moves N".
@@ -134,25 +134,26 @@ The Board has a padding of 5 on tall windows and 8 on wide ones. Corners and edg
 
 ### Game (Finish the Picture)
 - Top bar as in Word Mix: Stop, the level name and the count, such as "1/3".
-- The Sheet is a white square with round corners. The left half of the Picture is drawn on it, next to a dashed Middle Line. The Guide is on the right half: a dotted line at Easy, a few dots at Medium, nothing at Hard.
-- Drawing: "Draw the other half", a short instruction such as "Follow the dotted line.", and two buttons, Undo and a wider Done. Both are at 45% until something is drawn. There is no Start over.
+- Uses the Game Layout. White paper fills the play area, with corner radius 30, or 40 on wide windows. The Sheet is a square in the middle of the paper, as large as fits, with no visible edge. The left half of the Picture is drawn on it, next to a dashed Middle Line. The Guide is on the right half: a dotted line at Easy, a few dots at Medium, nothing at Hard.
+- A Line can start on the Sheet, or up to 20 of its 400 beside it. Outside the Sheet, it follows the finger along the edge.
+- Drawing: "Draw the other half", a short instruction such as "Follow the dotted line.", and two buttons, Undo and Done. They are in one row, with Done twice as wide. On wide windows Done is above Undo, except on short ones. Both are at 45% until something is drawn. There is no Start over.
 - Lines are 10 thick on the Sheet's 400, in the color of the Picture. They stay on the right half.
 - With a mouse, the cursor over the Sheet is a pencil that draws from its tip. The mockup has a crosshair, which is hard to see on white.
-- Finished: the whole Picture is colored in under the child's Lines, its face and other Details appear, and there are 1 to 3 Stars with "Nice drawing!", "Great drawing!" or "What a match!". Below is a large "Next picture" button and a smaller "Draw it again".
+- Finished: the whole Picture is colored in under the child's Lines, its face and other Details appear, and there are 1 to 3 Stars, 56 wide or 76 on wide windows, above "Nice drawing!", "Great drawing!" or "What a match!". Below is a large "Next picture" button and a smaller "Draw it again".
 - After the third Picture they are "Next: Medium", or "All games" after Hard, and "Play again". The mockup keeps "Draw it again" there.
-- The Sheet uses the board width below, with corner radius 30, or 44 on wide windows at least 700 tall. Everything fits without scrolling from 320×568 and 568×320 up. On short screens the Sheet and the texts shrink, and in phone landscape the Sheet is on the left and the rest on the right.
+- On short screens the Stars shrink too, down to 28.
 - Stopping before the third Picture saves nothing. Drawings are never saved.
 
 ### Game (Connect the Dots)
 - Top bar as in Word Mix: Stop, the level name and the count, such as "1/3".
-- The Sheet is a white square with round corners. The Dots are on it, each with its Number.
-- Playing: "Start at 1", then "Find number 2" and so on, with "Tap the dots in order, or draw through them." At Medium and Hard there is a Hint button. There is no Start over.
+- Uses the Game Layout. The paper and the Sheet are as in Finish the Picture. The Dots are on the Sheet, each with its Number.
+- Playing: "Start at 1", then "Find number 2" and so on, with "Tap the dots in order, or draw through them." At Medium and Hard there is a Hint button, 56 high, or 72 and as wide as the panel on wide windows. There is no Start over.
 - Joined Dots and the line between them have the color of the Hidden Picture, and their Numbers fade. While the child draws, the line follows the finger from the last Dot.
 - The Next Dot has a yellow glow behind it: always at Easy, after a Hint at Medium and Hard.
 - Wrong Dot: "That was 7. Look for 5.", and the wrong Number is red.
 - Found: the picture is colored in, with "It's a duck!", a large "Next picture" button and a smaller "Do it again".
 - After the third Hidden Picture they are "Next: Medium", or "All games" after Hard, and "Play again". The mockup keeps "Do it again" there.
-- The Sheet has the size and corners it has in Finish the Picture. Everything fits without scrolling from 320×568 and 568×320 up. On short screens the Sheet, its Numbers and the texts shrink, and in phone landscape the Sheet is on the left and the rest on the right.
+- Below 600 high on tall windows, "Tap the dots in order, or draw through them." is left out. "That was 7. Look for 5." always shows.
 - On the Sheet's 400: Dots are 12 wide, the line 7 thick, Numbers 16 high and the glow 36 wide.
 - Stopping before the third Hidden Picture saves nothing.
 

@@ -1,18 +1,18 @@
 import { useEffect, useRef, type ComponentRef } from 'react';
-import { AccessibilityInfo, Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { AccessibilityInfo, Platform, View } from 'react-native';
 
-import { GameTopBar } from '@/shared/components/GameTopBar';
 import { isUsingKeyboard } from '@/shared/components/isUsingKeyboard';
-import { useGameMotion } from '@/shared/motion/useGameMotion';
+import { EndButtons } from '@/shared/game-layout/EndButtons';
+import { GameLayout } from '@/shared/game-layout/GameLayout';
+import { GameMessage } from '@/shared/game-layout/GameMessage';
 
 import type { PlayProps } from '../../game.types';
 import { connectTheDotsColors } from '../connectTheDotsColors';
 import { findDotsLevel } from '../connectTheDotsLevels';
 import { connectTheDotsText } from '../connectTheDotsText';
 import { useConnectTheDotsSession } from '../state/useConnectTheDotsSession';
-import { FoundPanel } from './FoundPanel';
+import { HintButton } from './HintButton';
 import { NextDotButton } from './NextDotButton';
-import { PlayingPanel } from './PlayingPanel';
 import { Sheet } from './Sheet';
 import { useConnectTheDotsLayout } from './useConnectTheDotsLayout';
 
@@ -31,11 +31,8 @@ export function ConnectTheDotsPlay({
   const { joinedCount, wrongDot, isHinted } = joined;
   const { dots } = hiddenPicture;
   const nextNumber = joinedCount + 1;
-  const screen = useConnectTheDotsLayout();
-  const { isSideBySide } = screen;
-  const { enter } = useGameMotion();
+  const { layout, paper } = useConnectTheDotsLayout();
 
-  const scrollArea = useRef<ComponentRef<typeof ScrollView>>(null);
   const sheet = useRef<ComponentRef<typeof View>>(null);
   const nextDotButton = useRef<ComponentRef<typeof View>>(null);
   const shouldMoveFocus = useRef(false);
@@ -53,13 +50,6 @@ export function ConnectTheDotsPlay({
     AccessibilityInfo.announceForAccessibilityWithOptions(news, { queue: true });
   }, [news]);
 
-  // Everything fits, unless the device uses very large text. Then bring the result into view.
-  useEffect(() => {
-    const animated = enter > 0;
-    if (isFound) scrollArea.current?.scrollToEnd({ animated });
-    else scrollArea.current?.scrollTo({ y: 0, animated });
-  }, [isFound, enter]);
-
   // The button just used is gone, so keyboard focus moves to the found picture, just before the
   // Next button, or to the first Dot of a new one.
   useEffect(() => {
@@ -72,89 +62,70 @@ export function ConnectTheDotsPlay({
     move();
   };
 
+  const findNextButton = () => {
+    if (!isFinished)
+      return { nextLabel: found.nextPicture, onNext: keepingFocus(session.nextPicture) };
+    if (!nextLevel) return { nextLabel: found.allGames, onNext: onAllGames };
+    return { nextLabel: found.nextLevel(nextLevel.name), onNext: onNextLevel };
+  };
+  // The shortest phones have room for one line: which Dot was wrong, but not how to join them.
+  const isMessageShown = !layout.message.isTitleOnly || wrongDot !== null;
+
   return (
-    <View style={styles.playArea}>
-      <View style={screen.topBarPadding}>
-        <GameTopBar
-          status={level.name}
-          isPlain
-          count={{
-            text: text.pictureCount(pictureNumber, pictureCount),
-            label: text.pictureCountLabel(pictureNumber, pictureCount),
-          }}
-          onStop={onStop}
-        />
-      </View>
-      <ScrollView
-        ref={scrollArea}
-        alwaysBounceVertical={false}
-        scrollEnabled={finger === null}
-        contentContainerStyle={[
-          styles.content,
-          screen.contentPadding,
-          isSideBySide
-            ? [styles.contentSideBySide, { columnGap: screen.columnGap }]
-            : { gap: screen.spaceBelowSheet },
-        ]}
+    <GameLayout
+      layout={layout}
+      backgroundColor={connectTheDotsColors.background}
+      topBar={{
+        status: level.name,
+        count: {
+          text: text.pictureCount(pictureNumber, pictureCount),
+          label: text.pictureCountLabel(pictureNumber, pictureCount),
+        },
+        onStop,
+      }}
+      isTouched={finger !== null}
+      message={
+        isFound ? (
+          <GameMessage layout={layout} title={cheer} isCheer />
+        ) : (
+          <GameMessage layout={layout} title={title} text={isMessageShown ? message : undefined} />
+        )
+      }
+      buttons={
+        isFound ? (
+          <EndButtons
+            layout={layout}
+            {...findNextButton()}
+            againLabel={isFinished ? found.playAgain : found.doAgain}
+            onAgain={keepingFocus(isFinished ? session.playAgain : session.doAgain)}
+          />
+        ) : (
+          !alwaysGlows && <HintButton layout={layout} onHint={session.giveHint} />
+        )
+      }
+    >
+      <Sheet
+        ref={sheet}
+        hiddenPicture={hiddenPicture}
+        joined={joined}
+        finger={finger}
+        isFound={isFound}
+        isGlowing={alwaysGlows || isHinted}
+        paper={paper}
+        onTouch={session.touchSheet}
+        onMoveFinger={session.moveFinger}
+        onLiftFinger={session.liftFinger}
       >
-        <Sheet
-          ref={sheet}
-          hiddenPicture={hiddenPicture}
-          joined={joined}
-          finger={finger}
-          isFound={isFound}
-          isGlowing={alwaysGlows || isHinted}
-          {...screen.sheet}
-          onTouch={session.touchSheet}
-          onMoveFinger={session.moveFinger}
-          onLiftFinger={session.liftFinger}
-        >
-          {!isFound && (
-            <NextDotButton
-              ref={nextDotButton}
-              nextDot={dots[joinedCount]}
-              label={text.nextDot(nextNumber, dots.length)}
-              sheetWidth={screen.sheet.width}
-              onJoin={keepingFocus(session.joinNextDot)}
-            />
-          )}
-        </Sheet>
-        <View
-          accessibilityLiveRegion="polite"
-          style={[styles.panel, isSideBySide ? styles.panelBeside : styles.panelBelow]}
-        >
-          {isFound ? (
-            <FoundPanel
-              cheer={cheer}
-              isFinished={isFinished}
-              nextLevel={nextLevel}
-              screen={screen}
-              onNextPicture={keepingFocus(session.nextPicture)}
-              onDoAgain={keepingFocus(session.doAgain)}
-              onNextLevel={onNextLevel}
-              onAllGames={onAllGames}
-              onPlayAgain={keepingFocus(session.playAgain)}
-            />
-          ) : (
-            <PlayingPanel
-              title={title}
-              message={message}
-              screen={screen}
-              onHint={alwaysGlows ? undefined : session.giveHint}
-            />
-          )}
-        </View>
-      </ScrollView>
-    </View>
+        {!isFound && (
+          <NextDotButton
+            ref={nextDotButton}
+            nextDot={dots[joinedCount]}
+            label={text.nextDot(nextNumber, dots.length)}
+            sheetWidth={paper.sheetWidth}
+            onJoin={keepingFocus(session.joinNextDot)}
+          />
+        )}
+      </Sheet>
+    </GameLayout>
   );
 }
-
-const styles = StyleSheet.create({
-  playArea: { flex: 1, backgroundColor: connectTheDotsColors.background },
-  content: { flexGrow: 1, alignItems: 'center' },
-  contentSideBySide: { flexDirection: 'row', justifyContent: 'center' },
-  panel: { justifyContent: 'center' },
-  panelBelow: { flexGrow: 1, alignSelf: 'stretch' },
-  // With the widest Sheet and gap, this fills the 1100 the Game screen may use.
-  panelBeside: { flexShrink: 1, flexGrow: 1, flexBasis: 0, maxWidth: 480 },
-});

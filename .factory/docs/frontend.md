@@ -193,9 +193,8 @@ src/
 │   │       ├── Outlines.tsx
 │   │       ├── DottedOutlines.tsx
 │   │       ├── GuideDots.tsx
-│   │       ├── useFinishThePictureLayout.ts ← Sheet size and spacing for the window
-│   │       ├── PlayingPanel.tsx          ← title, instruction, Undo, Done
-│   │       ├── FinishedPanel.tsx         ← Stars, Next, Draw it again or Play again
+│   │       ├── useFinishThePictureLayout.ts ← sizes of the paper and the Stars for the window
+│   │       ├── DrawingButtons.tsx        ← Undo and Done
 │   │       ├── StarRow.tsx
 │   │       ├── FinishThePicturePicture.tsx ← picture for the card and details
 │   │       └── FinishThePictureHowToPlay.tsx
@@ -227,9 +226,8 @@ src/
 │   │       ├── Glow.tsx                  ← behind the Next Dot
 │   │       ├── NextDotButton.tsx         ← joins the Next Dot by keyboard or screen reader
 │   │       ├── FoundPicture.tsx          ← colored in, and how it appears
-│   │       ├── useConnectTheDotsLayout.ts ← Sheet size and spacing for the window
-│   │       ├── PlayingPanel.tsx          ← title, message, Hint
-│   │       ├── FoundPanel.tsx            ← result, Next, Do it again or Play again
+│   │       ├── useConnectTheDotsLayout.ts ← size of the paper for the window
+│   │       ├── HintButton.tsx
 │   │       ├── ConnectTheDotsPicture.tsx ← picture for the card and details
 │   │       ├── pictureDigits.ts          ← the Numbers in that picture, as shapes
 │   │       └── ConnectTheDotsHowToPlay.tsx
@@ -266,6 +264,7 @@ src/
 │           └── HanoiTowerHowToPlay.tsx
 └── shared/                               ← not specific to any game
     ├── art/                              ← shapes only, for use inside an Svg
+    │   ├── paper.ts                      ← the paper that fills the play area, and the Sheet on it
     │   ├── sheetSize.ts                  ← the 400 by 400 that pictures are measured on
     │   ├── Mirrored.tsx                  ← shows left half shapes on the right half
     │   ├── Eye.tsx

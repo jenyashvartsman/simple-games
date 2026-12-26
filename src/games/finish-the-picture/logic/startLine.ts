@@ -3,7 +3,7 @@ import { sheetSize } from '@/shared/art/sheetSize';
 import type { Line, Point } from './drawing.types';
 import { middleX } from './sheet';
 
-/** How far left of the Middle Line a Line can start. */
+/** How far left of the Middle Line, or outside the Sheet, a Line can start. */
 const startMargin = 20;
 /** Keeps a Line from being cut off at the edge of the Sheet. */
 const edgeMargin = 4;
@@ -19,8 +19,12 @@ export function keepOnMissingHalf({ x, y }: Point): Point {
   };
 }
 
-/** False on the left half, which is already drawn. */
-export const canStartLine = ({ x }: Point) => x >= middleX - startMargin;
+/** False on the left half, which is already drawn, and on the paper around the Sheet. */
+export const canStartLine = ({ x, y }: Point) =>
+  x >= middleX - startMargin &&
+  x <= sheetSize + startMargin &&
+  y >= -startMargin &&
+  y <= sheetSize + startMargin;
 
 /** A new Line, or null where none can start. */
 export function startLine(point: Point): Line | null {

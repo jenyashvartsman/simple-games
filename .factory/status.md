@@ -6,7 +6,7 @@
 Current: **EXECUTE**
 
 ## Current Task
-Task 030 — Finish the Picture and Connect the Dots: Bigger Sheet
+Task 031 — Hanoi Tower: Bigger Stand
 
 ## Factory Phase (execution)
 `INIT` → `SCAFFOLD` → `CORE` → `FEATURES` → `POLISH`
@@ -49,12 +49,12 @@ Current: **POLISH**
 | 027 | Livelier Buttons | 2026-12-25 |
 | 028 | Full-Screen Game Layout, and Block Swap | 2026-12-25 |
 | 029 | Garden Maze: Bigger Maze | 2026-12-25 |
+| 030 | Finish the Picture and Connect the Dots: Bigger Sheet | 2026-12-25 |
 
 ## Pending Tasks
 
 | Task | Title | Phase |
 |------|-------|-------|
-| 030 | Finish the Picture and Connect the Dots: Bigger Sheet | POLISH |
 | 031 | Hanoi Tower: Bigger Stand | POLISH |
 | 032 | Word Mix and Make the Number: Bigger Tiles | POLISH |
 
@@ -62,4 +62,4 @@ Current: **POLISH**
 _None_
 
 ## Last Note
-Task 029 is done: Garden Maze fills the screen, with mazes shaped for the window. Five games still have the old layout, until Tasks 030 to 032.
+Task 030 is done: the two drawing games fill the screen. Three games still have the old layout, until Tasks 031 and 032.

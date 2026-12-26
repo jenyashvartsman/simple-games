@@ -4,11 +4,11 @@ import {
   StyleSheet,
   View,
   type GestureResponderEvent,
-  type NativeTouchEvent,
   type ViewStyle,
 } from 'react-native';
 import Svg from 'react-native-svg';
 
+import { findSheetPlace, findSheetPoint, type Paper } from '@/shared/art/paper';
 import { sheetSize } from '@/shared/art/sheetSize';
 import { useFocusRing } from '@/shared/components/useFocusRing';
 
@@ -31,22 +31,20 @@ type SheetProps = {
   lines: readonly Line[];
   /** Colors in the whole Picture, and stops drawing. */
   isPictureFinished: boolean;
-  width: number;
-  cornerRadius: number;
+  paper: Paper;
   onStartLine: (point: Point) => void;
   onExtendLine: (point: Point) => void;
   onEndLine: () => void;
 };
 
-/** The paper with the Picture on it, where the child draws. */
+/** The paper with the Sheet in the middle of it, where the child draws. */
 export function Sheet({
   ref,
   picture,
   guide,
   lines,
   isPictureFinished,
-  width,
-  cornerRadius,
+  paper,
   onStartLine,
   onExtendLine,
   onEndLine,
@@ -60,14 +58,9 @@ export function Sheet({
   const pictureName = finishThePictureText.pictures[picture.id];
   const { shapes, lineColor, startDetails, sideDetails, middleDetails } = picture;
 
-  const findPoint = ({ locationX, locationY }: NativeTouchEvent): Point => ({
-    x: (locationX / width) * sheetSize,
-    y: (locationY / width) * sheetSize,
-  });
-
   const startDrawing = ({ nativeEvent }: GestureResponderEvent) => {
     if (drawingTouch.current !== null) return;
-    const point = findPoint(nativeEvent);
+    const point = findSheetPoint(paper, nativeEvent);
     // A palm on the left half must not keep the finger from drawing.
     if (!canStartLine(point)) return;
     drawingTouch.current = String(nativeEvent.identifier);
@@ -77,7 +70,7 @@ export function Sheet({
     const touch = nativeEvent.touches.find(
       ({ identifier }) => String(identifier) === drawingTouch.current,
     );
-    if (touch) onExtendLine(findPoint(touch));
+    if (touch) onExtendLine(findSheetPoint(paper, touch));
   };
   const stopDrawing = () => {
     drawingTouch.current = null;
@@ -104,38 +97,34 @@ export function Sheet({
       // Scrolling must not take over a Line.
       onResponderTerminationRequest={() => false}
       style={[
-        styles.sheet,
-        { width, height: width, borderRadius: cornerRadius },
+        styles.paper,
+        { width: paper.width, height: paper.height, borderRadius: paper.cornerRadius },
         Platform.OS === 'web' && (isPictureFinished ? webStyles.finished : webStyles.drawing),
         focusRingStyle,
       ]}
     >
-      <Svg
-        aria-hidden
-        width={width}
-        height={width}
-        viewBox={`0 0 ${sheetSize} ${sheetSize}`}
-        style={styles.drawing}
-      >
-        {isPictureFinished ? (
-          <WholePicture shapes={shapes} lineColor={lineColor} />
-        ) : (
-          <HalfPicture picture={picture} guide={guide} />
+      <View style={[styles.drawing, findSheetPlace(paper)]}>
+        <Svg aria-hidden width="100%" height="100%" viewBox={`0 0 ${sheetSize} ${sheetSize}`}>
+          {isPictureFinished ? (
+            <WholePicture shapes={shapes} lineColor={lineColor} />
+          ) : (
+            <HalfPicture picture={picture} guide={guide} />
+          )}
+          {lines.map((line, index) => (
+            <DrawnLine key={index} line={line} color={lineColor} />
+          ))}
+          {isPictureFinished && startDetails}
+        </Svg>
+        {isPictureFinished && (
+          <FinishedDetails sideDetails={sideDetails} middleDetails={middleDetails} />
         )}
-        {lines.map((line, index) => (
-          <DrawnLine key={index} line={line} color={lineColor} />
-        ))}
-        {isPictureFinished && startDetails}
-      </Svg>
-      {isPictureFinished && (
-        <FinishedDetails sideDetails={sideDetails} middleDetails={middleDetails} />
-      )}
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  sheet: { backgroundColor: finishThePictureColors.sheet, overflow: 'hidden' },
+  paper: { backgroundColor: finishThePictureColors.sheet, overflow: 'hidden' },
   drawing: { pointerEvents: 'none' },
 });
 

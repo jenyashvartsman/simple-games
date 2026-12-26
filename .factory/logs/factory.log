@@ -35,3 +35,4 @@
 [2026-12-25] TASK-027 | STATUS: done | Buttons, cards and tiles shrink softly while pressed, lift under the mouse and fade between colors; the docs require this for every new button
 [2026-12-25] TASK-028 | STATUS: done | Shared full-screen game layout that depends on the shape of the window; Block Swap uses it, with blocks that fill the screen and faces that keep their shape
 [2026-12-25] TASK-029 | STATUS: done | Garden Maze fills the screen; mazes have more rows on tall windows and more columns on wide ones, and keep their shape when the window turns
+[2026-12-25] TASK-030 | STATUS: done | Finish the Picture and Connect the Dots fill the screen with a larger sheet of paper

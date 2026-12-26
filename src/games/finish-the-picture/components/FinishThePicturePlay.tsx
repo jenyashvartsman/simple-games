@@ -1,18 +1,19 @@
 import { useEffect, useRef, type ComponentRef } from 'react';
-import { AccessibilityInfo, Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { AccessibilityInfo, Platform, View } from 'react-native';
 
-import { GameTopBar } from '@/shared/components/GameTopBar';
 import { isUsingKeyboard } from '@/shared/components/isUsingKeyboard';
-import { useGameMotion } from '@/shared/motion/useGameMotion';
+import { EndButtons } from '@/shared/game-layout/EndButtons';
+import { GameLayout } from '@/shared/game-layout/GameLayout';
+import { GameMessage } from '@/shared/game-layout/GameMessage';
 
 import type { PlayProps } from '../../game.types';
 import { finishThePictureColors } from '../finishThePictureColors';
 import { findPictureLevel } from '../finishThePictureLevels';
 import { finishThePictureText } from '../finishThePictureText';
 import { useFinishThePictureSession } from '../state/useFinishThePictureSession';
-import { FinishedPanel } from './FinishedPanel';
-import { PlayingPanel } from './PlayingPanel';
+import { DrawingButtons } from './DrawingButtons';
 import { Sheet } from './Sheet';
+import { StarRow } from './StarRow';
 import { useFinishThePictureLayout } from './useFinishThePictureLayout';
 
 /** In ms. A second tap on Done this soon would land on the button that takes its place. */
@@ -30,11 +31,8 @@ export function FinishThePicturePlay({
   const session = useFinishThePictureSession(pictures, onFinish);
   const { picture, pictureNumber, pictureCount, lines, isDrawing, stars, isFinished } = session;
   const isPictureFinished = stars !== null;
-  const screen = useFinishThePictureLayout();
-  const { isSideBySide } = screen;
-  const { enter } = useGameMotion();
+  const { layout, paper, starSize } = useFinishThePictureLayout();
 
-  const scrollArea = useRef<ComponentRef<typeof ScrollView>>(null);
   const sheet = useRef<ComponentRef<typeof View>>(null);
   const shouldFocusSheet = useRef(false);
   const doneAt = useRef(0);
@@ -47,13 +45,6 @@ export function FinishThePicturePlay({
     if (Platform.OS !== 'ios' || !news) return;
     AccessibilityInfo.announceForAccessibilityWithOptions(news, { queue: true });
   }, [news]);
-
-  // Everything fits, unless the device uses very large text. Then bring the result into view.
-  useEffect(() => {
-    const animated = enter > 0;
-    if (isPictureFinished) scrollArea.current?.scrollToEnd({ animated });
-    else scrollArea.current?.scrollTo({ y: 0, animated });
-  }, [isPictureFinished, enter]);
 
   // The button just used is gone, so keyboard focus moves to the Sheet, just before the new ones.
   useEffect(() => {
@@ -72,79 +63,65 @@ export function FinishThePicturePlay({
     move();
   };
 
+  const findNextButton = () => {
+    if (!isFinished) return { nextLabel: finished.nextPicture, onNext: session.nextPicture };
+    if (!nextLevel) return { nextLabel: finished.allGames, onNext: onAllGames };
+    return { nextLabel: finished.nextLevel(nextLevel.name), onNext: onNextLevel };
+  };
+  const { nextLabel, onNext } = findNextButton();
+
   return (
-    <View style={styles.playArea}>
-      <View style={screen.topBarPadding}>
-        <GameTopBar
-          status={level.name}
-          isPlain
-          count={{
-            text: text.pictureCount(pictureNumber, pictureCount),
-            label: text.pictureCountLabel(pictureNumber, pictureCount),
-          }}
-          onStop={onStop}
-        />
-      </View>
-      <ScrollView
-        ref={scrollArea}
-        alwaysBounceVertical={false}
-        scrollEnabled={!isDrawing}
-        contentContainerStyle={[
-          styles.content,
-          screen.contentPadding,
-          isSideBySide
-            ? [styles.contentSideBySide, { columnGap: screen.columnGap }]
-            : { gap: screen.spaceBelowSheet },
-        ]}
-      >
-        <Sheet
-          ref={sheet}
-          picture={picture}
-          guide={guide}
-          lines={lines}
-          isPictureFinished={isPictureFinished}
-          {...screen.sheet}
-          onStartLine={session.startLine}
-          onExtendLine={session.extendLine}
-          onEndLine={session.endLine}
-        />
-        <View
-          accessibilityLiveRegion="polite"
-          style={[styles.panel, isSideBySide ? styles.panelBeside : styles.panelBelow]}
-        >
-          {stars === null ? (
-            <PlayingPanel
-              whatToDraw={whatToDraw}
-              hasLines={lines.length > 0}
-              screen={screen}
-              onUndo={session.undoLine}
-              onDone={finishPicture}
-            />
-          ) : (
-            <FinishedPanel
-              stars={stars}
-              isFinished={isFinished}
-              nextLevel={nextLevel}
-              screen={screen}
-              onNextPicture={unlessDoubleTap(session.nextPicture)}
-              onDrawAgain={unlessDoubleTap(session.drawAgain)}
-              onNextLevel={unlessDoubleTap(onNextLevel)}
-              onAllGames={unlessDoubleTap(onAllGames)}
-              onPlayAgain={unlessDoubleTap(session.playAgain)}
-            />
-          )}
-        </View>
-      </ScrollView>
-    </View>
+    <GameLayout
+      layout={layout}
+      backgroundColor={finishThePictureColors.background}
+      topBar={{
+        status: level.name,
+        count: {
+          text: text.pictureCount(pictureNumber, pictureCount),
+          label: text.pictureCountLabel(pictureNumber, pictureCount),
+        },
+        onStop,
+      }}
+      isTouched={isDrawing}
+      message={
+        stars === null ? (
+          <GameMessage layout={layout} title={text.title} text={whatToDraw} />
+        ) : (
+          <GameMessage layout={layout} title={finished.cheer(stars)} isCheer>
+            <StarRow stars={stars} starSize={starSize} />
+          </GameMessage>
+        )
+      }
+      buttons={
+        isPictureFinished ? (
+          <EndButtons
+            layout={layout}
+            nextLabel={nextLabel}
+            onNext={unlessDoubleTap(onNext)}
+            againLabel={isFinished ? finished.playAgain : finished.drawAgain}
+            onAgain={unlessDoubleTap(isFinished ? session.playAgain : session.drawAgain)}
+          />
+        ) : (
+          <DrawingButtons
+            layout={layout}
+            hasLines={lines.length > 0}
+            onUndo={session.undoLine}
+            onDone={finishPicture}
+          />
+        )
+      }
+    >
+      <Sheet
+        ref={sheet}
+        picture={picture}
+        guide={guide}
+        lines={lines}
+        isPictureFinished={isPictureFinished}
+        paper={paper}
+        onStartLine={session.startLine}
+        onExtendLine={session.extendLine}
+        onEndLine={session.endLine}
+      />
+    </GameLayout>
   );
 }
-
-const styles = StyleSheet.create({
-  playArea: { flex: 1, backgroundColor: finishThePictureColors.background },
-  content: { flexGrow: 1, alignItems: 'center' },
-  contentSideBySide: { flexDirection: 'row', justifyContent: 'center' },
-  panel: { justifyContent: 'center' },
-  panelBelow: { flexGrow: 1, alignSelf: 'stretch' },
-  // With the widest Sheet and gap, this fills the 1100 the Game screen may use.
-  panelBeside: { flexShrink: 1, flexGrow: 1, flexBasis: 0, maxWidth: 480 },
-});
