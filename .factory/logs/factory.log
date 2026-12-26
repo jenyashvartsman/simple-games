@@ -30,3 +30,4 @@
 [2026-12-25] TASK-022 | STATUS: done | Lint fails when a game imports another game, or when shared code or a screen imports a game; new games are covered automatically
 [2026-12-25] TASK-023 | STATUS: done | How-to-play text, Play again button and Hint / Start over button moved into shared parts, with no change in how any game looks or works
 [2026-12-25] TASK-024 | STATUS: done | Block Swap blocks can be dragged onto a touching one to swap them; tapping still works, and dragging is shared for the next games
+[2026-12-25] TASK-025 | STATUS: done | Word Mix letters can be dragged into any place, between places and out again; tapping still works

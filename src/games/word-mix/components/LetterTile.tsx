@@ -1,11 +1,12 @@
 import type { ComponentRef, Ref } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View, type GestureResponderEvent } from 'react-native';
 
-import { Heading } from '@/shared/components/AppText';
 import { useFocusRing } from '@/shared/components/useFocusRing';
+import { grabCursor } from '@/shared/drag/dragCursor';
+import { colors } from '@/shared/theme/theme';
 
 import type { Letter } from '../logic/word.types';
-import { wordMixColors } from '../wordMixColors';
+import { LetterFace } from './LetterFace';
 import type { TileLayout } from './useWordMixLayout';
 
 type LetterTileProps = TileLayout & {
@@ -14,7 +15,13 @@ type LetterTileProps = TileLayout & {
   /** Read by screen readers, such as "Take back F". */
   label: string;
   isSolved?: boolean;
+  /** Faded, because the finger drags it. */
+  isDragged?: boolean;
+  /** Whether a dragged Letter would take its Place. */
+  isTarget?: boolean;
   onPress: () => void;
+  /** A finger touched it, and may start to drag. */
+  onGrab?: (event: GestureResponderEvent) => boolean;
 };
 
 /** One Letter. Half of the gap on each side can be tapped too. */
@@ -23,36 +30,32 @@ export function LetterTile({
   letter,
   label,
   isSolved = false,
+  isDragged = false,
+  isTarget = false,
   tileWidth,
   tileGap,
   letterSize,
   onPress,
+  onGrab,
 }: LetterTileProps) {
   const { isRingVisible, focusRingStyle, focusHandlers } = useFocusRing(true);
-  const edge = tileWidth * 0.09;
   const borderRadius = tileWidth * 0.22;
 
   const tile = (
-    <View style={[{ width: tileWidth, height: tileWidth, borderRadius }, focusRingStyle]}>
-      <View style={[styles.edge, isSolved && styles.edgeSolved, { borderRadius }]}>
-        <View
-          style={[
-            styles.face,
-            isSolved && styles.faceSolved,
-            { top: -edge, bottom: edge, borderRadius },
-          ]}
-        />
-        <Heading
-          accessibilityRole="none"
-          allowFontScaling={false}
-          style={[
-            styles.letter,
-            { fontSize: letterSize, lineHeight: letterSize, paddingTop: tileWidth * 0.06 },
-          ]}
-        >
-          {letter}
-        </Heading>
-      </View>
+    <View
+      style={[
+        { width: tileWidth, height: tileWidth, borderRadius },
+        focusRingStyle,
+        isTarget && styles.target,
+        isDragged && styles.ghost,
+      ]}
+    >
+      <LetterFace
+        letter={letter}
+        tileWidth={tileWidth}
+        letterSize={letterSize}
+        isSolved={isSolved}
+      />
     </View>
   );
   const cellStyle = { paddingHorizontal: tileGap / 2 };
@@ -71,8 +74,14 @@ export function LetterTile({
       accessibilityRole="button"
       accessibilityLabel={label}
       onPress={onPress}
+      onStartShouldSetResponderCapture={onGrab}
       {...focusHandlers}
-      style={[styles.button, cellStyle, isRingVisible && styles.buttonInFront]}
+      style={[
+        styles.button,
+        cellStyle,
+        (isRingVisible || isTarget) && styles.buttonInFront,
+        grabCursor,
+      ]}
     >
       {tile}
     </Pressable>
@@ -84,15 +93,11 @@ const styles = StyleSheet.create({
   button: { outlineStyle: 'solid', outlineWidth: 0 },
   // The ring is wider than the gap, so it must not go behind the next tile.
   buttonInFront: { zIndex: 1 },
-  edge: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    overflow: 'hidden',
-    backgroundColor: wordMixColors.letterTileEdge,
+  ghost: { opacity: 0.35 },
+  target: {
+    outlineStyle: 'solid',
+    outlineWidth: 5,
+    outlineOffset: 0,
+    outlineColor: colors.primary,
   },
-  edgeSolved: { backgroundColor: wordMixColors.solvedTileEdge },
-  face: { position: 'absolute', left: 0, right: 0, backgroundColor: wordMixColors.letterTile },
-  faceSolved: { backgroundColor: wordMixColors.solvedTile },
-  letter: { userSelect: 'none' },
 });

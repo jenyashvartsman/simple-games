@@ -59,7 +59,9 @@ Today these families use free games that come with ads, subscriptions, purchases
 - Each level has a **Word List** of 100 Words, stored in the app. They are in American spelling and are words a child knows: no names, brands, or rude, scary or violent words. No Word's Letters also spell another common word, so a correct answer is never called wrong.
 - A Play Session is 5 different Words, picked at random from the level's Word List.
 - The Letters of a Word are shown in a random order, the **Mix**. It never starts as the finished Word.
-- The Word has one **Place** per Letter. Tapping a Letter in the Mix puts it in the first empty Place. Tapping a Letter in a Place takes it back.
+- The Word has one **Place** per Letter. The child can drag a Letter into any Place, from one Place to another, or out again. Near a Place is good enough.
+- Dropping a Letter from the Mix on a full Place sends the Letter there back to the Mix. Dragging between two full Places makes the Letters change places.
+- Tapping works too: a Letter in the Mix goes to the first empty Place, and a Letter in a Place goes back.
 - The Word is **solved** when every Place has the right Letter. Two of the same Letter, as in PANDA, can be used in either order.
 - When all Places are full but the Word is wrong, the child is told so and can take Letters back. There is no penalty.
 - A **Hint** keeps the Letters that are right from the start of the Word, sends the others back, and puts in the next right Letter. Hints are unlimited and free.

@@ -10,7 +10,7 @@ export const wordMixText = {
     wordLength: (letters: number) => `${letters} letters`,
   },
   howToPlay:
-    'The letters of a word got mixed up! Tap them in the right order to put the word back together.',
+    'The letters of a word got mixed up! Drag or tap them into the right order to put the word back together.',
   play: {
     wordCount: (wordNumber: number, words: number) => `${wordNumber}/${words}`,
     wordCountLabel: (wordNumber: number, words: number) => `Word ${wordNumber} of ${words}`,
@@ -19,8 +19,8 @@ export const wordMixText = {
     mix: 'Mixed-up letters',
     letter: (letter: string) => `Letter ${letter}`,
     takeBack: (letter: string) => `Take back ${letter}`,
-    tapInOrder: 'Tap the letters in order.',
-    notQuite: 'Not quite! Tap a letter to take it back.',
+    putInOrder: 'Drag or tap the letters into order.',
+    notQuite: 'Not quite! Move or tap a letter.',
     hint: 'Hint',
   },
   solved: {

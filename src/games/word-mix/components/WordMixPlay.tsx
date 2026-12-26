@@ -1,7 +1,12 @@
-import { useEffect, useRef, type ComponentRef } from 'react';
+import { useEffect, useRef, useState, type ComponentRef } from 'react';
 import { AccessibilityInfo, Platform, ScrollView, StyleSheet, View } from 'react-native';
 
 import { GameTopBar } from '@/shared/components/GameTopBar';
+import { DraggedItem } from '@/shared/drag/DraggedItem';
+import { grabbingCursor } from '@/shared/drag/dragCursor';
+import { findCenter } from '@/shared/drag/findCenter';
+import { findClosest, type ScreenPoint } from '@/shared/drag/findClosest';
+import { useDrag } from '@/shared/drag/useDrag';
 import { useGameMotion } from '@/shared/motion/useGameMotion';
 
 import type { PlayProps } from '../../game.types';
@@ -9,6 +14,7 @@ import { useWordMixSession } from '../state/useWordMixSession';
 import { wordMixColors } from '../wordMixColors';
 import { findWordList } from '../wordMixLevels';
 import { wordMixText } from '../wordMixText';
+import { LetterFace } from './LetterFace';
 import { LetterMix } from './LetterMix';
 import { PlayingPanel } from './PlayingPanel';
 import { SolvedPanel } from './SolvedPanel';
@@ -33,6 +39,7 @@ export function WordMixPlay({
     isFinished,
     placeLetter,
     takeBackLetter,
+    dropLetter,
     giveHint,
     nextWord,
     playAgain,
@@ -43,8 +50,29 @@ export function WordMixPlay({
     mixedWord,
     isSolved,
   );
+  const [isLetterHeld, setIsLetterHeld] = useState(false);
   const { enter } = useGameMotion();
   const scrollArea = useRef<ComponentRef<typeof ScrollView>>(null);
+
+  const { tileWidth, tileGap, letterSize } = tile;
+  const findPlaceAt = (letterCenter: ScreenPoint): number | null => {
+    if (!wordRow.current) return null;
+    const row = findCenter(wordRow.current);
+    const { places } = mixedWord;
+    const placeCenters = places.map((_, placeIndex) => ({
+      x: row.x + (placeIndex - (places.length - 1) / 2) * (tileWidth + tileGap),
+      y: row.y,
+    }));
+    return findClosest(letterCenter, placeCenters, tileWidth);
+  };
+  // What is dragged is a Letter, by its position in the Mix, and its target is a Place.
+  const { drag, grab, dragArea } = useDrag<number, number>({
+    canDrag: !isSolved,
+    findTarget: ({ center }) => findPlaceAt(center),
+    onDrop: dropLetter,
+    onHold: setIsLetterHeld,
+  });
+  const draggedLetter = drag ? drag.item : null;
 
   // Android and browsers announce the live region below; iPhones have no live regions.
   useEffect(() => {
@@ -85,7 +113,7 @@ export function WordMixPlay({
   };
 
   return (
-    <View style={styles.playArea}>
+    <View {...dragArea} style={[styles.playArea, drag && grabbingCursor]}>
       <View style={topBarPadding}>
         <GameTopBar
           status={level.name}
@@ -100,6 +128,7 @@ export function WordMixPlay({
       <ScrollView
         ref={scrollArea}
         alwaysBounceVertical={false}
+        scrollEnabled={!isLetterHeld}
         contentContainerStyle={[styles.content, contentPadding]}
       >
         <WordPlaces
@@ -108,16 +137,21 @@ export function WordMixPlay({
           isSolved={isSolved}
           isWrong={isWrong}
           tile={tile}
+          draggedLetter={draggedLetter}
+          targetPlace={drag ? drag.target : null}
           onPlaceButton={keepPlaceButton}
           onTakeBack={takeBack}
+          onGrab={grab}
         />
         {!isSolved && (
           <View style={{ marginTop: wordGap }}>
             <LetterMix
               mixedWord={mixedWord}
               tile={tile}
+              draggedLetter={draggedLetter}
               onMixButton={keepMixButton}
               onPlace={place}
+              onGrab={grab}
             />
           </View>
         )}
@@ -140,6 +174,15 @@ export function WordMixPlay({
           )}
         </View>
       </ScrollView>
+      {drag && (
+        <DraggedItem center={drag.centerInArea} size={tileWidth} borderRadius={tileWidth * 0.22}>
+          <LetterFace
+            letter={mixedWord.mix[drag.item]}
+            tileWidth={tileWidth}
+            letterSize={letterSize}
+          />
+        </DraggedItem>
+      )}
     </View>
   );
 }

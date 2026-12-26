@@ -83,7 +83,8 @@ export function useDrag<Item, Target>(options: DragOptions<Item, Target>) {
       if (current && !current.grabbed && current.id === String(event.nativeEvent.identifier)) {
         const button = event.currentTarget as unknown as ComponentRef<typeof View>;
         current.grabbed = { item, center: findCenter(button) };
-        if (Platform.OS !== 'web') onHold?.(true);
+        if (Platform.OS === 'web') keepTouchFromBrowser();
+        else onHold?.(true);
       }
       // The button still gets the touch, for a tap.
       return false;
@@ -166,6 +167,24 @@ export function useDrag<Item, Target>(options: DragOptions<Item, Target>) {
       onTouchCancel: releaseHold,
     },
   };
+}
+
+/**
+ * Browsers would also use the touch to scroll. Even with `touch-action: none`, Chrome ignores the
+ * next tap after a quick flick, unless the page handles every move of the touch.
+ */
+function keepTouchFromBrowser() {
+  const touching = new AbortController();
+  const options = { capture: true, signal: touching.signal };
+  const endTouch = ({ touches }: TouchEvent) => {
+    if (touches.length === 0) touching.abort();
+  };
+  window.addEventListener('touchmove', (event) => event.preventDefault(), {
+    ...options,
+    passive: false,
+  });
+  window.addEventListener('touchend', endTouch, options);
+  window.addEventListener('touchcancel', endTouch, options);
 }
 
 /** How long after a drag a browser can still send its click, in ms. */

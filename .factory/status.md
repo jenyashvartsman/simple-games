@@ -6,7 +6,7 @@
 Current: **EXECUTE**
 
 ## Current Task
-**025** — Word Mix: Drag Letters
+**026** — Make the Number: Drag Numbers and Signs
 
 ## Factory Phase (execution)
 `INIT` → `SCAFFOLD` → `CORE` → `FEATURES` → `POLISH`
@@ -44,16 +44,16 @@ Current: **POLISH**
 | 022 | Keep Games Separate with Lint | 2026-12-25 |
 | 023 | Share Repeated Panel Parts | 2026-12-25 |
 | 024 | Block Swap: Drag Blocks | 2026-12-25 |
+| 025 | Word Mix: Drag Letters | 2026-12-25 |
 
 ## Pending Tasks
 
 | Task | Title | Phase |
 |------|-------|-------|
-| 025 | Word Mix: Drag Letters | POLISH |
 | 026 | Make the Number: Drag Numbers and Signs | POLISH |
 
 ## Blockers
 _None_
 
 ## Last Note
-Task 024 is done: Block Swap blocks can be dragged or tapped. Dragging was checked in Chrome only, so try it on a real Android phone and iPhone.
+Task 025 is done: Word Mix letters can be dragged or tapped. Dragging was checked in Chrome only, so try it on a real Android phone and iPhone.

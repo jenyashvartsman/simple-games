@@ -1,3 +1,4 @@
+import { dropLetter } from '../logic/dropLetter';
 import { giveHint } from '../logic/giveHint';
 import { isWordSolved } from '../logic/isWordSolved';
 import { placeLetter } from '../logic/placeLetter';
@@ -14,6 +15,7 @@ export type WordMixSession = {
 export type WordMixAction =
   | { type: 'placeLetter'; mixPosition: number }
   | { type: 'takeBackLetter'; placeIndex: number }
+  | { type: 'dropLetter'; mixPosition: number; placeIndex: number | null }
   | { type: 'giveHint' }
   | { type: 'nextWord' }
   | { type: 'playAgain'; newMixedWords: readonly MixedWord[] };
@@ -38,6 +40,11 @@ export function wordMixReducer(session: WordMixSession, action: WordMixAction): 
       return changeCurrentWord(session, placeLetter(currentWord, action.mixPosition));
     case 'takeBackLetter':
       return changeCurrentWord(session, takeBackLetter(currentWord, action.placeIndex));
+    case 'dropLetter':
+      return changeCurrentWord(
+        session,
+        dropLetter(currentWord, action.mixPosition, action.placeIndex),
+      );
     case 'giveHint':
       return changeCurrentWord(session, giveHint(currentWord));
     case 'nextWord':

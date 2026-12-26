@@ -1,9 +1,10 @@
 import type { ComponentRef, Ref } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View, type GestureResponderEvent } from 'react-native';
 import Animated from 'react-native-reanimated';
 
 import { useFocusRing } from '@/shared/components/useFocusRing';
 import { useShake } from '@/shared/motion/useShake';
+import { colors } from '@/shared/theme/theme';
 
 import type { MixedWord } from '../logic/word.types';
 import { wordMixColors } from '../wordMixColors';
@@ -17,9 +18,14 @@ type WordPlacesProps = {
   isSolved: boolean;
   isWrong: boolean;
   tile: TileLayout;
+  /** The Letter the finger drags, by its position in the Mix. */
+  draggedLetter: number | null;
+  /** The Place it would go into. */
+  targetPlace: number | null;
   /** Called with the button over each filled Place, or null once it is gone. */
   onPlaceButton: (placeIndex: number, button: ComponentRef<typeof View> | null) => void;
   onTakeBack: (placeIndex: number) => void;
+  onGrab: (mixPosition: number, event: GestureResponderEvent) => boolean;
 };
 
 /** The row of Places. It shakes when they are all full but the Word is wrong. */
@@ -29,15 +35,18 @@ export function WordPlaces({
   isSolved,
   isWrong,
   tile,
+  draggedLetter,
+  targetPlace,
   onPlaceButton,
   onTakeBack,
+  onGrab,
 }: WordPlacesProps) {
   const { word, mix, places } = mixedWord;
   const { tileWidth, tileGap } = tile;
   const { yourWord, solvedWord, takeBack } = wordMixText.play;
   const { focusRingStyle, focusHandlers } = useFocusRing(true);
 
-  const shakeStyle = useShake(isWrong);
+  const shakeStyle = useShake(isWrong, places);
 
   return (
     <Animated.View style={shakeStyle}>
@@ -59,6 +68,7 @@ export function WordPlaces({
               key={placeIndex}
               style={[
                 styles.emptyPlace,
+                placeIndex === targetPlace && styles.targetPlace,
                 {
                   width: tileWidth,
                   height: tileWidth,
@@ -75,7 +85,10 @@ export function WordPlaces({
               label={takeBack(mix[place])}
               isSolved={isSolved}
               {...tile}
+              isDragged={place === draggedLetter}
+              isTarget={placeIndex === targetPlace}
               onPress={() => onTakeBack(placeIndex)}
+              onGrab={(event) => onGrab(place, event)}
             />
           ),
         )}
@@ -92,4 +105,5 @@ const styles = StyleSheet.create({
     borderColor: wordMixColors.placeOutline,
     backgroundColor: wordMixColors.place,
   },
+  targetPlace: { borderStyle: 'solid', borderColor: colors.primary },
 });

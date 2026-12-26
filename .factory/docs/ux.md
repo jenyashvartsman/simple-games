@@ -75,8 +75,10 @@ Fully responsive, based on window width, not device type.
 ### Game (Word Mix)
 - Top bar: Stop (X) on the left, the level name in the center with no background behind it, and the word count on the right, such as "1/5".
 - Two rows of square Letter tiles: the Places on top, the Mix below. An empty Place has a dashed outline. A Letter that has been used leaves a faded gap in the Mix.
-- Playing: "Tap the letters in order." and a Hint button. There is no picture clue and no Start over.
-- All Places full but wrong: the row of Places shakes, with "Not quite! Tap a letter to take it back."
+- Playing: "Drag or tap the letters into order." and a Hint button. The mockup has tapping only.
+- A dragged Letter follows the finger in front of everything, with a shadow, and leaves a faded copy behind. The Place it would go into has a yellow edge.
+- There is no picture clue and no Start over.
+- All Places full but wrong: the row of Places shakes, with "Not quite! Move or tap a letter."
 - Solved: the tiles turn green, with "You got it!" and a large "Next word" button. After the fifth Word it is "Next: Medium", or "All games" after Hard, with a smaller "Play again" button. The mockup has only one button.
 - Largest tiles on phones: 104 with 3 Letters, 64 with 5, 46 with 7, with a gap of 6. On wide windows: 140, 116 and 96, with a gap of 12. They shrink to fit narrow or short screens, where the space between the rows shrinks too.
 - One centered column at every width, not side by side. The gap beside a Letter can be tapped too.
@@ -287,7 +289,7 @@ Main sizes, phone / wide: page title 42 / 64, details title 42 / 68, win title 4
 ## Motion
 - Block swap: 220 ms ease. Pick up and fade: 150 ms ease. A dragged block follows the finger at once.
 - Garden Maze: the Mouse moves one Square in 180 ms, always along its path, also when the child taps quickly. Start over puts it back at once. Its other screens use only the fade below.
-- Word Mix: the row of Places shakes for 400 ms when the Word is wrong. Letters move at once. Its other screens use only the fade below.
+- Word Mix: the row of Places shakes for 400 ms each time the Word is wrong. Letters move at once, and a dragged one follows the finger. Its other screens use only the fade below.
 - Make the Number: the Answer shakes for 400 ms when it is wrong. Numbers and Signs move at once. Its other screens use only the fade below.
 - Finish the Picture: Lines follow the finger at once. When the Picture is finished, its Details appear in 350 ms, growing slightly. Its other screens use only the fade below.
 - Connect the Dots: Dots are joined at once. The glow grows and shrinks in 1100 ms each way, and the found picture appears in 350 ms, growing slightly. Its other screens use only the fade below.

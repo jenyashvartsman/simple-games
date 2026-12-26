@@ -37,7 +37,7 @@ export function AnswerRow({
   const { numbersPerRow, tileSize, signSize, gap, rowGap } = answerLayout;
   const text = makeTheNumberText.play;
   const { focusRingStyle, focusHandlers } = useFocusRing(true);
-  const shakeStyle = useShake(isWrong);
+  const shakeStyle = useShake(isWrong, answer);
 
   const cellMargin = { marginHorizontal: gap / 2 };
   const numberPlace = (numberIndex: number) => {

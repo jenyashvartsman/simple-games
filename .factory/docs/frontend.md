@@ -108,6 +108,7 @@ src/
 │   │   │   ├── mixLetters.ts             ← a random Mix, with every Place empty
 │   │   │   ├── placeLetter.ts
 │   │   │   ├── takeBackLetter.ts
+│   │   │   ├── dropLetter.ts             ← puts a dragged Letter in a chosen Place, or back
 │   │   │   ├── giveHint.ts
 │   │   │   └── isWordSolved.ts
 │   │   ├── state/
@@ -118,6 +119,7 @@ src/
 │   │       ├── WordPlaces.tsx            ← the row of Places, and its shake
 │   │       ├── LetterMix.tsx             ← the mixed-up Letters, with gaps for used ones
 │   │       ├── LetterTile.tsx            ← one Letter, as a button until the Word is solved
+│   │       ├── LetterFace.tsx            ← what a Letter tile looks like, also while it is dragged
 │   │       ├── useLetterFocus.ts         ← keeps keyboard focus when a Letter moves, web only
 │   │       ├── useWordMixLayout.ts       ← tile size and spacing for the window
 │   │       ├── PlayingPanel.tsx          ← message, Hint
@@ -290,7 +292,7 @@ src/
     │   └── dragCursor.ts                 ← mouse cursors, web only
     ├── motion/
     │   ├── FadeIn.tsx                    ← fades a screen in
-    │   ├── useShake.ts                   ← shakes a wrong answer
+    │   ├── useShake.ts                   ← shakes for each wrong answer
     │   └── useGameMotion.ts              ← durations and the reduced-motion guard
     ├── random/
     │   └── inRandomOrder.ts              ← shuffles a list

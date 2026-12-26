@@ -38,6 +38,9 @@ export function useWordMixSession(wordList: readonly Word[], onFinish: (result: 
     isFinished,
     placeLetter: (mixPosition: number) => dispatch({ type: 'placeLetter', mixPosition }),
     takeBackLetter: (placeIndex: number) => dispatch({ type: 'takeBackLetter', placeIndex }),
+    /** Into a Place, or back to the Mix with null. */
+    dropLetter: (mixPosition: number, placeIndex: number | null) =>
+      dispatch({ type: 'dropLetter', mixPosition, placeIndex }),
     giveHint: () => dispatch({ type: 'giveHint' }),
     nextWord: () => dispatch({ type: 'nextWord' }),
     playAgain: () => dispatch({ type: 'playAgain', newMixedWords: pickMixedWords(wordList) }),

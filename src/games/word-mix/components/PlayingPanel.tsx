@@ -16,12 +16,12 @@ type PlayingPanelProps = {
 };
 
 export function PlayingPanel({ isWrong, gap, message, onHint }: PlayingPanelProps) {
-  const { tapInOrder, notQuite, hint } = wordMixText.play;
+  const { putInOrder, notQuite, hint } = wordMixText.play;
 
   return (
     <View style={[styles.panel, { gap }]}>
       <Body weight="bold" style={[styles.message, message]}>
-        {isWrong ? notQuite : tapInOrder}
+        {isWrong ? notQuite : putInOrder}
       </Body>
       <PanelButton
         label={hint}
