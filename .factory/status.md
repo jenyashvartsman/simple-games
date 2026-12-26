@@ -6,7 +6,7 @@
 Current: **EXTRACT**
 
 ## Current Task
-_None — all tasks are done_
+_None in progress. Next: Task 022_
 
 ## Factory Phase (execution)
 `INIT` → `SCAFFOLD` → `CORE` → `FEATURES` → `POLISH`
@@ -46,7 +46,8 @@ Current: **FEATURES**
 
 | Task | Title | Phase |
 |------|-------|-------|
-| _None_ | | |
+| 022 | Keep Games Separate with Lint | POLISH |
+| 023 | Share Repeated Panel Parts | POLISH |
 
 ## Blockers
 _None_
