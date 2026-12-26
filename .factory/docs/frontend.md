@@ -117,9 +117,7 @@ src/
 │   │       ├── LetterTile.tsx            ← one Letter, as a button until the Word is solved
 │   │       ├── LetterFace.tsx            ← what a Letter tile looks like, also while it is dragged
 │   │       ├── useLetterFocus.ts         ← keeps keyboard focus when a Letter moves, web only
-│   │       ├── useWordMixLayout.ts       ← tile size and spacing for the window
-│   │       ├── PlayingPanel.tsx          ← message, Hint
-│   │       ├── SolvedPanel.tsx           ← Next word, or Next and Play again
+│   │       ├── useWordMixLayout.ts       ← sizes of the Places, the Mix and the texts for the window
 │   │       ├── WordMixPicture.tsx        ← picture for the card and details
 │   │       └── WordMixHowToPlay.tsx
 │   ├── make-the-number/
@@ -157,8 +155,6 @@ src/
 │   │       ├── SignFace.tsx              ← what a Sign looks like, also while it is dragged
 │   │       ├── useAnswerFocus.ts         ← keeps keyboard focus when a Number or Sign moves, web only
 │   │       ├── useMakeTheNumberLayout.ts ← sizes and spacing for the window
-│   │       ├── PlayingPanel.tsx          ← Signs, message, Hint
-│   │       ├── SolvedPanel.tsx           ← Next number, or Next and Play again
 │   │       ├── MakeTheNumberPicture.tsx  ← picture for the card and details
 │   │       └── MakeTheNumberHowToPlay.tsx
 │   ├── finish-the-picture/
@@ -279,10 +275,8 @@ src/
     │   ├── AppButton.tsx                 ← the base of every visible button
     │   ├── RoundIconButton.tsx           ← Back and Stop
     │   ├── PrimaryButton.tsx             ← Start and Next
-    │   ├── PanelButton.tsx               ← Hint and Start over; each game gives its color
     │   ├── PlayAgainButton.tsx           ← text only, below Next at the end of a level
     │   ├── HowToPlayText.tsx             ← how to play, for games that need text only
-    │   ├── GameTopBar.tsx                ← Stop button, game status and an optional count
     │   ├── chosenState.ts                ← tells screen readers which button is chosen
     │   ├── evenLines.ts                  ← keeps one word from being alone on the last line, web only
     │   ├── isUsingKeyboard.ts            ← whether focus should follow the game, web only
@@ -291,6 +285,7 @@ src/
     │   ├── useGameLayout.ts              ← sizes for the window, and the room left for the play area
     │   ├── GameLayout.tsx                ← places the top bar, message, play area and buttons
     │   ├── StackedGameLayout.tsx         ← the top bar with everything else below it
+    │   ├── CenteredMessage.tsx           ← one line, for games with a single column
     │   ├── PlayTopBar.tsx                ← Stop, game status, count and round buttons
     │   ├── GameMessage.tsx               ← title and text
     │   ├── GameButton.tsx                ← the large buttons, such as Start over and Done
@@ -382,7 +377,7 @@ No automated tests: no test files, test libraries or test scripts. Each task is 
 Every visible button has the feedback described in ux.md. Never use a bare `Pressable` for one.
 
 - On the Game screen, use `GameButton`, `EndButtons` or `RoundIconButton`.
-- Elsewhere, and in games that have not moved to the Game Layout yet, use `PrimaryButton`, `PanelButton`, `PlayAgainButton` or `RoundIconButton` if one fits.
+- Elsewhere, use `PrimaryButton` or `RoundIconButton` if one fits.
 - Otherwise build it on `AppButton`, which adds the feedback, color fades, focus ring and label. `style` is how it looks; `placeStyle` is its place among its neighbors, such as `flex`. A button with a fixed width needs that width in `placeStyle`, or it can be tapped across the whole row.
 - Tiles that can be dragged use `usePressFeedback` directly: `pressHandlers` on the `Pressable`, and `pressStyle` on an `Animated.View` inside it.
 - A bare `Pressable` with `useFocusRing` is only for invisible buttons over a drawing, such as `BlockButton`.

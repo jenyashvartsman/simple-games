@@ -135,7 +135,7 @@ export function AnswerRow({
   );
 
   return (
-    <Animated.View style={shakeStyle}>
+    <Animated.View style={[styles.place, shakeStyle]}>
       <View
         ref={ref}
         // One element once solved, so phones read the Answer as a whole.
@@ -164,6 +164,7 @@ export function AnswerRow({
 }
 
 const styles = StyleSheet.create({
+  place: { alignSelf: 'center' },
   line: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
   emptyPlace: {
     borderWidth: 4,

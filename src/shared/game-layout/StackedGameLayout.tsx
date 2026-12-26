@@ -9,6 +9,8 @@ type StackedGameLayoutProps = {
   layout: GameLayoutSizes;
   backgroundColor: string;
   topBar: Omit<PlayTopBarProps, 'isInPanel'>;
+  /** Puts the parts in the middle, this far apart, instead of spreading them over the height. */
+  gap?: number;
   /** True while a finger plays, so that the screen does not scroll. */
   isTouched?: boolean;
   /** The parts of the game, from top to bottom. */
@@ -20,6 +22,7 @@ export function StackedGameLayout({
   layout: { edges, rowGap },
   backgroundColor,
   topBar,
+  gap,
   isTouched = false,
   children,
 }: StackedGameLayoutProps) {
@@ -33,7 +36,12 @@ export function StackedGameLayout({
         alwaysBounceVertical={false}
         scrollEnabled={!isTouched}
         style={styles.fill}
-        contentContainerStyle={[styles.content, sides, { gap: rowGap, paddingBottom }]}
+        contentContainerStyle={[
+          styles.content,
+          sides,
+          { gap: gap ?? rowGap, paddingBottom },
+          gap !== undefined && styles.together,
+        ]}
       >
         {children}
       </ScrollView>
@@ -42,6 +50,7 @@ export function StackedGameLayout({
 }
 
 const styles = StyleSheet.create({
+  together: { justifyContent: 'center' },
   screen: { flex: 1 },
   fill: { flex: 1 },
   content: {

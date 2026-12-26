@@ -1,172 +1,135 @@
 import { useWindowDimensions } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { layout } from '@/shared/theme/theme';
-import { useFluidSize } from '@/shared/theme/useFluidSize';
-import { useWideLayout } from '@/shared/theme/useWideLayout';
+import { useGameLayout } from '@/shared/game-layout/useGameLayout';
 
 import type { PuzzleRules } from '../logic/puzzle.types';
 
-/** Largest sizes. They shrink to fit narrow and short screens. */
-const phoneSizes = {
-  target: { text: 104, height: 92 },
-  answer: { tile: 78, sign: 44, gap: 8, rowGap: 12, numbersPerRow: 3 },
-  tileGap: 11,
-  signGap: 18,
-  makeText: 21,
-  messageText: 18,
-};
-const wideSizes = {
-  target: { text: 120, height: 104 },
-  answer: { tile: 112, sign: 60, gap: 18, rowGap: 16, numbersPerRow: 5 },
-  tileGap: 16,
-  signGap: 20,
-  makeText: 24,
-  messageText: 21,
+type LargestSizes = {
+  /** Text of the Target. Its line is lower, because digits have no tails. */
+  target: number;
+  /** Numbers in the Answer. */
+  answer: number;
+  /** Numbers and Signs to pick from. */
+  tile: number;
+  sign: number;
 };
 
-const signSize = 64;
-/** Below this width, the longest message needs two lines. */
-const oneLineMinWidth = 345;
-/** Below this height, a landscape window shows the Answer and the Numbers side by side. */
-const stackedMinHeight = 480;
+/** Height of the Target divided by the size of its text. */
+const targetLine = 0.86;
+/** Size of a Sign in the Answer divided by that of a Number. */
+const answerSignShare = 0.55;
 
-/** When there is no room for the largest sizes, Hint moves next to the Signs. */
-const compact = { gap: 16, innerGap: 12, signGap: 10, hintWidth: 82 };
-const roomy = { gap: 30, innerGap: 22 };
-/** Below this share of the largest sizes, the compact layout is used. */
-const roomyMinScale = 0.9;
+/** Widths of the content that these sizes were drawn for. They grow and shrink with it. */
+const tallWidth = 374;
+const shortTallWidth = 304;
+const shortWideWidth = 544;
 
-const spaceBetweenSides = 24;
-
-const lineHeightOf = (fontSize: number) => Math.round(fontSize * 1.4);
+const between = (min: number, size: number, max: number) => Math.min(max, Math.max(min, size));
 
 /** Sizes of the Game screen. Everything the child needs fits below the top bar. */
 export function useMakeTheNumberLayout({ signs, numbersShown, numbersUsed }: PuzzleRules) {
-  const window = useWindowDimensions();
-  const insets = useSafeAreaInsets();
-  const isWide = useWideLayout();
-  const fluidSize = useFluidSize();
-
-  const isSideBySide = window.height < stackedMinHeight && window.width > window.height;
-  const isTall = window.height >= 700;
-  const sizes = isWide && !isSideBySide ? wideSizes : phoneSizes;
-  const { answer } = sizes;
-
-  const sidePadding = isWide ? fluidSize(16, 0.025, 32) : 16;
-  const tallSpacing = isWide
-    ? { top: 28, belowTopBar: 12, bottom: 32 }
-    : { top: 20, belowTopBar: 20, bottom: 24 };
-  const spacing = isTall ? tallSpacing : { top: 12, belowTopBar: 12, bottom: 12 };
-  const contentWidth = window.width - insets.left - insets.right - sidePadding * 2;
-  const contentHeight =
-    window.height -
-    insets.top -
-    insets.bottom -
-    spacing.top -
-    layout.minTouchTarget -
-    spacing.belowTopBar -
-    spacing.bottom;
-  const sideWidth = isSideBySide ? (contentWidth - spaceBetweenSides) / 2 : contentWidth;
-
-  // Six Numbers are two rows of three on phones.
-  const tilesPerRow = sizes === phoneSizes && numbersShown > 5 ? 3 : numbersShown;
-  const tileRows = Math.ceil(numbersShown / tilesPerRow);
-  const phoneTile = numbersShown === 4 ? 76 : 64;
-  const largestTile = sizes === wideSizes ? 96 : phoneTile;
-  const answerRows = Math.ceil(numbersUsed / answer.numbersPerRow);
-  const numbersInRow = Math.min(numbersUsed, answer.numbersPerRow);
-
-  const makeHeight = lineHeightOf(sizes.makeText) + 2;
-  const messageLineHeight = lineHeightOf(sizes.messageText);
-  // Always as tall as the longest message, so nothing jumps when it changes.
-  const messageHeight = messageLineHeight * (sideWidth < oneLineMinWidth ? 2 : 1);
-
-  const answerHeight = answer.tile * answerRows + answer.rowGap * (answerRows - 1);
-  const tilesHeight = largestTile * tileRows;
-  // Unlike the tiles, the gaps between them never shrink.
-  const tileGapsHeight = sizes.tileGap * (tileRows - 1);
+  const layout = useGameLayout();
+  const { width, height } = useWindowDimensions();
+  const { isWide, isShort, contentWidth, heightBelowTopBar, rowGap } = layout;
   const hasSigns = signs.length > 1;
+  /**
+   * In phone landscape the message is next to the Target, and the Signs next to the Numbers.
+   * One below the other, they would be too small to tap.
+   */
+  const isCompact = isWide && isShort;
 
-  const roomyFixedHeight =
-    tileGapsHeight +
-    makeHeight +
-    roomy.gap * 2 +
-    (hasSigns ? signSize + roomy.innerGap : 0) +
-    messageHeight +
-    layout.minTouchTarget +
-    roomy.innerGap * 2;
-  const roomyScale =
-    (contentHeight - roomyFixedHeight) / (sizes.target.height + answerHeight + tilesHeight);
-  const isRoomy = !isSideBySide && roomyScale >= roomyMinScale;
+  const findLargestSizes = (): LargestSizes => {
+    if (isCompact) {
+      const unit = contentWidth / shortWideWidth;
+      const sign = signs.length > 2 ? 48 : 56;
+      return { target: 86 * unit, answer: 68 * unit, tile: 62 * unit, sign: sign * unit };
+    }
+    if (isWide) {
+      const answerShare = { 3: 0.17, 4: 0.144 }[numbersUsed] ?? 0.116;
+      return {
+        target: height * 0.17,
+        answer: Math.min(width * answerShare, height * 0.2),
+        tile: Math.min(width * 0.14, height * 0.19),
+        sign: Math.min(width * 0.09, height * 0.12),
+      };
+    }
+    if (isShort) {
+      const unit = contentWidth / shortTallWidth;
+      const tile = numbersShown === 4 ? 100 : 70;
+      return { target: 78 * unit, answer: 64 * unit, tile: tile * unit, sign: 56 * unit };
+    }
+    const unit = contentWidth / tallWidth;
+    const tile = { 4: 138, 5: 108 }[numbersShown] ?? 102;
+    return { target: 116 * unit, answer: 82 * unit, tile: tile * unit, sign: 76 * unit };
+  };
+  const largest = findLargestSizes();
 
-  const compactPanelHeight =
-    tileGapsHeight + messageHeight + layout.minTouchTarget + compact.innerGap * 2;
-  const compactScale = isSideBySide
-    ? Math.min(
-        (contentHeight - compact.innerGap) / (sizes.target.height + answerHeight),
-        (contentHeight - compactPanelHeight) / tilesHeight,
-      )
-    : (contentHeight - compactPanelHeight - compact.gap * 2) /
-      (sizes.target.height + answerHeight + tilesHeight);
+  const tallTilesPerRow = numbersShown === 4 ? 2 : 3;
+  const tilesPerRow = isWide ? numbersShown : tallTilesPerRow;
+  const tileRows = Math.ceil(numbersShown / tilesPerRow);
+  const numbersPerRow = isWide ? numbersUsed : 3;
+  const answerRows = Math.ceil(numbersUsed / numbersPerRow);
 
-  const scale = Math.min(1, isRoomy ? roomyScale : compactScale);
-  const answerWidth =
-    answer.tile * numbersInRow +
-    // On the phone, a full first row ends with a Number, and the next row starts with a Sign.
-    answer.sign * (numbersInRow - 1) +
-    answer.gap * (numbersInRow * 2 - 2);
-  const answerScale = Math.min(scale, sideWidth / answerWidth);
-  const tileSize = Math.min(
-    largestTile * scale,
-    (sideWidth - sizes.tileGap * (tilesPerRow - 1)) / tilesPerRow,
+  const wideGap = isCompact ? 5 : width * 0.014;
+  const tileGap = isWide ? wideGap : isShort ? 8 : 10;
+  const answerGap = isWide ? (isCompact ? 6 : width * 0.011) : isShort ? 6 : 8;
+  const answerRowGap = isShort ? 8 : 10;
+  const signGap = isCompact ? 5 : isShort ? 14 : 20;
+
+  const messageSize = Math.round(
+    isWide ? between(18, height * 0.03, 28) : between(16, contentWidth * 0.049, 26),
   );
-  const compactSignSize = Math.min(
-    layout.minTouchTarget,
-    (sideWidth - compact.hintWidth) / signs.length - compact.signGap,
-  );
+  const messageLine = Math.round(messageSize * 1.3);
+  // Always as tall as the longest message, so nothing jumps when it changes.
+  const messageLines = !isWide && contentWidth < messageSize * 19.2 ? 2 : 1;
+  const messageHeight = messageLine * messageLines;
+
+  const hasSignRow = hasSigns && !isCompact;
+  const partCount = 3 + (hasSignRow ? 1 : 0) + (isCompact ? 0 : 1);
+  const fixedHeight =
+    rowGap * (partCount - 1) +
+    answerRowGap * (answerRows - 1) +
+    tileGap * (tileRows - 1) +
+    (isCompact ? 0 : messageHeight);
+  const largestHeight =
+    largest.target * targetLine +
+    largest.answer * answerRows +
+    largest.tile * tileRows +
+    (hasSignRow ? largest.sign : 0);
+  const scale = Math.min(1, (heightBelowTopBar - fixedHeight) / largestHeight);
+
+  const answerSize = Math.floor(largest.answer * scale);
+  const targetSize = Math.floor(largest.target * scale);
+  const wideTitle = isCompact ? 36 : between(40, height * 0.09, 90);
+  const titleSize = Math.round(isWide ? wideTitle : between(38, contentWidth * 0.123, 72));
 
   return {
-    isRoomy,
-    isSideBySide,
-    /** Between the Target, the Answer and the panel below them. */
-    gap: isRoomy ? roomy.gap : compact.gap,
-    /** Between the rows of the panel. */
-    innerGap: isRoomy ? roomy.innerGap : compact.innerGap,
-    sideWidth,
+    layout,
+    isCompact,
     target: {
-      makeSize: sizes.makeText,
-      fontSize: Math.floor(sizes.target.text * scale),
-      height: Math.floor(sizes.target.height * scale),
+      makeSize: Math.round(targetSize * 0.28),
+      fontSize: targetSize,
+      height: Math.floor(targetSize * targetLine),
     },
     answer: {
-      numbersPerRow: answer.numbersPerRow,
-      tileSize: Math.floor(answer.tile * answerScale),
-      signSize: Math.floor(answer.sign * answerScale),
-      gap: Math.floor(answer.gap * answerScale),
-      rowGap: Math.floor(answer.rowGap * answerScale),
+      numbersPerRow,
+      tileSize: answerSize,
+      signSize: Math.floor(answerSize * answerSignShare),
+      gap: Math.floor(answerGap),
+      rowGap: answerRowGap,
     },
-    tiles: { tilesPerRow, tileSize: Math.floor(tileSize), gap: sizes.tileGap },
-    signs: {
-      size: isRoomy ? signSize : Math.floor(compactSignSize),
-      gap: isRoomy ? sizes.signGap : compact.signGap,
+    tiles: {
+      tilesPerRow,
+      tileSize: Math.floor(largest.tile * scale),
+      gap: Math.floor(tileGap),
     },
+    signs: { size: Math.floor(largest.sign * scale), gap: signGap },
     message: {
-      fontSize: sizes.messageText,
-      lineHeight: messageLineHeight,
-      minHeight: messageHeight,
+      fontSize: messageSize,
+      lineHeight: messageLine,
+      minHeight: isCompact ? undefined : messageHeight,
     },
-    topBarPadding: {
-      paddingTop: insets.top + spacing.top,
-      paddingLeft: insets.left + sidePadding,
-      paddingRight: insets.right + sidePadding,
-    },
-    contentPadding: {
-      paddingTop: spacing.belowTopBar,
-      paddingBottom: insets.bottom + spacing.bottom,
-      paddingLeft: insets.left + sidePadding,
-      paddingRight: insets.right + sidePadding,
-    },
+    title: { fontSize: titleSize, lineHeight: Math.round(titleSize * 1.05) },
   };
 }
 

@@ -1,13 +1,16 @@
 import { useEffect, useRef, useState, type ComponentRef } from 'react';
-import { AccessibilityInfo, Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { AccessibilityInfo, Platform, StyleSheet, View } from 'react-native';
 
-import { GameTopBar } from '@/shared/components/GameTopBar';
+import { HintIcon } from '@/shared/components/icons/HintIcon';
+import { RoundIconButton } from '@/shared/components/RoundIconButton';
 import { DraggedItem } from '@/shared/drag/DraggedItem';
 import { grabbingCursor } from '@/shared/drag/dragCursor';
 import { findCenter } from '@/shared/drag/findCenter';
 import { findClosest, type ScreenPoint } from '@/shared/drag/findClosest';
 import { useDrag } from '@/shared/drag/useDrag';
-import { useGameMotion } from '@/shared/motion/useGameMotion';
+import { CenteredMessage } from '@/shared/game-layout/CenteredMessage';
+import { EndButtons } from '@/shared/game-layout/EndButtons';
+import { StackedGameLayout } from '@/shared/game-layout/StackedGameLayout';
 
 import type { PlayProps } from '../../game.types';
 import type { DraggedPiece, Sign } from '../logic/puzzle.types';
@@ -20,10 +23,8 @@ import { useMakeTheNumberSession } from '../state/useMakeTheNumberSession';
 import { AnswerRow } from './AnswerRow';
 import { NumberFace } from './NumberFace';
 import { NumberTiles } from './NumberTiles';
-import { PlayingPanel } from './PlayingPanel';
 import { SignButtons } from './SignButtons';
 import { SignFace } from './SignFace';
-import { SolvedPanel } from './SolvedPanel';
 import { Target } from './Target';
 import { useAnswerFocus } from './useAnswerFocus';
 import { useMakeTheNumberLayout } from './useMakeTheNumberLayout';
@@ -41,21 +42,19 @@ export function MakeTheNumberPlay({
   const { puzzle, puzzleNumber, puzzleCount, isSolved, wrongAnswer, isFinished } = session;
   const { target, answer, signs } = puzzle;
   const screen = useMakeTheNumberLayout(puzzleRules);
-  const { isRoomy, isSideBySide, sideWidth } = screen;
+  const { layout, isCompact } = screen;
   const { answerRow, keepPickButton, beforeMove } = useAnswerFocus(puzzle, isSolved);
   const [isPieceHeld, setIsPieceHeld] = useState(false);
   const placeViews = useRef({
     number: new Map<number, ComponentRef<typeof View>>(),
     sign: new Map<number, ComponentRef<typeof View>>(),
   });
-  const { enter } = useGameMotion();
-  const scrollArea = useRef<ComponentRef<typeof ScrollView>>(null);
 
-  const text = makeTheNumberText.play;
+  const { play: text, solved } = makeTheNumberText;
   const message = wrongAnswer
     ? text.notYet(workOut(wrongAnswer), workLeftToRight(wrongAnswer))
     : text.dragOrTap(puzzleRules);
-  const solvedTitle = makeTheNumberText.solved.title(target);
+  const solvedTitle = solved.title(target);
 
   const keepPlaceView = (
     type: DraggedPiece['type'],
@@ -65,12 +64,17 @@ export function MakeTheNumberPlay({
     if (place) placeViews.current[type].set(index, place);
     else placeViews.current[type].delete(index);
   };
+  /** As soon as a Number or a Sign to pick from touches a Place. */
+  const findDropReach = (piece: DraggedPiece) =>
+    piece.type === 'number'
+      ? (screen.answer.tileSize + screen.tiles.tileSize) / 2
+      : Math.max(screen.answer.tileSize, (screen.answer.signSize + screen.signs.size) / 2);
   const findPlaceAt = (piece: DraggedPiece, center: ScreenPoint): number | null => {
     const places = [...placeViews.current[piece.type]];
     const closest = findClosest(
       center,
       places.map(([, place]) => findCenter(place)),
-      screen.answer.tileSize,
+      findDropReach(piece),
     );
     return closest === null ? null : places[closest][0];
   };
@@ -88,13 +92,6 @@ export function MakeTheNumberPlay({
     if (Platform.OS !== 'ios' || !news) return;
     AccessibilityInfo.announceForAccessibilityWithOptions(news, { queue: true });
   }, [news]);
-
-  // On a very short screen the Next button can be below the Answer, so bring it into view.
-  useEffect(() => {
-    const animated = enter > 0;
-    if (isSolved) scrollArea.current?.scrollToEnd({ animated });
-    else scrollArea.current?.scrollTo({ y: 0, animated });
-  }, [isSolved, enter]);
 
   const placeNumber = (number: number) => {
     // With no empty Place nothing changes, so focus stays too.
@@ -128,102 +125,124 @@ export function MakeTheNumberPlay({
     session.playAgain();
   };
 
-  /** As big as where it was picked up. */
-  const findPieceSize = (piece: DraggedPiece): number => {
+  /** As big as where it was picked up. Over a Place it is as big as that, so it does not hide it. */
+  const findPieceSize = (piece: DraggedPiece, isOverPlace: boolean): number => {
     if (piece.type === 'sign') {
-      return piece.fromIndex === null ? screen.signs.size : screen.answer.signSize;
+      const isLikePlace = isOverPlace || piece.fromIndex !== null;
+      return isLikePlace ? screen.answer.signSize : screen.signs.size;
     }
-    return answer.numbers.includes(piece.number) ? screen.answer.tileSize : screen.tiles.tileSize;
+    const isLikePlace = isOverPlace || answer.numbers.includes(piece.number);
+    return isLikePlace ? screen.answer.tileSize : screen.tiles.tileSize;
   };
-  const draggedSize = draggedPiece ? findPieceSize(draggedPiece) : 0;
+  const draggedSize = drag ? findPieceSize(drag.item, drag.target !== null) : 0;
 
-  const sideStyle = isSideBySide ? { width: sideWidth } : styles.stacked;
+  const findNextButton = () => {
+    if (!isFinished) return { nextLabel: solved.nextNumber, onNext: openNextPuzzle };
+    if (!nextLevel) return { nextLabel: solved.allGames, onNext: onAllGames };
+    return { nextLabel: solved.nextLevel(nextLevel.name), onNext: onNextLevel };
+  };
+
+  const targetView = <Target target={target} {...screen.target} />;
+  const messageView = (
+    <View accessibilityLiveRegion="polite">
+      {isSolved ? (
+        <CenteredMessage text={solvedTitle} isCheer {...screen.title} />
+      ) : (
+        <CenteredMessage text={message} {...screen.message} />
+      )}
+    </View>
+  );
+  const numberTiles = (
+    <NumberTiles
+      puzzle={puzzle}
+      tilesLayout={screen.tiles}
+      onNumberButton={keepPickButton}
+      draggedPiece={draggedPiece}
+      onPlace={placeNumber}
+      onGrab={grab}
+    />
+  );
+  const signButtons = signs.length > 1 && (
+    <SignButtons
+      signs={signs}
+      signsLayout={screen.signs}
+      onSignButton={keepPickButton}
+      onPlace={placeSign}
+      onGrab={grab}
+    />
+  );
 
   return (
     <View {...dragArea} style={[styles.playArea, drag && grabbingCursor]}>
-      <View style={screen.topBarPadding}>
-        <GameTopBar
-          status={level.name}
-          isPlain
-          count={{
+      <StackedGameLayout
+        layout={layout}
+        backgroundColor={makeTheNumberColors.background}
+        topBar={{
+          status: level.name,
+          count: {
             text: text.puzzleCount(puzzleNumber, puzzleCount),
             label: text.puzzleCountLabel(puzzleNumber, puzzleCount),
-          }}
-          onStop={onStop}
-        />
-      </View>
-      <ScrollView
-        ref={scrollArea}
-        alwaysBounceVertical={false}
-        scrollEnabled={!isPieceHeld}
-        contentContainerStyle={[
-          styles.content,
-          isSideBySide ? styles.contentSideBySide : { gap: screen.gap },
-          screen.contentPadding,
-        ]}
+          },
+          isCountBelow: true,
+          actions: isSolved
+            ? []
+            : [
+                <RoundIconButton
+                  key="hint"
+                  label={text.hint}
+                  icon={<HintIcon />}
+                  onPress={giveHint}
+                  onDark
+                  backgroundColor={makeTheNumberColors.place}
+                />,
+              ],
+          onStop,
+        }}
+        isTouched={isPieceHeld}
       >
-        <View style={[styles.answerSide, sideStyle, { gap: screen.gap }]}>
-          <Target target={target} isRoomy={isRoomy} {...screen.target} />
-          <AnswerRow
-            ref={answerRow}
-            puzzle={puzzle}
-            isSolved={isSolved}
-            isWrong={wrongAnswer !== null}
-            answerLayout={screen.answer}
-            draggedPiece={draggedPiece}
-            targetIndex={drag ? drag.target : null}
-            onPlaceView={keepPlaceView}
-            onGrab={grab}
-            onTakeBackNumber={takeBackNumber}
-            onTakeBackSign={takeBackSign}
-          />
-        </View>
-        <View style={[sideStyle, { gap: screen.innerGap }]}>
-          {!isSolved && (
-            <NumberTiles
-              puzzle={puzzle}
-              tilesLayout={screen.tiles}
-              onNumberButton={keepPickButton}
-              draggedPiece={draggedPiece}
-              onPlace={placeNumber}
-              onGrab={grab}
-            />
-          )}
-          <View accessibilityLiveRegion="polite">
-            {isSolved ? (
-              <SolvedPanel
-                target={target}
-                isFinished={isFinished}
-                isRoomy={isRoomy}
-                nextLevel={nextLevel}
-                onNextPuzzle={openNextPuzzle}
-                onNextLevel={onNextLevel}
-                onAllGames={onAllGames}
-                onPlayAgain={openNewPuzzles}
-              />
-            ) : (
-              <PlayingPanel
-                message={message}
-                messageLayout={screen.message}
-                isRoomy={isRoomy}
-                gap={screen.innerGap}
-                signButtons={
-                  signs.length > 1 && (
-                    <SignButtons
-                      signs={signs}
-                      signsLayout={screen.signs}
-                      onSignButton={keepPickButton}
-                      onPlace={placeSign}
-                      onGrab={grab}
-                    />
-                  )
-                }
-                onHint={giveHint}
-              />
-            )}
+        {isCompact ? (
+          <View style={styles.targetRow}>
+            {targetView}
+            <View style={styles.besideTarget}>{messageView}</View>
           </View>
-        </View>
-      </ScrollView>
+        ) : (
+          targetView
+        )}
+        <AnswerRow
+          ref={answerRow}
+          puzzle={puzzle}
+          isSolved={isSolved}
+          isWrong={wrongAnswer !== null}
+          answerLayout={screen.answer}
+          draggedPiece={draggedPiece}
+          targetIndex={drag ? drag.target : null}
+          onPlaceView={keepPlaceView}
+          onGrab={grab}
+          onTakeBackNumber={takeBackNumber}
+          onTakeBackSign={takeBackSign}
+        />
+        {!isSolved && isCompact && (
+          <View style={styles.piecesInRow}>
+            {numberTiles}
+            {signButtons}
+          </View>
+        )}
+        {!isSolved && !isCompact && numberTiles}
+        {!isSolved && !isCompact && signButtons}
+        {!isCompact && messageView}
+        {isSolved && (
+          <View style={styles.buttons}>
+            <EndButtons
+              layout={layout}
+              {...findNextButton()}
+              againLabel={solved.playAgain}
+              onAgain={isFinished ? openNewPuzzles : undefined}
+              isInRow={isCompact}
+              isLarge
+            />
+          </View>
+        )}
+      </StackedGameLayout>
       {drag && (
         <DraggedItem
           center={drag.centerInArea}
@@ -242,9 +261,9 @@ export function MakeTheNumberPlay({
 }
 
 const styles = StyleSheet.create({
-  playArea: { flex: 1, backgroundColor: makeTheNumberColors.background },
-  content: { flexGrow: 1, alignItems: 'center', justifyContent: 'center' },
-  contentSideBySide: { flexDirection: 'row', justifyContent: 'space-between' },
-  answerSide: { alignItems: 'center' },
-  stacked: { alignSelf: 'stretch' },
+  playArea: { flex: 1 },
+  targetRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 24 },
+  besideTarget: { flexShrink: 1 },
+  piecesInRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
+  buttons: { width: '100%', maxWidth: 520, alignSelf: 'center' },
 });

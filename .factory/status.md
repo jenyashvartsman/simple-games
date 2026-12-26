@@ -3,10 +3,10 @@
 ## Current Phase
 `BOOTSTRAP` → `FILL DOCS` → `DISCOVERY` → `SKILLS` → `TASKS` → `EXECUTE` → `EXTRACT`
 
-Current: **EXECUTE**
+Current: **EXTRACT**
 
 ## Current Task
-Task 032 — Word Mix and Make the Number: Bigger Tiles
+None
 
 ## Factory Phase (execution)
 `INIT` → `SCAFFOLD` → `CORE` → `FEATURES` → `POLISH`
@@ -51,15 +51,15 @@ Current: **POLISH**
 | 029 | Garden Maze: Bigger Maze | 2026-12-25 |
 | 030 | Finish the Picture and Connect the Dots: Bigger Sheet | 2026-12-25 |
 | 031 | Hanoi Tower: Bigger Stand | 2026-12-25 |
+| 032 | Word Mix and Make the Number: Bigger Tiles | 2026-12-25 |
 
 ## Pending Tasks
 
 | Task | Title | Phase |
 |------|-------|-------|
-| 032 | Word Mix and Make the Number: Bigger Tiles | POLISH |
 
 ## Blockers
 _None_
 
 ## Last Note
-Task 031 is done: Hanoi Tower fills the screen. Word Mix and Make the Number still have the old layout, until Task 032.
+Task 032 is done: all seven games fill the screen on phones, tablets and the web.

@@ -10,10 +10,13 @@ type EndButtonsProps = {
   nextLabel: string;
   onNext: () => void;
   /** Such as "Play again" or "Draw it again". */
-  againLabel: string;
-  onAgain: () => void;
+  againLabel?: string;
+  /** Leave it out for the large button only. */
+  onAgain?: () => void;
   /** Next to each other instead of below each other, with the large one on the right. */
   isInRow?: boolean;
+  /** Larger on wide windows, for games with a single column. */
+  isLarge?: boolean;
 };
 
 /** The two buttons at the end of a level or a picture. */
@@ -23,14 +26,12 @@ export function EndButtons({
   onNext,
   againLabel,
   onAgain,
-  isInRow,
+  isInRow = false,
+  isLarge = isInRow,
 }: EndButtonsProps) {
-  const { button, isShort } = layout;
-  const largeButton = isInRow && {
-    height: button.playing,
-    labelSize: isShort ? button.labelSize : 34,
-    placeStyle: { minWidth: isShort ? 200 : 300 },
-  };
+  const { button, isWide, isShort } = layout;
+  const largeButton = isLarge &&
+    isWide && { height: button.playing, labelSize: isShort ? button.labelSize : 34 };
   return (
     <View style={isInRow && styles.row}>
       <GameButton
@@ -38,9 +39,12 @@ export function EndButtons({
         label={nextLabel}
         height={button.next}
         onPress={onNext}
+        placeStyle={isInRow && { minWidth: isShort ? 200 : 300 }}
         {...largeButton}
       />
-      <PlayAgainButton label={againLabel} textSize={19} onPress={onAgain} />
+      {onAgain && againLabel !== undefined && (
+        <PlayAgainButton label={againLabel} textSize={19} onPress={onAgain} />
+      )}
     </View>
   );
 }

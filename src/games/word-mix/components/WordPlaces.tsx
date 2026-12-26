@@ -49,7 +49,7 @@ export function WordPlaces({
   const shakeStyle = useShake(isWrong, places);
 
   return (
-    <Animated.View style={shakeStyle}>
+    <Animated.View style={[styles.place, shakeStyle]}>
       <View
         ref={ref}
         // One element once solved, so phones read the Word and not its Letters.
@@ -98,6 +98,7 @@ export function WordPlaces({
 }
 
 const styles = StyleSheet.create({
+  place: { alignSelf: 'center' },
   row: { flexDirection: 'row' },
   emptyPlace: {
     borderWidth: 4,

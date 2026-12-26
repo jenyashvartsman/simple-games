@@ -1,92 +1,66 @@
 import { useWindowDimensions } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { layout } from '@/shared/theme/theme';
-import { useFluidSize } from '@/shared/theme/useFluidSize';
-import { useWideLayout } from '@/shared/theme/useWideLayout';
+import { useGameLayout } from '@/shared/game-layout/useGameLayout';
 
-/** Largest tile, and the size of its Letter, from this many Letters up. */
+/** Largest tiles from this many Letters up, as a share of the width. */
 const largestTiles = [
-  { letters: 7, phone: { tile: 46, letter: 32 }, wide: { tile: 96, letter: 56 } },
-  { letters: 5, phone: { tile: 64, letter: 42 }, wide: { tile: 116, letter: 70 } },
-  { letters: 0, phone: { tile: 104, letter: 66 }, wide: { tile: 140, letter: 88 } },
+  { letters: 7, tall: { place: 0.125, mix: 0.225 }, lettersPerRow: 4, wide: 0.122 },
+  { letters: 5, tall: { place: 0.185, mix: 0.305 }, lettersPerRow: 3, wide: 0.165 },
+  { letters: 0, tall: { place: 0.31, mix: 0.46 }, lettersPerRow: 2, wide: 0.21 },
 ];
 
-/** Below this width, the longest message needs two lines. */
-const oneLineMinWidth = 345;
+const between = (min: number, size: number, max: number) => Math.min(max, Math.max(min, size));
 
-/** Sizes of the Game screen. Both rows of Letters, the message and Hint fit below the top bar. */
+/** Sizes of the Game screen. The Places, the Mix and the message fit below the top bar. */
 export function useWordMixLayout(wordLength: number) {
-  const window = useWindowDimensions();
-  const insets = useSafeAreaInsets();
-  const isWide = useWideLayout();
-  const fluidSize = useFluidSize();
-  const isRoomy = window.height >= 700;
-
-  const sidePadding = isWide ? fluidSize(16, 0.025, 32) : 16;
-  const roomySpacing = isWide
-    ? { top: 28, belowTopBar: 24, bottom: 40 }
-    : { top: 20, belowTopBar: 24, bottom: 24 };
-  const spacing = isRoomy ? roomySpacing : { top: 12, belowTopBar: 12, bottom: 12 };
-
-  // Gaps shrink on short screens, to leave room for the Letters.
-  const wordGap = Math.min(isWide ? 56 : 48, window.height * (isWide ? 0.07 : 0.057));
-  const panelGap = Math.min(isWide ? 40 : 36, window.height * (isWide ? 0.05 : 0.043));
-  const tileGap = isWide ? 12 : 6;
-
-  const contentWidth = window.width - insets.left - insets.right - sidePadding * 2;
-  const messageSize = isWide ? 22 : 19;
-  const messageLineHeight = Math.round(messageSize * 1.4);
-  // Always as tall as the longest message, so the Letters stay still when it changes.
-  const messageHeight = messageLineHeight * (contentWidth < oneLineMinWidth ? 2 : 1);
-
-  const heightForTiles =
-    window.height -
-    insets.top -
-    insets.bottom -
-    spacing.top -
-    layout.minTouchTarget -
-    spacing.belowTopBar -
-    spacing.bottom -
-    wordGap -
-    panelGap * 2 -
-    messageHeight -
-    layout.minTouchTarget;
-
-  const { phone, wide } =
+  const layout = useGameLayout();
+  const { width, height } = useWindowDimensions();
+  const { isWide, isShort, contentWidth, heightBelowTopBar, rowGap } = layout;
+  const { tall, wide, lettersPerRow } =
     largestTiles.find(({ letters }) => wordLength >= letters) ?? largestTiles[0];
-  const largest = isWide ? wide : phone;
-  const tileWidth = Math.floor(
-    Math.min(
-      largest.tile,
-      (contentWidth - tileGap * (wordLength - 1)) / wordLength,
-      heightForTiles / 2,
-    ),
+
+  // Wide windows have room for the whole Mix in one row, with tiles as large as the Places.
+  const wideTile = Math.min(width * wide, height * 0.29);
+  const largest = isWide
+    ? { place: wideTile, mix: wideTile }
+    : { place: contentWidth * tall.place, mix: contentWidth * tall.mix };
+  const mixPerRow = isWide ? wordLength : lettersPerRow;
+  const mixRows = Math.ceil(wordLength / mixPerRow);
+  const placeGap = isWide ? 12 : 8;
+  const mixGap = isWide ? 12 : 10;
+
+  // Small enough for the longest message to stay in one line.
+  const messageSize = Math.round(
+    isWide ? between(18, height * 0.032, 30) : between(16, contentWidth * 0.0525, 28),
+  );
+  const messageLine = Math.round(messageSize * 1.4);
+  const partGap = isWide ? height * 0.05 : rowGap;
+
+  const heightForTiles = heightBelowTopBar - messageLine - partGap * 2 - mixGap * mixRows;
+  const scale = Math.min(1, heightForTiles / (largest.place + largest.mix * mixRows));
+  const placeWidth = Math.min(
+    largest.place * scale,
+    (contentWidth - placeGap * (wordLength - 1)) / wordLength,
   );
 
+  const wideTitle = isShort ? 40 : between(48, height * 0.11, 110);
+  const titleSize = Math.round(isWide ? wideTitle : between(44, contentWidth * 0.15, 80));
+
   return {
-    isRoomy,
-    wordGap,
-    panelGap,
-    tile: {
-      tileWidth,
-      tileGap,
-      letterSize: (largest.letter / largest.tile) * tileWidth,
-    },
-    message: { fontSize: messageSize, lineHeight: messageLineHeight, minHeight: messageHeight },
-    topBarPadding: {
-      paddingTop: insets.top + spacing.top,
-      paddingLeft: insets.left + sidePadding,
-      paddingRight: insets.right + sidePadding,
-    },
-    contentPadding: {
-      paddingTop: spacing.belowTopBar,
-      paddingBottom: insets.bottom + spacing.bottom,
-      paddingLeft: insets.left + sidePadding,
-      paddingRight: insets.right + sidePadding,
-    },
+    layout,
+    /** Between the parts. Tall windows spread them over the height instead. */
+    partGap: isWide ? partGap : undefined,
+    places: findTileLayout(placeWidth, placeGap),
+    mix: { ...findTileLayout(largest.mix * scale, mixGap), lettersPerRow: mixPerRow },
+    message: { fontSize: messageSize, lineHeight: messageLine },
+    title: { fontSize: titleSize, lineHeight: Math.round(titleSize * 1.05) },
   };
 }
 
-export type TileLayout = ReturnType<typeof useWordMixLayout>['tile'];
-export type MessageLayout = ReturnType<typeof useWordMixLayout>['message'];
+const findTileLayout = (width: number, tileGap: number) => {
+  const tileWidth = Math.floor(width);
+  return { tileWidth, tileGap, letterSize: tileWidth * 0.63 };
+};
+
+export type TileLayout = ReturnType<typeof findTileLayout>;
+export type MixLayout = ReturnType<typeof useWordMixLayout>['mix'];

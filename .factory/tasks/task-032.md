@@ -5,10 +5,10 @@ Move the two tile games to the full-screen layout. The tiles to pick from become
 
 ## Context
 
-- [ ] Read .factory/docs/app.md — always
-- [ ] Read .factory/docs/frontend.md — file structure, Buttons and drag
-- [ ] Read .factory/docs/ux.md — both games and Accessibility
-- [ ] Look at mockups/word-mix.html and mockups/make-the-number.html in a browser
+- [x] Read .factory/docs/app.md — always
+- [x] Read .factory/docs/frontend.md — file structure, Buttons and drag
+- [x] Read .factory/docs/ux.md — both games and Accessibility
+- [x] Look at mockups/word-mix.html and mockups/make-the-number.html in a browser
 
 ## Scope
 
@@ -31,15 +31,15 @@ Move the two tile games to the full-screen layout. The tiles to pick from become
 
 ## Acceptance Criteria
 
-- [ ] At 390×844 and 1280×800 both match their mockups for all levels, wrong and solved, apart from the differences in Notes
-- [ ] Tiles are larger than before at 390×844, 768×1024, 1280×800 and 1920×1080, and no smaller at 320×568 and 568×320
-- [ ] Everything fits without scrolling at all of those sizes, for all levels, playing and solved
-- [ ] A Letter or Number dragged from a large tile to a smaller Place lands where it is dropped, also from the second row
-- [ ] Tapping, keyboard focus, Hint, the shake and announcements work as before
-- [ ] `useWideLayout` and layout values that no game uses any more are removed
-- [ ] Type check passes
-- [ ] Build succeeds
-- [ ] Lint passes
+- [x] At 390×844 and 1280×800 both match their mockups for all levels, wrong and solved, apart from the differences in Notes
+- [x] Tiles are larger than before at 390×844, 768×1024, 1280×800 and 1920×1080, and no smaller at 320×568 and 568×320
+- [x] Everything fits without scrolling at all of those sizes, for all levels, playing and solved
+- [x] A Letter or Number dragged from a large tile to a smaller Place lands where it is dropped, also from the second row
+- [x] Tapping, keyboard focus, Hint, the shake and announcements work as before
+- [x] Shared components and layout values that nothing uses any more are removed
+- [x] Type check passes
+- [x] Build succeeds
+- [x] Lint passes
 
 ## Empty, Error, Loading and Animation
 - No change.
@@ -55,3 +55,12 @@ Differences from the mockups:
 - Dragging is kept, so the messages stay "Drag or tap the letters into order." and similar.
 - Levels of Make the Number keep their names, Easy to Master.
 - "Play again" stays below Next after the last Word or Puzzle.
+
+What was built:
+- `useWideLayout` stays: the directory, Details and About use it. Removed: `GameTopBar`, `PanelButton`, and the old board and game widths in `theme.ts`.
+- On tall windows the sizes grow with the width, so tablets have larger tiles too.
+- Difference from the mockup: on wide windows below 480 high, the message is next to the Target and the Signs next to the Numbers. In one column the Signs would be about 33 px.
+- New: a dragged tile shrinks to the size of the Place it is over. At its full size it hid the Place on phones.
+- Tile sizes were compared with the old layout for all levels at eight sizes. All are larger, or the same at 320×568 and 568×320. Only the Target text is smaller on those two.
+- Checked in Chrome only: all levels at eight sizes, and whole Play Sessions of five at 390×844, 320×568, 768×1024, 1280×800 and 568×320, with dragging from both rows, dragging out, tapping and Hint. Placing by keyboard, with focus moving on, was tried in both games. The other five games were played again after the last change to the shared parts.
+- Not checked: fingers, screen readers, very large text, and Android and iPhone, beyond that they build.

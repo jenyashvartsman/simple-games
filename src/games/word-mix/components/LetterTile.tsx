@@ -14,6 +14,8 @@ import type { TileLayout } from './useWordMixLayout';
 type LetterTileProps = TileLayout & {
   ref?: Ref<ComponentRef<typeof View>>;
   letter: Letter;
+  /** Between rows, if there are more than one. */
+  rowGap?: number;
   /** Read by screen readers, such as "Take back F". */
   label: string;
   isSolved?: boolean;
@@ -37,6 +39,7 @@ export function LetterTile({
   tileWidth,
   tileGap,
   letterSize,
+  rowGap = 0,
   onPress,
   onGrab,
 }: LetterTileProps) {
@@ -62,7 +65,7 @@ export function LetterTile({
       />
     </Animated.View>
   );
-  const cellStyle = { paddingHorizontal: tileGap / 2 };
+  const cellStyle = { paddingHorizontal: tileGap / 2, paddingVertical: rowGap / 2 };
 
   // The label of the whole row says the solved Word, so its Letters are not read out again.
   if (isSolved) {

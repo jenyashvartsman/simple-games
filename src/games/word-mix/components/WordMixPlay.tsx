@@ -1,13 +1,16 @@
-import { useEffect, useRef, useState, type ComponentRef } from 'react';
-import { AccessibilityInfo, Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { AccessibilityInfo, Platform, StyleSheet, View } from 'react-native';
 
-import { GameTopBar } from '@/shared/components/GameTopBar';
+import { HintIcon } from '@/shared/components/icons/HintIcon';
+import { RoundIconButton } from '@/shared/components/RoundIconButton';
 import { DraggedItem } from '@/shared/drag/DraggedItem';
 import { grabbingCursor } from '@/shared/drag/dragCursor';
 import { findCenter } from '@/shared/drag/findCenter';
 import { findClosest, type ScreenPoint } from '@/shared/drag/findClosest';
 import { useDrag } from '@/shared/drag/useDrag';
-import { useGameMotion } from '@/shared/motion/useGameMotion';
+import { CenteredMessage } from '@/shared/game-layout/CenteredMessage';
+import { EndButtons } from '@/shared/game-layout/EndButtons';
+import { StackedGameLayout } from '@/shared/game-layout/StackedGameLayout';
 
 import type { PlayProps } from '../../game.types';
 import { useWordMixSession } from '../state/useWordMixSession';
@@ -16,8 +19,6 @@ import { findWordList } from '../wordMixLevels';
 import { wordMixText } from '../wordMixText';
 import { LetterFace } from './LetterFace';
 import { LetterMix } from './LetterMix';
-import { PlayingPanel } from './PlayingPanel';
-import { SolvedPanel } from './SolvedPanel';
 import { useLetterFocus } from './useLetterFocus';
 import { useWordMixLayout } from './useWordMixLayout';
 import { WordPlaces } from './WordPlaces';
@@ -44,26 +45,22 @@ export function WordMixPlay({
     nextWord,
     playAgain,
   } = useWordMixSession(findWordList(level), onFinish);
-  const { isRoomy, wordGap, panelGap, tile, message, topBarPadding, contentPadding } =
-    useWordMixLayout(mixedWord.word.length);
+  const { layout, partGap, places, mix, message, title } = useWordMixLayout(mixedWord.word.length);
   const { wordRow, keepMixButton, keepPlaceButton, beforeMove } = useLetterFocus(
     mixedWord,
     isSolved,
   );
   const [isLetterHeld, setIsLetterHeld] = useState(false);
-  const { enter } = useGameMotion();
-  const scrollArea = useRef<ComponentRef<typeof ScrollView>>(null);
-
-  const { tileWidth, tileGap, letterSize } = tile;
   const findPlaceAt = (letterCenter: ScreenPoint): number | null => {
     if (!wordRow.current) return null;
     const row = findCenter(wordRow.current);
-    const { places } = mixedWord;
-    const placeCenters = places.map((_, placeIndex) => ({
-      x: row.x + (placeIndex - (places.length - 1) / 2) * (tileWidth + tileGap),
+    const { word } = mixedWord;
+    const placeCenters = Array.from(word, (_, placeIndex) => ({
+      x: row.x + (placeIndex - (word.length - 1) / 2) * (places.tileWidth + places.tileGap),
       y: row.y,
     }));
-    return findClosest(letterCenter, placeCenters, tileWidth);
+    // As soon as a Letter from the Mix touches a Place.
+    return findClosest(letterCenter, placeCenters, (places.tileWidth + mix.tileWidth) / 2);
   };
   // What is dragged is a Letter, by its position in the Mix, and its target is a Place.
   const { drag, grab, dragArea } = useDrag<number, number>({
@@ -82,13 +79,6 @@ export function WordMixPlay({
       { queue: true },
     );
   }, [isSolved, isWrong]);
-
-  // On a very short screen the Next button is below the Word, so bring it into view.
-  useEffect(() => {
-    const animated = enter > 0;
-    if (isSolved) scrollArea.current?.scrollToEnd({ animated });
-    else scrollArea.current?.scrollTo({ y: 0, animated });
-  }, [isSolved, enter]);
 
   const place = (mixPosition: number) => {
     beforeMove({ type: 'placed', mixPosition });
@@ -112,31 +102,52 @@ export function WordMixPlay({
     playAgain();
   };
 
+  // As big as where it was picked up. Over a Place it is as big as that, so it does not hide it.
+  const isLikePlace =
+    drag !== null && (drag.target !== null || mixedWord.places.includes(drag.item));
+  const draggedTile = isLikePlace ? places : mix;
+
+  const { play, solved } = wordMixText;
+  const findNextButton = () => {
+    if (!isFinished) return { nextLabel: solved.nextWord, onNext: openNextWord };
+    if (!nextLevel) return { nextLabel: solved.allGames, onNext: onAllGames };
+    return { nextLabel: solved.nextLevel(nextLevel.name), onNext: onNextLevel };
+  };
+
   return (
     <View {...dragArea} style={[styles.playArea, drag && grabbingCursor]}>
-      <View style={topBarPadding}>
-        <GameTopBar
-          status={level.name}
-          isPlain
-          count={{
-            text: wordMixText.play.wordCount(wordNumber, wordCount),
-            label: wordMixText.play.wordCountLabel(wordNumber, wordCount),
-          }}
-          onStop={onStop}
-        />
-      </View>
-      <ScrollView
-        ref={scrollArea}
-        alwaysBounceVertical={false}
-        scrollEnabled={!isLetterHeld}
-        contentContainerStyle={[styles.content, contentPadding]}
+      <StackedGameLayout
+        layout={layout}
+        backgroundColor={wordMixColors.background}
+        topBar={{
+          status: level.name,
+          count: {
+            text: play.wordCount(wordNumber, wordCount),
+            label: play.wordCountLabel(wordNumber, wordCount),
+          },
+          actions: isSolved
+            ? []
+            : [
+                <RoundIconButton
+                  key="hint"
+                  label={play.hint}
+                  icon={<HintIcon />}
+                  onPress={hint}
+                  onDark
+                  backgroundColor={wordMixColors.place}
+                />,
+              ],
+          onStop,
+        }}
+        gap={partGap}
+        isTouched={isLetterHeld}
       >
         <WordPlaces
           ref={wordRow}
           mixedWord={mixedWord}
           isSolved={isSolved}
           isWrong={isWrong}
-          tile={tile}
+          tile={places}
           draggedLetter={draggedLetter}
           targetPlace={drag ? drag.target : null}
           onPlaceButton={keepPlaceButton}
@@ -144,42 +155,45 @@ export function WordMixPlay({
           onGrab={grab}
         />
         {!isSolved && (
-          <View style={{ marginTop: wordGap }}>
-            <LetterMix
-              mixedWord={mixedWord}
-              tile={tile}
-              draggedLetter={draggedLetter}
-              onMixButton={keepMixButton}
-              onPlace={place}
-              onGrab={grab}
+          <LetterMix
+            mixedWord={mixedWord}
+            mixLayout={mix}
+            draggedLetter={draggedLetter}
+            onMixButton={keepMixButton}
+            onPlace={place}
+            onGrab={grab}
+          />
+        )}
+        <View accessibilityLiveRegion="polite">
+          {isSolved ? (
+            <CenteredMessage text={solved.title} isCheer {...title} />
+          ) : (
+            <CenteredMessage text={isWrong ? play.notQuite : play.putInOrder} {...message} />
+          )}
+        </View>
+        {isSolved && (
+          <View style={styles.buttons}>
+            <EndButtons
+              layout={layout}
+              {...findNextButton()}
+              againLabel={solved.playAgain}
+              onAgain={isFinished ? openNewWords : undefined}
+              isInRow={layout.isWide && layout.isShort}
+              isLarge
             />
           </View>
         )}
-        <View
-          accessibilityLiveRegion="polite"
-          style={[styles.panel, { marginTop: isSolved ? wordGap : panelGap }]}
-        >
-          {isSolved ? (
-            <SolvedPanel
-              isFinished={isFinished}
-              isRoomy={isRoomy}
-              nextLevel={nextLevel}
-              onNextWord={openNextWord}
-              onNextLevel={onNextLevel}
-              onAllGames={onAllGames}
-              onPlayAgain={openNewWords}
-            />
-          ) : (
-            <PlayingPanel isWrong={isWrong} gap={panelGap} message={message} onHint={hint} />
-          )}
-        </View>
-      </ScrollView>
+      </StackedGameLayout>
       {drag && (
-        <DraggedItem center={drag.centerInArea} size={tileWidth} borderRadius={tileWidth * 0.22}>
+        <DraggedItem
+          center={drag.centerInArea}
+          size={draggedTile.tileWidth}
+          borderRadius={draggedTile.tileWidth * 0.22}
+        >
           <LetterFace
             letter={mixedWord.mix[drag.item]}
-            tileWidth={tileWidth}
-            letterSize={letterSize}
+            tileWidth={draggedTile.tileWidth}
+            letterSize={draggedTile.letterSize}
           />
         </DraggedItem>
       )}
@@ -188,7 +202,6 @@ export function WordMixPlay({
 }
 
 const styles = StyleSheet.create({
-  playArea: { flex: 1, backgroundColor: wordMixColors.background },
-  content: { flexGrow: 1, alignItems: 'center', justifyContent: 'center' },
-  panel: { alignSelf: 'stretch' },
+  playArea: { flex: 1 },
+  buttons: { width: '100%', maxWidth: 520, alignSelf: 'center' },
 });

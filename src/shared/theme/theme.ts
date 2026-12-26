@@ -49,9 +49,6 @@ export const radii = {
 export const layout = {
   sideBySideMinWidth: 700,
   pageMaxWidth: 1240,
-  gameMaxWidth: 1100,
-  boardMaxWidth: 620,
-  boardMaxHeightRatio: 0.76,
   minTouchTarget: 56,
   gameTextSize: 21,
 } as const;

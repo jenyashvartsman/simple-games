@@ -71,7 +71,7 @@ The play area fills the screen, and everything else takes as little room as it c
 - The play area stays still when the message or the buttons change, also at the end of a level.
 - Below 700 high on tall windows and 480 on wide ones, texts, buttons and spaces shrink. Everything fits without scrolling from 320×568 and 568×320 up, unless the device uses very large text.
 - Below 600 high on tall windows, a message may leave out its text and keep its title.
-- Block Swap, Garden Maze, Finish the Picture and Connect the Dots use this layout. Hanoi Tower has the same sizes, but its top bar is above everything on wide windows too. Word Mix and Make the Number move to it in Task 032; until then their own sections below apply.
+- Block Swap, Garden Maze, Finish the Picture and Connect the Dots are placed this way. Hanoi Tower, Word Mix and Make the Number have the same sizes, but one column on every window: the top bar is above everything, and Hint is a round button with a light bulb in it.
 
 ### Game (Block Swap)
 - Status: "Moves N".
@@ -108,28 +108,44 @@ The Board has a padding of 5 on tall windows and 8 on wide ones. Corners and edg
 - A Maze keeps its shape when the window turns, and is drawn as large as fits.
 
 ### Game (Word Mix)
-- Top bar: Stop (X) on the left, the level name in the center with no background behind it, and the word count on the right, such as "1/5".
+- Top bar: Stop (X) on the left, the level name and the word count in the center, such as "Easy 1/5", and a round Hint button on the right until the Word is solved.
 - Two rows of square Letter tiles: the Places on top, the Mix below. An empty Place has a dashed outline. A Letter that has been used leaves a faded gap in the Mix.
-- Playing: "Drag or tap the letters into order." and a Hint button. The mockup has tapping only.
-- A dragged Letter follows the finger in front of everything, with a shadow, and leaves a faded copy behind. The Place it would go into has a yellow edge.
+- Playing: "Drag or tap the letters into order." The mockup has tapping only.
+- A dragged Letter follows the finger in front of everything, with a shadow, and leaves a faded copy behind. The Place it would go into has a yellow edge. Over a Place, the Letter is as small as the Place, so it does not hide it. It goes in as soon as the two touch.
 - There is no picture clue and no Start over.
 - All Places full but wrong: the row of Places shakes, with "Not quite! Move or tap a letter."
 - Solved: the tiles turn green, with "You got it!" and a large "Next word" button. After the fifth Word it is "Next: Medium", or "All games" after Hard, with a smaller "Play again" button. The mockup has only one button.
-- Largest tiles on phones: 104 with 3 Letters, 64 with 5, 46 with 7, with a gap of 6. On wide windows: 140, 116 and 96, with a gap of 12. They shrink to fit narrow or short screens, where the space between the rows shrinks too.
-- One centered column at every width, not side by side. The gap beside a Letter can be tapped too.
+- Largest tiles with 3, 5 or 7 Letters:
+
+| | Tall, in a content width of 374 | Wide |
+|---|---|---|
+| Places | 116, 68 or 46, gap 8 | 21%, 16.5% or 12.2% of the width, at most 29% of the height, gap 12 |
+| Mix | 172, 114 or 84, gap 10, with 2, 3 or 4 in a row | As the Places, in one row |
+
+- On tall windows the sizes grow and shrink with the width. All tiles shrink if the window is too short for them.
+- The gap beside a Letter can be tapped too.
 - Stopping before the fifth Word saves nothing. The next visit starts at word 1 with new Words.
 
 ### Game (Make the Number)
-- Top bar as in Word Mix: Stop, the level name and the count, such as "1/5".
-- From top to bottom: "Make" and the Target, the Answer, the Numbers, the Signs, a message and a Hint button. Easy has no row of Signs. There is no Start over.
+- Top bar as in Word Mix, with the count below the level name.
+- From top to bottom: "Make" in front of the Target, the Answer, the Numbers, the Signs and a message. Easy has no row of Signs. There is no Start over.
 - Places have a dashed outline: square for a Number, round for a Sign. A Number that has been used leaves a faded gap.
 - Playing: "Drag or tap three numbers and two signs." The mockup has tapping only.
-- A dragged Number or Sign follows the finger in front of everything, with a shadow, and leaves a faded copy behind. A Sign to pick from stays as it is. The Place it would go into has a yellow edge.
+- A dragged Number or Sign follows the finger in front of everything, with a shadow, and leaves a faded copy behind. A Sign to pick from stays as it is. Places work as in Word Mix: a yellow edge, and what is over them is as small as they are.
 - Full but wrong: the Answer shakes, with "That makes 19. Try changing it." If working from left to right gives something else, it is "× goes first. That makes 19." A total below zero reads "less than 0".
 - Solved: the Numbers turn green, with "You made 50!" and a large "Next number" button. After the fifth Puzzle it is "Next: Medium", or "All games" after Master, with a smaller "Play again" button. The mockup has only one button.
 - Stopping before the fifth Puzzle saves nothing.
-- Largest sizes, phone / wide: Target text 104 / 120; Answer Numbers 78 / 112 and Signs 44 / 60; Numbers to pick 76 with four, 64 with five or six / 96; Signs to pick 64. Phones break the Answer after the third Number, and show six Numbers in two rows.
-- Everything fits without scrolling from 320×568 and 568×320 up. On short screens "Make" moves in front of the Target, Hint moves next to the Signs, and sizes shrink. In phone landscape the Target and Answer are on the left and the rest on the right.
+- Largest sizes:
+
+| | Tall, in a content width of 374 | Wide |
+|---|---|---|
+| Target text | 116 | 17% of the height |
+| Answer Numbers | 82, three in a row | 17%, 14.4% or 11.6% of the width with 3, 4 or 5, at most 20% of the height |
+| Answer Signs | 55% of the Numbers | 55% of the Numbers |
+| Numbers to pick | 138, 108 or 102 with 4, 5 or 6, in two rows | 14% of the width, at most 19% of the height |
+| Signs to pick | 76 | 9% of the width, at most 12% of the height |
+
+- On tall windows below 700 high, the Numbers to pick give up the most, so that the Answer and the Signs stay easy to tap. On wide windows below 480 high, the message is next to the Target, and the Signs next to the Numbers.
 - The gaps beside Numbers and Signs can be tapped too.
 
 ### Game (Finish the Picture)
@@ -178,16 +194,6 @@ The Board has a padding of 5 on tall windows and 8 on wide ones. Corners and edg
 | Pegs, at 18, 50 and 82 across | 71 high, 3.2 wide | 68 high or up to the message, 22 px wide |
 
 - The Stand is at most 1.2 times as high as wide on tall windows. It has corner radius 28, or 36 on wide windows.
-
-### Board sizing
-| | Stacked | Side by side |
-|---|---|---|
-| Board width | Window width minus side padding | Smaller of 620 and 76% of window height |
-| Side padding | 16, down to 8 for 10×10 | 16–32 |
-| Board padding | 10 at 3×3, down to 5 at 10×10 | 14 at 3×3, shrinking with size |
-| Gap around each block | 4 at 3×3, down to 1 at 10×10 | 6 at 3×3, shrinking with size |
-
-These sizes are for the games that have not moved to the Game Layout yet.
 
 ## Color & Typography
 
