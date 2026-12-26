@@ -9,4 +9,30 @@ export const brickBreakerText = {
     hard: { name: 'Hard', ball: 'fast ball' },
   },
   howToPlay: 'Slide the paddle to bounce the ball. Break every colored brick to win!',
+  play: {
+    boardCount: (levelName: string, boardNumber: number, boards: number) =>
+      `${levelName} ${boardNumber}/${boards}`,
+    boardCountLabel: (boardNumber: number, boards: number, toGo: string) =>
+      `Board ${boardNumber} of ${boards}, ${toGo}`,
+    bricksToGo: (bricks: number) => `${bricks} ${bricks === 1 ? 'brick' : 'bricks'} to go`,
+    allDone: 'All done!',
+    howToStart: 'Slide the paddle, then tap to start.',
+    grayBricks: 'Gray ones never break! Tap to start.',
+    dropped: 'Oops! Tap to try again.',
+    startOver: 'Start over',
+    board: 'Bricks, a paddle and a ball.',
+    boardKeys: 'The left and right arrows slide the paddle, and space starts the ball.',
+  },
+  cleared: {
+    title: 'You did it!',
+    score: (drops: number) => {
+      if (drops === 0) return 'You never dropped the ball!';
+      return `You dropped the ball ${drops === 1 ? 'once' : `${drops} times`}.`;
+    },
+    nextBoard: 'Next bricks',
+    doAgain: 'Do it again',
+    nextLevel: (levelName: string) => `Next: ${levelName}`,
+    allGames: 'All games',
+    playAgain: 'Play again',
+  },
 } as const;

@@ -85,6 +85,7 @@ export const durations = {
   pickUp: 150,
   mouseStep: 180,
   ringSlide: 220,
+  brickBreak: 180,
   shake: 400,
   reveal: 350,
   glow: 1100,

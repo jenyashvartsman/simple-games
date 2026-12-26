@@ -54,8 +54,8 @@ export type PickRandom = () => number;
 
 /** The width depends on the window, within limits that keep the Board playable. */
 export const boardShapes = {
-  tall: { height: 200, paddleTop: 181, minWidth: 85, maxWidth: 150 },
-  wide: { height: 130, paddleTop: 117, minWidth: 170, maxWidth: 310 },
+  tall: { height: 200, paddleTop: 181, paddleHeight: 5, minWidth: 85, maxWidth: 150 },
+  wide: { height: 130, paddleTop: 117, paddleHeight: 4.7, minWidth: 170, maxWidth: 310 },
 } as const;
 
 export const ballRadius = 3;

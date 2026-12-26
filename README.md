@@ -2,7 +2,7 @@
 
 A small collection of simple games for kids aged 4–10, on Android, iPhone, tablets and the web. No ads, no sign-up, no tracking, and it works offline. It has eight games: Block Swap, a color-sorting puzzle; Garden Maze, where a mouse looks for cheese in the dark; Word Mix, where the letters of a word go back in order; Make the Number, where a child adds, subtracts and multiplies to reach a big number; Finish the Picture, where a child draws the missing half of a picture; Connect the Dots, where a child joins numbered dots to find a hidden picture; Hanoi Tower, where a child moves a tower ring by ring to another peg; and Brick Breaker, where a child bounces a ball to break rows of bricks.
 
-Seven games are playable at every level; Brick Breaker is being built. The app is not released yet, and has been checked on the web only. See [.factory/status.md](.factory/status.md) for progress.
+All eight games are playable at every level. The app is not released yet, and has been checked on the web only. See [.factory/status.md](.factory/status.md) for progress.
 
 ## Features
 
@@ -51,7 +51,7 @@ Install packages with `npx expo install <package>` so versions match the Expo SD
 
 ## Architecture
 
-One React Native app built with Expo and TypeScript. There is no backend: everything runs and stays on the device.
+One React Native app built with Expo and TypeScript. There is no backend: everything runs and stays on the device. Games in constant motion, such as Brick Breaker, are drawn on a canvas: the browser's own on the web, and Skia on Android and iPhone.
 
 | Folder | Contents |
 |---|---|

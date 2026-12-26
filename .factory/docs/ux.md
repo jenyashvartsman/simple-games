@@ -404,7 +404,7 @@ Every visible button reacts to touch, in the app shell and in every game, includ
 - Hanoi Tower: each Peg is a button such as "Peg 3, with the star, 2 rings, size 1 on top", which also says when its Top Ring is picked up and what a Hint shows. Messages and the result are announced.
 - Hanoi Tower by keyboard: Enter or Space on a Peg picks up its Top Ring, and on another Peg puts it there. When the Tower is moved, focus goes to the Stand, just before the Next button; after "Play again" it goes to the first Peg.
 - Brick Breaker: the Board says how to play it by keyboard. The messages and the result are announced, and the count reads "Board 1 of 3, 25 bricks to go". **Following the Ball needs sight.** This is an exception to the rules here, like drawing in Finish the Picture.
-- Brick Breaker by keyboard: Left and Right slide the Paddle for as long as they are held, and Space or Up launches the Ball, wherever the focus is. When a Board is cleared, focus goes to the result, just before the Next button; a new Board has the focus itself.
+- Brick Breaker by keyboard: Left and Right slide the Paddle for as long as they are held, and Space or Up launches the Ball, wherever the focus is. Space on a button presses that button. When a Board is cleared, focus goes to the result, just before the Next button; a new Board has the focus itself.
 - Icon-only buttons have labels: "Back to all games", "Stop playing".
 - On the web, everything works by keyboard with a visible 4 px focus ring, except drawing in Finish the Picture.
 

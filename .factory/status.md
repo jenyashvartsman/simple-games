@@ -3,15 +3,15 @@
 ## Current Phase
 `BOOTSTRAP` → `FILL DOCS` → `DISCOVERY` → `SKILLS` → `TASKS` → `EXECUTE` → `EXTRACT`
 
-Current: **EXECUTE**
+Current: **EXTRACT**
 
 ## Current Task
-034 — Brick Breaker: Play
+None
 
 ## Factory Phase (execution)
 `INIT` → `SCAFFOLD` → `CORE` → `FEATURES` → `POLISH`
 
-Current: **FEATURES**
+Current: **POLISH**
 
 ## Completed Tasks
 
@@ -53,15 +53,15 @@ Current: **FEATURES**
 | 031 | Hanoi Tower: Bigger Stand | 2026-12-25 |
 | 032 | Word Mix and Make the Number: Bigger Tiles | 2026-12-25 |
 | 033 | Brick Breaker: Art and Rules | 2026-12-25 |
+| 034 | Brick Breaker: Play | 2026-12-25 |
 
 ## Pending Tasks
 
 | Task | Title | Phase |
 |------|-------|-------|
-| 034 | Brick Breaker: Play | FEATURES |
 
 ## Blockers
 _None_
 
 ## Last Note
-Task 033 is done: Brick Breaker is in the Games Directory with its levels and rules. Task 034 makes it playable.
+Task 034 is done: Brick Breaker is playable at every level, drawn on a canvas. The canvas for Android and iPhone still has to be tried on a real phone.

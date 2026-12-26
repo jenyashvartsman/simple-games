@@ -271,7 +271,8 @@ src/
 │       ├── logic/                        ← pure functions, no React
 │       │   ├── board.types.ts            ← also the measures of a Board
 │       │   ├── buildBoard.ts             ← every Brick in place, from a plan
-│       │   ├── resizeBoard.ts            ← as wide as the window allows
+│       │   ├── findBoardWidth.ts         ← as wide as the window allows, within limits
+│       │   ├── resizeBoard.ts
 │       │   ├── findBrickPlace.ts
 │       │   ├── findWaitingBall.ts        ← on the Paddle
 │       │   ├── slidePaddle.ts
@@ -287,6 +288,12 @@ src/
 │       │   └── useBrickBreakerSession.ts
 │       └── components/
 │           ├── BrickBreakerPlay.tsx      ← the whole play area
+│           ├── Board.tsx                 ← the canvases, and playing on them
+│           ├── paintBoard.ts             ← what the Bricks, the Paddle and the Ball look like
+│           ├── useSteering.ts            ← slides the Paddle with a finger or the mouse
+│           ├── usePaddleKeys.ts          ← and with the arrow keys, web only
+│           ├── ClearedPanel.tsx          ← result, Next, Do it again
+│           ├── useBrickBreakerLayout.ts  ← sizes of the Board and the texts for the window
 │           ├── BrickBreakerPicture.tsx   ← picture for the card and details
 │           ├── BrickBreakerHowToPlay.tsx
 │           └── BallFace.tsx              ← shapes only, for use inside an Svg
@@ -322,6 +329,12 @@ src/
     │   ├── GameMessage.tsx               ← title and text
     │   ├── GameButton.tsx                ← the large buttons, such as Start over and Done
     │   └── EndButtons.tsx                ← Next and the smaller button below it
+    ├── canvas/                           ← for games in constant motion
+    │   ├── brush.types.ts                ← what a game paints with, the same on every platform
+    │   ├── gameCanvas.types.ts
+    │   ├── GameCanvas.tsx                ← Skia, on Android and iPhone. The only file that imports it
+    │   ├── GameCanvas.web.tsx            ← the browser's own canvas
+    │   └── useFrames.ts                  ← calls the game before each frame
     ├── drag/                             ← dragging next to tapping, for games made of buttons
     │   ├── useDrag.ts                    ← tells a drag from a tap, and follows one finger
     │   ├── findCenter.ts                 ← the middle of a view, on the screen
@@ -404,6 +417,15 @@ No automated tests: no test files, test libraries or test scripts. Each task is 
 - React Native `StyleSheet`, declared at the bottom of the component file.
 - Colors, fonts, radii and durations come from `theme.ts`; no raw color values in components, except inside block faces and pictures.
 - Wide and stacked layouts use `useWideLayout`, not platform checks. The Game screen uses `useGameLayout`, which looks at the shape of the window.
+
+## Canvas
+For games where things move all the time. `architecture.md` says why there are two canvases.
+
+- Paint with the `Brush` that `GameCanvas` passes to `onPaint`. Never import Skia in a game, or it gets into the web version.
+- Keep what moves in a ref, change it in `useFrames`, and call `repaint()`. React must not render on every frame.
+- Put what changes on every frame on its own canvas, on top of what changes now and then.
+- `useFrames` runs only while something moves.
+- A change to `Brush` must be made in both canvases, and checked on a phone too.
 
 ## Buttons
 Every visible button has the feedback described in ux.md. Never use a bare `Pressable` for one.
