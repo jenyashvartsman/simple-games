@@ -3,10 +3,10 @@
 ## Current Phase
 `BOOTSTRAP` → `FILL DOCS` → `DISCOVERY` → `SKILLS` → `TASKS` → `EXECUTE` → `EXTRACT`
 
-Current: **EXTRACT**
+Current: **EXECUTE**
 
 ## Current Task
-None
+037 — Space Fighter: Art and Rules
 
 ## Factory Phase (execution)
 `INIT` → `SCAFFOLD` → `CORE` → `FEATURES` → `POLISH`
@@ -61,6 +61,8 @@ Current: **POLISH**
 
 | Task | Title | Phase |
 |------|-------|-------|
+| 037 | Space Fighter: Art and Rules | POLISH |
+| 038 | Space Fighter: Play | POLISH |
 
 ## Blockers
 _None_
