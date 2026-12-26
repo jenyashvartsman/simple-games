@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
-import { gameLayout } from '../theme/theme';
 import { PlayTopBar, type PlayTopBarProps } from './PlayTopBar';
+import { StackedGameLayout } from './StackedGameLayout';
 import type { GameLayoutSizes } from './useGameLayout';
 
 /** Room for focus rings, which a ScrollView would cut off. */
@@ -54,37 +54,25 @@ export function GameLayout({
     );
   }
 
-  const { paddingTop, paddingBottom, ...sides } = edges;
   return (
-    <View style={[styles.screen, { backgroundColor, paddingTop }]}>
-      <View style={sides}>
-        <PlayTopBar {...topBar} />
-      </View>
-      <ScrollView
-        alwaysBounceVertical={false}
-        scrollEnabled={!isTouched}
-        style={styles.fill}
-        contentContainerStyle={[styles.tallContent, sides, { gap: rowGap, paddingBottom }]}
-      >
-        <View style={[styles.slot, { minHeight: messageHeight }]}>{messageView}</View>
-        <View style={[styles.area, { height: area.height }]}>{children}</View>
-        <View style={[styles.slot, { minHeight: buttonsHeight }]}>{buttons}</View>
-      </ScrollView>
-    </View>
+    <StackedGameLayout
+      layout={layout}
+      backgroundColor={backgroundColor}
+      topBar={topBar}
+      isTouched={isTouched}
+    >
+      <View style={[styles.slot, { minHeight: messageHeight }]}>{messageView}</View>
+      <View style={[styles.area, { height: area.height }]}>{children}</View>
+      <View style={[styles.slot, { minHeight: buttonsHeight }]}>{buttons}</View>
+    </StackedGameLayout>
   );
 }
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  fill: { flex: 1 },
   wide: { flexDirection: 'row', justifyContent: 'center' },
   area: { alignItems: 'center', justifyContent: 'center' },
   panel: { flexGrow: 0, flexShrink: 0, margin: -ringRoom },
   panelContent: { flexGrow: 1, justifyContent: 'space-between', padding: ringRoom },
-  tallContent: {
-    flexGrow: 1,
-    justifyContent: 'space-evenly',
-    paddingTop: gameLayout.tall.spaceBelowTopBar,
-  },
   slot: { justifyContent: 'center' },
 });

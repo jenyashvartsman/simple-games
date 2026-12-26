@@ -1,9 +1,11 @@
 import { useEffect, useRef, type ComponentRef } from 'react';
-import { AccessibilityInfo, Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { AccessibilityInfo, Platform, StyleSheet, View } from 'react-native';
 
-import { GameTopBar } from '@/shared/components/GameTopBar';
+import { HintIcon } from '@/shared/components/icons/HintIcon';
+import { StartOverIcon } from '@/shared/components/icons/StartOverIcon';
 import { isUsingKeyboard } from '@/shared/components/isUsingKeyboard';
-import { useGameMotion } from '@/shared/motion/useGameMotion';
+import { RoundIconButton } from '@/shared/components/RoundIconButton';
+import { StackedGameLayout } from '@/shared/game-layout/StackedGameLayout';
 
 import type { PlayProps } from '../../game.types';
 import { hanoiTowerColors } from '../hanoiTowerColors';
@@ -13,7 +15,7 @@ import { countFewestMoves } from '../logic/countFewestMoves';
 import type { Peg } from '../logic/tower.types';
 import { useHanoiTowerSession } from '../state/useHanoiTowerSession';
 import { MovedPanel } from './MovedPanel';
-import { PlayingPanel } from './PlayingPanel';
+import { PlayingMessage } from './PlayingMessage';
 import { Stand } from './Stand';
 import { useHanoiTowerLayout } from './useHanoiTowerLayout';
 
@@ -28,11 +30,9 @@ export function HanoiTowerPlay({
   const ringCount = findRingCount(level);
   const session = useHanoiTowerSession(ringCount, onFinish);
   const { moves, pickedUpRing, draggedTo, hint, isTooBig, isMoved } = session;
-  const screen = useHanoiTowerLayout();
-  const { isSideBySide } = screen;
-  const { enter } = useGameMotion();
+  const { layout, size, messageText, resultText } = useHanoiTowerLayout(isMoved);
+  const { isWide } = layout;
 
-  const scrollArea = useRef<ComponentRef<typeof ScrollView>>(null);
   const stand = useRef<ComponentRef<typeof View>>(null);
   const firstPegButton = useRef<ComponentRef<typeof View>>(null);
   const shouldMoveFocus = useRef(false);
@@ -46,19 +46,12 @@ export function HanoiTowerPlay({
   const message = findMessage();
   const result = moved.result(moves, countFewestMoves(ringCount));
 
-  // Android and browsers announce the live region below; iPhones have no live regions.
+  // Android and browsers announce the live regions below; iPhones have no live regions.
   const news = isMoved ? `${moved.title} ${result}` : message;
   useEffect(() => {
     if (Platform.OS !== 'ios') return;
     AccessibilityInfo.announceForAccessibilityWithOptions(news, { queue: true });
   }, [news]);
-
-  // Everything fits, unless the device uses very large text. Then bring the result into view.
-  useEffect(() => {
-    const animated = enter > 0;
-    if (isMoved) scrollArea.current?.scrollToEnd({ animated });
-    else scrollArea.current?.scrollTo({ y: 0, animated });
-  }, [isMoved, enter]);
 
   // The button just used is gone, so keyboard focus moves to the moved Tower, just before the
   // Next button, or to the first Peg of a new one.
@@ -76,61 +69,65 @@ export function HanoiTowerPlay({
     session.startOver();
   };
 
+  const playingMessage = !isMoved && <PlayingMessage message={message} text={messageText} />;
+
   return (
-    <View style={styles.playArea}>
-      <View style={screen.topBarPadding}>
-        <GameTopBar status={play.moves(moves)} isPlain onStop={onStop} />
+    <StackedGameLayout
+      layout={layout}
+      backgroundColor={hanoiTowerColors.background}
+      topBar={{
+        status: play.moves(moves),
+        actions: isMoved
+          ? []
+          : [
+              <RoundIconButton
+                key="hint"
+                label={play.hint}
+                icon={<HintIcon />}
+                onPress={session.giveHint}
+                onDark
+                backgroundColor={hanoiTowerColors.stand}
+              />,
+              <RoundIconButton
+                key="startOver"
+                label={play.startOver}
+                icon={<StartOverIcon />}
+                onPress={session.startOver}
+                onDark
+                backgroundColor={hanoiTowerColors.stand}
+              />,
+            ],
+        onStop,
+      }}
+      isTouched={draggedTo !== null}
+    >
+      {!isWide && playingMessage}
+      <Stand
+        ref={stand}
+        firstPegButton={firstPegButton}
+        session={session}
+        size={size}
+        message={isWide && playingMessage}
+        onPressPeg={pressPeg}
+      />
+      {/* Always there, so that browsers and Android announce the result. */}
+      <View accessibilityLiveRegion="polite" style={!isMoved && styles.empty}>
+        {isMoved && (
+          <MovedPanel
+            result={result}
+            nextLevelName={nextLevel?.name}
+            layout={layout}
+            text={resultText}
+            onNext={nextLevel ? onNextLevel : onAllGames}
+            onPlayAgain={playAgain}
+          />
+        )}
       </View>
-      <ScrollView
-        ref={scrollArea}
-        alwaysBounceVertical={false}
-        scrollEnabled={draggedTo === null}
-        contentContainerStyle={[
-          styles.content,
-          screen.contentPadding,
-          isSideBySide
-            ? [styles.contentSideBySide, { columnGap: screen.columnGap }]
-            : { gap: screen.spaceBelowStand },
-        ]}
-      >
-        <Stand
-          ref={stand}
-          firstPegButton={firstPegButton}
-          session={session}
-          size={screen.stand}
-          onPressPeg={pressPeg}
-        />
-        <View
-          accessibilityLiveRegion="polite"
-          style={[styles.panel, { width: screen.panelWidth }, !isSideBySide && styles.panelBelow]}
-        >
-          {isMoved ? (
-            <MovedPanel
-              result={result}
-              nextLevel={nextLevel}
-              screen={screen}
-              onNextLevel={onNextLevel}
-              onAllGames={onAllGames}
-              onPlayAgain={playAgain}
-            />
-          ) : (
-            <PlayingPanel
-              message={message}
-              screen={screen}
-              onHint={session.giveHint}
-              onStartOver={session.startOver}
-            />
-          )}
-        </View>
-      </ScrollView>
-    </View>
+    </StackedGameLayout>
   );
 }
 
 const styles = StyleSheet.create({
-  playArea: { flex: 1, backgroundColor: hanoiTowerColors.background },
-  content: { flexGrow: 1, alignItems: 'center' },
-  contentSideBySide: { flexDirection: 'row', justifyContent: 'center' },
-  panel: { justifyContent: 'center' },
-  panelBelow: { flexGrow: 1 },
+  // Out of the way, so that it takes no space.
+  empty: { position: 'absolute' },
 });

@@ -59,10 +59,10 @@ export const layout = {
 /** The Game screen, on tall windows and on windows wider than they are high. */
 export const gameLayout = {
   topBarHeight: 56,
+  spaceBelowTopBar: 12,
   playAgainHeight: 48,
   tall: {
     sidePadding: 8,
-    spaceBelowTopBar: 12,
     /** Height of the play area divided by its width, at most. */
     maxAreaRatio: 1.2,
     /** Below this height, texts, buttons and spaces shrink. */

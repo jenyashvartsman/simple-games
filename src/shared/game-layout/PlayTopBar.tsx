@@ -1,11 +1,11 @@
-import type { ReactNode } from 'react';
+import type { ReactElement } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { Body, Heading } from '../components/AppText';
 import { StopIcon } from '../components/icons/StopIcon';
 import { RoundIconButton } from '../components/RoundIconButton';
 import { appText } from '../text/appText';
-import { colors, gameLayout, spaceUnit } from '../theme/theme';
+import { colors, gameLayout, layout, spaceUnit } from '../theme/theme';
 
 export type PlayTopBarProps = {
   /** The level, or a short status such as "Moves 4". */
@@ -15,17 +15,23 @@ export type PlayTopBarProps = {
   /** Shows the count below the status, for long level names next to a round button. */
   isCountBelow?: boolean;
   /** Round buttons on the right. */
-  actions?: ReactNode;
+  actions?: readonly ReactElement[];
   onStop: () => void;
   /** On wide windows it is at the top of the panel, with Stop in the corner of the screen. */
   isInPanel?: boolean;
 };
 
+const buttonGap = spaceUnit * 2;
+
+/** Of round buttons next to each other. */
+const findButtonsWidth = (buttons: number) =>
+  Math.max(0, buttons * (layout.minTouchTarget + buttonGap) - buttonGap);
+
 export function PlayTopBar({
   status,
   count,
   isCountBelow,
-  actions,
+  actions = [],
   onStop,
   isInPanel,
 }: PlayTopBarProps) {
@@ -63,10 +69,12 @@ export function PlayTopBar({
   }
   return (
     <View style={styles.bar}>
-      {/* Both sides are equally wide, so the status is in the center. */}
-      <View style={styles.side}>{stopButton}</View>
+      {/* Both sides are equally wide if there is room, so the status is in the center. */}
+      <View style={[styles.side, { minWidth: findButtonsWidth(1) }]}>{stopButton}</View>
       {statusView}
-      <View style={[styles.side, styles.actions]}>{actions}</View>
+      <View style={[styles.side, styles.actions, { minWidth: findButtonsWidth(actions.length) }]}>
+        {actions}
+      </View>
     </View>
   );
 }
@@ -80,7 +88,7 @@ const styles = StyleSheet.create({
     gap: spaceUnit,
   },
   side: { flex: 1, flexDirection: 'row' },
-  actions: { justifyContent: 'flex-end', gap: spaceUnit * 2 },
+  actions: { justifyContent: 'flex-end', gap: buttonGap },
   status: { flexDirection: 'row', alignItems: 'center', columnGap: 7 },
   statusAbove: { flexDirection: 'column' },
   // Grandstander sits high in its line, so this centers it.

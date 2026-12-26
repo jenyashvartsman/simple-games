@@ -1,4 +1,4 @@
-import { useRef, type ComponentRef, type Ref } from 'react';
+import { useRef, type ComponentRef, type ReactNode, type Ref } from 'react';
 import {
   Platform,
   StyleSheet,
@@ -29,7 +29,7 @@ import type { HanoiTowerPlaySession } from '../state/useHanoiTowerSession';
 import { PegButton, type PegLight } from './PegButton';
 import { PegStar } from './PegStar';
 import { Ring } from './Ring';
-import type { HanoiTowerLayout } from './useHanoiTowerLayout';
+import { messageTop, type HanoiTowerLayout } from './useHanoiTowerLayout';
 
 /** A finger that moves less than this, in px, taps. */
 const tapDistance = 10;
@@ -49,15 +49,17 @@ type StandProps = {
   ref?: Ref<ComponentRef<typeof View>>;
   firstPegButton?: Ref<ComponentRef<typeof View>>;
   session: HanoiTowerPlaySession;
-  size: HanoiTowerLayout['stand'];
+  size: HanoiTowerLayout['size'];
+  /** Shown at the top of the Stand on wide windows. */
+  message?: ReactNode;
   /** A Peg chosen by keyboard or screen reader. */
   onPressPeg: (peg: Peg) => void;
 };
 
 /** The three Pegs with their Rings, where the child drags and taps. */
-export function Stand({ ref, firstPegButton, session, size, onPressPeg }: StandProps) {
+export function Stand({ ref, firstPegButton, session, size, message, onPressPeg }: StandProps) {
   const { tower, pickedUpRing, draggedTo, hint, isMoved } = session;
-  const { width, height, cornerRadius, ringEdge } = size;
+  const { width, height, cornerRadius, ringEdge, pegWidth, pegHeight, shape } = size;
   const { focusRingStyle, focusHandlers } = useFocusRing(true);
   const touch = useRef<StandTouch | null>(null);
 
@@ -68,7 +70,7 @@ export function Stand({ ref, firstPegButton, session, size, onPressPeg }: StandP
 
   /** Holds a Ring where it was grabbed. If the finger is not on it, the Ring comes to the finger. */
   const grabRing = (ring: RingNumber, ringPlace: StandPlace, finger: StandPlace) => {
-    const ringHeight = findRingSize(tower.length, ring).height;
+    const ringHeight = findRingSize(tower.length, ring, shape).height;
     const isFingerNear = Math.abs(ringPlace.y - finger.y) <= ringHeight;
     const fromFinger = {
       x: ringPlace.x - finger.x,
@@ -82,6 +84,7 @@ export function Stand({ ref, firstPegButton, session, size, onPressPeg }: StandP
     drag.place = keepOnStand(
       { x: finger.x + fromFinger.x, y: finger.y + fromFinger.y },
       ringHeight,
+      shape.ringLimit,
     );
     session.dragRing(drag.place);
   };
@@ -100,7 +103,7 @@ export function Stand({ ref, firstPegButton, session, size, onPressPeg }: StandP
     if (pickedUpRing === null) {
       const topRing = findTopRing(tower, peg);
       if (topRing === null) return;
-      newTouch.drag = grabRing(topRing, findRingPlace(tower, topRing), finger);
+      newTouch.drag = grabRing(topRing, findRingPlace(tower, topRing, shape), finger);
       session.pickUpRing(peg);
       dragTo(newTouch.drag, finger);
     }
@@ -110,12 +113,12 @@ export function Stand({ ref, firstPegButton, session, size, onPressPeg }: StandP
   /** A Ring waits above its Peg, but the child drags instead of tapping: that Ring, or another. */
   const startDragging = (peg: Peg, finger: StandPlace) => {
     if (pickedUpRing !== null && tower[pickedUpRing] === peg) {
-      return grabRing(pickedUpRing, findWaitingPlace(tower, pickedUpRing), finger);
+      return grabRing(pickedUpRing, findWaitingPlace(tower, pickedUpRing, shape), finger);
     }
     const topRing = findTopRing(tower, peg);
     if (topRing === null) return null;
     session.pickUpRing(peg);
-    return grabRing(topRing, findRingPlace(tower, topRing), finger);
+    return grabRing(topRing, findRingPlace(tower, topRing, shape), finger);
   };
 
   const moveTouch = ({ nativeEvent }: GestureResponderEvent) => {
@@ -179,8 +182,8 @@ export function Stand({ ref, firstPegButton, session, size, onPressPeg }: StandP
   };
 
   const findPlaceOf = (ring: RingNumber): StandPlace => {
-    if (ring !== pickedUpRing) return findRingPlace(tower, ring);
-    return draggedTo ?? findWaitingPlace(tower, ring);
+    if (ring !== pickedUpRing) return findRingPlace(tower, ring, shape);
+    return draggedTo ?? findWaitingPlace(tower, ring, shape);
   };
 
   // While playing, screen readers find the buttons on the Pegs instead of the Stand.
@@ -225,7 +228,17 @@ export function Stand({ ref, firstPegButton, session, size, onPressPeg }: StandP
         ))}
       <View aria-hidden importantForAccessibility="no-hide-descendants" style={styles.drawing}>
         {pegs.map((peg) => (
-          <View key={peg} style={[styles.peg, { left: `${findPegCenter(peg) - 1.6}%` }]} />
+          <View
+            key={peg}
+            style={[
+              styles.peg,
+              {
+                left: (findPegCenter(peg) / 100) * width - pegWidth / 2,
+                width: pegWidth,
+                height: `${pegHeight}%`,
+              },
+            ]}
+          />
         ))}
         <View style={styles.base} />
         <View style={styles.star}>
@@ -238,7 +251,7 @@ export function Stand({ ref, firstPegButton, session, size, onPressPeg }: StandP
             key={ring}
             ring={ring}
             place={findPlaceOf(ring)}
-            size={findRingSize(tower.length, ring)}
+            size={findRingSize(tower.length, ring, shape)}
             standWidth={width}
             standHeight={height}
             edge={ringEdge}
@@ -248,6 +261,7 @@ export function Stand({ ref, firstPegButton, session, size, onPressPeg }: StandP
           />
         ))}
       </View>
+      {message && <View style={styles.message}>{message}</View>}
     </View>
   );
 }
@@ -255,11 +269,16 @@ export function Stand({ ref, firstPegButton, session, size, onPressPeg }: StandP
 const styles = StyleSheet.create({
   stand: { backgroundColor: hanoiTowerColors.stand, overflow: 'hidden' },
   drawing: { ...StyleSheet.absoluteFill, pointerEvents: 'none' },
+  message: {
+    position: 'absolute',
+    top: `${messageTop}%`,
+    left: 16,
+    right: 16,
+    pointerEvents: 'none',
+  },
   peg: {
     position: 'absolute',
     bottom: '8%',
-    width: '3.2%',
-    height: '71%',
     borderTopLeftRadius: 99,
     borderTopRightRadius: 99,
     backgroundColor: hanoiTowerColors.peg,

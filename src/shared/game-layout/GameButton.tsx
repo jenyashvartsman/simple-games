@@ -11,6 +11,7 @@ type GameButtonProps = {
   /** Leave out for the yellow button that moves the child on. */
   backgroundColor?: string;
   height?: number;
+  labelSize?: number;
   isDisabled?: boolean;
   /** Its place among its neighbors, such as `flex`. */
   placeStyle?: StyleProp<ViewStyle>;
@@ -23,6 +24,7 @@ export function GameButton({
   label,
   backgroundColor,
   height = button.playing,
+  labelSize = button.labelSize,
   isDisabled,
   placeStyle,
   onPress,
@@ -44,7 +46,7 @@ export function GameButton({
         numberOfLines={1}
         style={[
           styles.label,
-          { fontSize: button.labelSize, color: backgroundColor ? colors.textOnDark : colors.ink },
+          { fontSize: labelSize, color: backgroundColor ? colors.textOnDark : colors.ink },
         ]}
       >
         {label}

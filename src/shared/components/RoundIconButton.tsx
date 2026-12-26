@@ -10,16 +10,24 @@ type RoundIconButtonProps = {
   icon: ReactNode;
   onPress: () => void;
   onDark?: boolean;
+  /** White, unless the game gives a dark one. */
+  backgroundColor?: string;
 };
 
-export function RoundIconButton({ label, icon, onPress, onDark }: RoundIconButtonProps) {
+export function RoundIconButton({
+  label,
+  icon,
+  onPress,
+  onDark,
+  backgroundColor = colors.surface,
+}: RoundIconButtonProps) {
   return (
     <AppButton
       label={label}
       onPress={onPress}
       onDark={onDark}
       placeStyle={styles.place}
-      style={styles.button}
+      style={[styles.button, { backgroundColor }]}
     >
       {icon}
     </AppButton>
@@ -33,7 +41,6 @@ const styles = StyleSheet.create({
     width: layout.minTouchTarget,
     height: layout.minTouchTarget,
     borderRadius: layout.minTouchTarget / 2,
-    backgroundColor: colors.surface,
     alignItems: 'center',
     justifyContent: 'center',
   },

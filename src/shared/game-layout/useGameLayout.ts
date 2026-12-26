@@ -14,8 +14,11 @@ export type MessageSizes = {
 };
 
 type GameLayoutOptions = {
-  /** Height of the tallest message, so that the play area stays still when the message changes. */
-  findMessageHeight: (sizes: MessageSizes) => number;
+  /**
+   * Height of the tallest message, so that the play area stays still when the message changes.
+   * Leave it out if the game measures its own parts.
+   */
+  findMessageHeight?: (sizes: MessageSizes) => number;
   /** For play areas that stretch to fill their room, such as a Board. Too much would look odd. */
   isStretched?: boolean;
 };
@@ -26,11 +29,14 @@ const between = (min: number, size: number, max: number) => Math.min(max, Math.m
  * Sizes of the Game screen. The play area gets all the room that is left by the message and the
  * buttons: above and below it on tall windows, and in a panel beside it on wide ones.
  */
-export function useGameLayout({ findMessageHeight, isStretched = false }: GameLayoutOptions) {
+export function useGameLayout({
+  findMessageHeight = () => 0,
+  isStretched = false,
+}: GameLayoutOptions = {}) {
   const { width, height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const isWide = useWindowShape() === 'wide';
-  const { tall, wide, topBarHeight, playAgainHeight } = gameLayout;
+  const { tall, wide, topBarHeight, spaceBelowTopBar, playAgainHeight } = gameLayout;
   const isShort = height < (isWide ? wide.shortHeight : tall.shortHeight);
 
   const widePadding = isShort ? 12 : between(16, width * 0.02, 28);
@@ -83,13 +89,8 @@ export function useGameLayout({ findMessageHeight, isStretched = false }: GameLa
   const wideAreaWidth = isStretched
     ? Math.min(contentWidth - columnGap - wide.minPanelWidth, height * 1.28 - 60)
     : contentWidth - columnGap - slimPanel;
-  const tallAreaHeight =
-    contentHeight -
-    topBarHeight -
-    tall.spaceBelowTopBar -
-    messageHeight -
-    buttonsHeight -
-    rowGap * 2;
+  const heightBelowTopBar = contentHeight - topBarHeight - spaceBelowTopBar;
+  const tallAreaHeight = heightBelowTopBar - messageHeight - buttonsHeight - rowGap * 2;
 
   return {
     isWide,
@@ -97,6 +98,8 @@ export function useGameLayout({ findMessageHeight, isStretched = false }: GameLa
     edges,
     contentWidth,
     contentHeight,
+    /** Room for everything below a top bar that is above the play area. */
+    heightBelowTopBar,
     /** The largest play area. A game may use less of it. */
     area: {
       width: Math.floor(isWide ? wideAreaWidth : contentWidth),

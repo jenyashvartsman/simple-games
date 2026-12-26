@@ -246,7 +246,7 @@ src/
 │       │   ├── countFewestMoves.ts
 │       │   ├── isTowerMoved.ts
 │       │   ├── findPegAt.ts              ← which Peg a place on the Stand belongs to
-│       │   └── findRingPlace.ts          ← where a Ring is on the Stand, and its size
+│       │   └── findRingPlace.ts          ← where a Ring is on the Stand, how high it can be lifted, and its size
 │       ├── state/
 │       │   ├── hanoiTowerReducer.ts
 │       │   └── useHanoiTowerSession.ts
@@ -257,8 +257,8 @@ src/
 │           ├── Ring.tsx                  ← one Ring, and how it slides
 │           ├── RingFace.tsx              ← shapes only, for use inside an Svg
 │           ├── PegStar.tsx               ← shapes only, for use inside an Svg
-│           ├── useHanoiTowerLayout.ts    ← Stand size and spacing for the window
-│           ├── PlayingPanel.tsx          ← title, message, Hint, Start over
+│           ├── useHanoiTowerLayout.ts    ← sizes of the Stand and the texts for the window
+│           ├── PlayingMessage.tsx        ← title and message, above the Stand or on it
 │           ├── MovedPanel.tsx            ← result, Next, Play again
 │           ├── HanoiTowerPicture.tsx     ← picture for the card and details
 │           └── HanoiTowerHowToPlay.tsx
@@ -284,11 +284,13 @@ src/
     │   ├── HowToPlayText.tsx             ← how to play, for games that need text only
     │   ├── GameTopBar.tsx                ← Stop button, game status and an optional count
     │   ├── chosenState.ts                ← tells screen readers which button is chosen
+    │   ├── evenLines.ts                  ← keeps one word from being alone on the last line, web only
     │   ├── isUsingKeyboard.ts            ← whether focus should follow the game, web only
-    │   └── icons/                        ← Back, Stop, Start, Star
+    │   └── icons/                        ← Back, Stop, Start, Star, Hint, Start over
     ├── game-layout/                      ← the Game screen of every game, see Game Layout in ux.md
     │   ├── useGameLayout.ts              ← sizes for the window, and the room left for the play area
     │   ├── GameLayout.tsx                ← places the top bar, message, play area and buttons
+    │   ├── StackedGameLayout.tsx         ← the top bar with everything else below it
     │   ├── PlayTopBar.tsx                ← Stop, game status, count and round buttons
     │   ├── GameMessage.tsx               ← title and text
     │   ├── GameButton.tsx                ← the large buttons, such as Start over and Done

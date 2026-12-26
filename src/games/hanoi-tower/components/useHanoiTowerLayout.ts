@@ -1,108 +1,111 @@
 import { useWindowDimensions } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { layout } from '@/shared/theme/theme';
-import { useFluidSize } from '@/shared/theme/useFluidSize';
-import { useWideLayout } from '@/shared/theme/useWideLayout';
+import { useGameLayout, type GameLayoutSizes } from '@/shared/game-layout/useGameLayout';
+import { gameLayout } from '@/shared/theme/theme';
 
-/** Below these heights, spacing and texts shrink to leave more room for the Stand. */
-const roomyMinHeight = { stacked: 780, sideBySide: 700 };
-/** Below this height, a landscape phone shows the Stand and the panel side by side. */
-const stackedMinHeight = 480;
-/** Wide enough for "Next: Medium" in one line. */
-const panelMinWidth = { phone: 290, wide: 320 };
-const panelMaxWidth = 500;
+import type { StandShape } from '../logic/findRingPlace';
 
-/** Width of the Stand divided by its height. */
-const standRatio = 6 / 5;
-const spaceBelowStand = 14;
-/** Heights of the two buttons below the result. */
-const movedButtonsHeight = 76 + 48;
+/** Sizes of a title with a text below it. */
+export type MessageText = {
+  titleSize: number;
+  titleLine: number;
+  gap: number;
+  textSize: number;
+  textLine: number;
+  /** Room for the longest message, so that nothing moves when it changes. */
+  height?: number;
+};
 
-/** Sizes of the Game screen. The Stand and everything beside or below it fit without scrolling. */
-export function useHanoiTowerLayout() {
-  const window = useWindowDimensions();
-  const insets = useSafeAreaInsets();
-  const isWide = useWideLayout();
-  const fluidSize = useFluidSize();
+/** Where the message on a wide Stand starts, in percent from the top. */
+export const messageTop = 3.5;
 
-  const isSideBySide = isWide || (window.height < stackedMinHeight && window.width > window.height);
-  const isRoomy = window.height >= roomyMinHeight[isSideBySide ? 'sideBySide' : 'stacked'];
+const between = (min: number, size: number, max: number) => Math.min(max, Math.max(min, size));
 
-  const sidePadding = isWide ? fluidSize(16, 0.025, 32) : 16;
-  const columnGap = isWide ? fluidSize(24, 0.06, 88) : 16;
-  const roomySpacing = isWide
-    ? { top: 28, belowTopBar: 24, bottom: 40 }
-    : { top: 20, belowTopBar: 24, bottom: 24 };
-  const spacing = isRoomy ? roomySpacing : { top: 12, belowTopBar: 12, bottom: 12 };
+const findHeight = ({ titleLine, gap, textLine }: MessageText, titleLines: number, lines: number) =>
+  titleLine * titleLines + gap + textLine * lines;
 
-  const contentWidth = Math.min(
-    layout.gameMaxWidth,
-    window.width - insets.left - insets.right - sidePadding * 2,
-  );
-  const contentHeight =
-    window.height -
-    insets.top -
-    insets.bottom -
-    spacing.top -
-    layout.minTouchTarget -
-    spacing.belowTopBar -
-    spacing.bottom;
+/** Sizes of the Game screen. The Stand gets all the room below the top bar that nothing else needs. */
+export function useHanoiTowerLayout(isMoved: boolean) {
+  const layout = useGameLayout();
+  const { height } = useWindowDimensions();
+  return layout.isWide ? findWideLayout(layout, height, isMoved) : findTallLayout(layout);
+}
 
-  const wideGap = isRoomy ? 22 : 12;
-  const phoneGap = isRoomy ? 16 : 8;
-  const panelGap = isWide ? wideGap : phoneGap;
-  const titleGap = isRoomy ? 10 : 6;
-  const phoneTextSize = isRoomy ? 19 : 17;
-  const resultTextSize = isWide ? 22 : phoneTextSize;
+/** The message is above the Stand, and the result and buttons below it. */
+function findTallLayout(layout: GameLayoutSizes) {
+  const { contentWidth, heightBelowTopBar, rowGap, titleSize, textSize, buttonsHeight } = layout;
+  const { titleLine, textLine, gap } = layout.message;
+  const messageText: MessageText = { titleSize, titleLine, gap, textSize, textLine };
+  // "15 moves. That’s the fewest possible!" stays in one line.
+  const scoreSize = Math.min(textSize, Math.max(16, contentWidth * 0.048));
+  const resultText: MessageText = {
+    titleSize,
+    titleLine,
+    gap: 2,
+    textSize: scoreSize,
+    textLine: Math.round(scoreSize * 1.35),
+  };
 
-  const sideBySideStand = Math.min(
-    // Slightly more than half, as in the mockup.
-    (contentWidth - columnGap) / 2 + 20,
-    contentWidth - columnGap - panelMinWidth[isWide ? 'wide' : 'phone'],
-    contentHeight * standRatio,
-  );
-  const panelWidth = isSideBySide
-    ? Math.min(panelMaxWidth, contentWidth - columnGap - sideBySideStand)
-    : contentWidth;
-  const titleSize = isWide ? fluidSize(40, 0.046, 60) : Math.min(36, panelWidth * 0.1);
-
-  // The Stand keeps its size when the Tower is moved, so it leaves room for a result in two lines.
-  const movedPanelHeight =
-    titleSize * 1.05 + titleGap + resultTextSize * 1.4 * 2 + movedButtonsHeight + panelGap * 2;
-  const stackedStand = Math.min(
-    contentWidth,
-    (contentHeight - spaceBelowStand - movedPanelHeight) * standRatio,
-  );
-  const standWidth = Math.floor(isSideBySide ? sideBySideStand : stackedStand);
+  // On phones the title and the longest message take two lines.
+  const lines = contentWidth < titleSize * 14 ? 2 : 1;
+  const playingHeight = findHeight(messageText, lines, lines);
+  const movedHeight = findHeight(resultText, 1, lines) + rowGap + buttonsHeight;
+  const standHeight = heightBelowTopBar - rowGap - Math.max(playingHeight, movedHeight);
+  const shape: StandShape = { isWide: false, ringLimit: 96 };
 
   return {
-    isWide,
-    isSideBySide,
-    isRoomy,
-    stand: {
-      width: standWidth,
-      height: Math.floor(standWidth / standRatio),
-      cornerRadius: isWide && isRoomy ? 44 : 30,
-      ringEdge: isWide ? 6 : 4,
+    layout,
+    messageText: { ...messageText, height: playingHeight },
+    resultText,
+    size: {
+      width: contentWidth,
+      height: Math.floor(Math.min(contentWidth * gameLayout.tall.maxAreaRatio, standHeight)),
+      cornerRadius: 28,
+      ringEdge: 4,
+      pegWidth: contentWidth * 0.032,
+      /** In percent of the Stand. */
+      pegHeight: 71,
+      shape,
     },
-    columnGap,
-    spaceBelowStand,
-    panelWidth,
-    panelGap,
-    titleGap,
+  };
+}
+
+/** The message is on the Stand, which gets lower to make room for the result and the buttons. */
+function findWideLayout(layout: GameLayoutSizes, windowHeight: number, isMoved: boolean) {
+  const { contentWidth, heightBelowTopBar, isShort, rowGap } = layout;
+  const titleSize = Math.round(between(26, windowHeight * 0.05, 44));
+  const textSize = Math.round(between(17, windowHeight * 0.027, 24));
+  const messageText: MessageText = {
     titleSize,
-    resultTextSize,
-    topBarPadding: {
-      paddingTop: insets.top + spacing.top,
-      paddingLeft: insets.left + sidePadding,
-      paddingRight: insets.right + sidePadding,
-    },
-    contentPadding: {
-      paddingTop: spacing.belowTopBar,
-      paddingBottom: insets.bottom + spacing.bottom,
-      paddingLeft: insets.left + sidePadding,
-      paddingRight: insets.right + sidePadding,
+    titleLine: Math.round(titleSize * 1.1),
+    gap: 4,
+    textSize,
+    textLine: Math.round(textSize * 1.3),
+  };
+  const resultText: MessageText = isShort
+    ? { titleSize: 28, titleLine: 30, gap: 2, textSize: 16, textLine: 20 }
+    : { titleSize: 48, titleLine: 50, gap: 2, textSize: 21, textLine: 28 };
+
+  // On a short window the result may need a second line.
+  const movedHeight = findHeight(resultText, 1, isShort ? 2 : 1) + rowGap;
+  const standHeight = Math.floor(heightBelowTopBar - (isMoved ? movedHeight : 0));
+  const messageHeight = findHeight(messageText, 1, 1) + 6;
+  const ringLimit = isMoved ? 96 : 100 - messageTop - (messageHeight / standHeight) * 100;
+  const shape: StandShape = { isWide: true, ringLimit };
+
+  return {
+    layout,
+    messageText,
+    resultText,
+    size: {
+      width: contentWidth,
+      height: standHeight,
+      cornerRadius: 36,
+      ringEdge: isShort ? 4 : 6,
+      pegWidth: Math.min(22, contentWidth * 0.032),
+      // The Pegs start 8 from the bottom, and end below the message.
+      pegHeight: Math.min(68, ringLimit - 8),
+      shape,
     },
   };
 }

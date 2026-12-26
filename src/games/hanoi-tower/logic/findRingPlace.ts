@@ -5,41 +5,69 @@ export type StandPlace = { x: number; y: number };
 
 /** Where the bottom Ring of a Peg rests. */
 const baseTop = 12;
-/** Where a Ring waits after a tap picked it up. */
-const waitingHeight = 90;
 /** Keeps a dragged Ring on the Stand. */
-const dragLimits = { left: 14, right: 86, top: 91 };
+const dragLimits = { left: 14, right: 86 };
 
-const smallestRingWidth = 15;
 const biggestRingWidth = 30.5;
+
+/** What depends on the shape of the Stand on the screen. */
+export type StandShape = {
+  /** Wide Stands have higher Rings with a narrower smallest one, so that faces fit on them. */
+  isWide: boolean;
+  /** The highest a lifted Ring can reach, so that it does not cover the message. */
+  ringLimit: number;
+};
 
 export function findPegCenter(peg: Peg): number {
   return 18 + peg * 32;
 }
 
-/** In percent of the Stand. Taller Towers have flatter Rings, so they all fit on a Peg. */
-export function findRingSize(ringCount: number, ring: Ring): { width: number; height: number } {
+/** Taller Towers have flatter Rings, so they all fit on a Peg. */
+function findRingHeight(ringCount: number, { isWide }: StandShape): number {
+  if (!isWide) return 13 - ringCount * 0.5;
+  // Five Rings of 11.2 are as high as fits.
+  return Math.max(11.2, 21 - ringCount * 2);
+}
+
+/** In percent of the Stand. */
+export function findRingSize(
+  ringCount: number,
+  ring: Ring,
+  shape: StandShape,
+): { width: number; height: number } {
+  const smallestRingWidth = shape.isWide ? 15 : 18;
   const sizeStep = (biggestRingWidth - smallestRingWidth) / (ringCount - 1);
-  return { width: smallestRingWidth + sizeStep * ring, height: 19.5 - ringCount * 1.5 };
+  return {
+    width: smallestRingWidth + sizeStep * ring,
+    height: findRingHeight(ringCount, shape),
+  };
 }
 
 /** The center of a Ring that lies on its Peg. */
-export function findRingPlace(tower: Tower, ring: Ring): StandPlace {
+export function findRingPlace(tower: Tower, ring: Ring, shape: StandShape): StandPlace {
   const ringsBelow = tower.filter((peg, other) => peg === tower[ring] && other > ring).length;
-  const { height } = findRingSize(tower.length, ring);
+  const height = findRingHeight(tower.length, shape);
   return { x: findPegCenter(tower[ring]), y: baseTop + (ringsBelow + 0.5) * height };
 }
 
 /** The center of a Ring that a tap picked up. */
-export function findWaitingPlace(tower: Tower, ring: Ring): StandPlace {
-  return { x: findPegCenter(tower[ring]), y: waitingHeight };
+export function findWaitingPlace(tower: Tower, ring: Ring, shape: StandShape): StandPlace {
+  const { ringLimit } = shape;
+  return {
+    x: findPegCenter(tower[ring]),
+    y: ringLimit - findRingHeight(tower.length, shape) / 2,
+  };
 }
 
 /** The closest place on the Stand a Ring can be dragged to. */
-export function keepOnStand({ x, y }: StandPlace, ringHeight: number): StandPlace {
-  const { left, right, top } = dragLimits;
+export function keepOnStand(
+  { x, y }: StandPlace,
+  ringHeight: number,
+  ringLimit: number,
+): StandPlace {
+  const { left, right } = dragLimits;
   return {
     x: Math.min(right, Math.max(left, x)),
-    y: Math.min(top, Math.max(baseTop + ringHeight / 2, y)),
+    y: Math.min(ringLimit - ringHeight / 2, Math.max(baseTop + ringHeight / 2, y)),
   };
 }

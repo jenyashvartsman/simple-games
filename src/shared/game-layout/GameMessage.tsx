@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
-import { Platform, StyleSheet, View, type TextStyle } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { Body, Heading } from '../components/AppText';
+import { evenLines } from '../components/evenLines';
 import { colors } from '../theme/theme';
 import type { GameLayoutSizes } from './useGameLayout';
 
@@ -51,9 +52,6 @@ export function GameMessage({ layout, title, text, isCheer, children }: GameMess
     </View>
   );
 }
-
-// Keeps browsers from leaving one word alone on the last line.
-const evenLines = Platform.OS === 'web' && ({ textWrap: 'balance' } as unknown as TextStyle);
 
 const styles = StyleSheet.create({
   centered: { alignItems: 'center' },

@@ -71,7 +71,7 @@ The play area fills the screen, and everything else takes as little room as it c
 - The play area stays still when the message or the buttons change, also at the end of a level.
 - Below 700 high on tall windows and 480 on wide ones, texts, buttons and spaces shrink. Everything fits without scrolling from 320×568 and 568×320 up, unless the device uses very large text.
 - Below 600 high on tall windows, a message may leave out its text and keep its title.
-- Block Swap, Garden Maze, Finish the Picture and Connect the Dots use this layout. The other games move to it in Tasks 031 and 032; until then their own sections below apply.
+- Block Swap, Garden Maze, Finish the Picture and Connect the Dots use this layout. Hanoi Tower has the same sizes, but its top bar is above everything on wide windows too. Word Mix and Make the Number move to it in Task 032; until then their own sections below apply.
 
 ### Game (Block Swap)
 - Status: "Moves N".
@@ -158,18 +158,26 @@ The Board has a padding of 5 on tall windows and 8 on wide ones. Corners and edg
 - Stopping before the third Hidden Picture saves nothing.
 
 ### Game (Hanoi Tower)
-- Top bar: Stop (X) on the left, "Moves N" in the center with no background behind it. The mockup shows the level name there, and no count until the end.
-- The **Stand** is a dark panel, 6 by 5, with three Pegs on a base. A star on the base marks the Star Peg. Each Ring has its own color and size, and a face.
-- Playing: "Move the tower to the star", a message, and two buttons, Hint and Start over.
+- Top bar on all windows: Stop (X) on the left, "Moves N" in the center, and two round buttons on the right: Hint, a yellow light bulb, and Start over, a white round arrow. They go once the Tower is moved. The mockup shows the level name instead of the Moves, and keeps Start over at the end.
+- On tall windows the title and message are above the Stand, and the result and buttons below it when the Tower is moved. On wide windows the Stand fills everything below the top bar, with the title and message on it at the top. When the Tower is moved it gets lower, with the result below it on the left and the buttons on the right.
+- The **Stand** is a dark panel with three Pegs on a base. A star on the base marks the Star Peg. Each Ring has its own color and size, and a face.
+- Playing: "Move the tower to the star", and a message.
   - Nothing picked up: "Drag the top ring to another peg."
   - A Ring picked up with a tap: "Now tap another peg."
   - After a Hint: "Drag the ring with the white edge to the bright peg."
   - A Ring that did not fit: "Too big! It needs a bigger ring under it."
-- A dragged Ring follows the finger, with a shadow. A Ring picked up with a tap waits above its Peg. The Pegs it can go on light up, and the one under a dragged Ring is brighter.
+- A dragged Ring follows the finger, with a shadow. A Ring picked up with a tap waits above its Peg. The Pegs it can go on light up, and the one under a dragged Ring is brighter. No lifted Ring goes high enough to cover the message.
 - A touch anywhere on a third of the Stand means the Peg in it, so small Rings are easy to hit.
 - Moved: "You did it!", "15 moves. That’s the fewest possible!" or "18 moves. Can you do it in 15?", a large "Next: Medium" button and a smaller "Play again". After Hard, the large button is "All games". The mockup has "Do it again" and, after Hard, "Play again".
-- In percent of the Stand: Pegs at 18, 50 and 82 across, 3.2 wide and 71 high. Rings are 15 to 30.5 wide, and 15, 13.5 or 12 high with 3, 4 or 5 of them.
-- The Stand has corner radius 30, or 44 on wide windows at least 700 tall. Everything fits without scrolling from 320×568 and 568×320 up. On short screens the Stand and the texts shrink, and in phone landscape the Stand is on the left and the rest on the right.
+- In percent of the Stand, with 3, 4 or 5 Rings:
+
+| | Tall | Wide |
+|---|---|---|
+| Ring height | 11.5, 11 or 10.5 | 15, 13 or 11.2 |
+| Ring width | 18 to 30.5 | 15 to 30.5 |
+| Pegs, at 18, 50 and 82 across | 71 high, 3.2 wide | 68 high or up to the message, 22 px wide |
+
+- The Stand is at most 1.2 times as high as wide on tall windows. It has corner radius 28, or 36 on wide windows.
 
 ### Board sizing
 | | Stacked | Side by side |
@@ -267,7 +275,7 @@ Each Hidden Picture has its own colors, in `src/games/connect-the-dots/hidden-pi
 | Color | Value | Usage |
 |---|---|---|
 | Background | #4B3BB3 | Picture and Game background |
-| Stand | #2E2380 | Panel with the Pegs, Hint and Start over buttons |
+| Stand | #2E2380 | Panel with the Pegs, and the round buttons |
 | Peg | #E8AE62 | Pegs |
 | Base | #8A4B22 | Under the Pegs |
 | Star | primary | On the base, at the Star Peg |
