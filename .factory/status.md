@@ -3,10 +3,10 @@
 ## Current Phase
 `BOOTSTRAP` → `FILL DOCS` → `DISCOVERY` → `SKILLS` → `TASKS` → `EXECUTE` → `EXTRACT`
 
-Current: **EXTRACT**
+Current: **EXECUTE**
 
 ## Current Task
-None
+033 — Brick Breaker: Art and Rules
 
 ## Factory Phase (execution)
 `INIT` → `SCAFFOLD` → `CORE` → `FEATURES` → `POLISH`
@@ -57,6 +57,8 @@ Current: **POLISH**
 
 | Task | Title | Phase |
 |------|-------|-------|
+| 033 | Brick Breaker: Art and Rules | FEATURES |
+| 034 | Brick Breaker: Play | FEATURES |
 
 ## Blockers
 _None_
