@@ -33,3 +33,4 @@
 [2026-12-25] TASK-025 | STATUS: done | Word Mix letters can be dragged into any place, between places and out again; tapping still works
 [2026-12-25] TASK-026 | STATUS: done | Make the Number numbers and signs can be dragged into any matching place, between places and out again; tapping still works
 [2026-12-25] TASK-027 | STATUS: done | Buttons, cards and tiles shrink softly while pressed, lift under the mouse and fade between colors; the docs require this for every new button
+[2026-12-25] TASK-028 | STATUS: done | Shared full-screen game layout that depends on the shape of the window; Block Swap uses it, with blocks that fill the screen and faces that keep their shape

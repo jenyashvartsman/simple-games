@@ -6,7 +6,7 @@
 Current: **EXECUTE**
 
 ## Current Task
-Task 028 — Full-Screen Game Layout, and Block Swap
+Task 029 — Garden Maze: Bigger Maze
 
 ## Factory Phase (execution)
 `INIT` → `SCAFFOLD` → `CORE` → `FEATURES` → `POLISH`
@@ -47,12 +47,12 @@ Current: **POLISH**
 | 025 | Word Mix: Drag Letters | 2026-12-25 |
 | 026 | Make the Number: Drag Numbers and Signs | 2026-12-25 |
 | 027 | Livelier Buttons | 2026-12-25 |
+| 028 | Full-Screen Game Layout, and Block Swap | 2026-12-25 |
 
 ## Pending Tasks
 
 | Task | Title | Phase |
 |------|-------|-------|
-| 028 | Full-Screen Game Layout, and Block Swap | POLISH |
 | 029 | Garden Maze: Bigger Maze | POLISH |
 | 030 | Finish the Picture and Connect the Dots: Bigger Sheet | POLISH |
 | 031 | Hanoi Tower: Bigger Stand | POLISH |
@@ -62,4 +62,4 @@ Current: **POLISH**
 _None_
 
 ## Last Note
-Task 027 is done: buttons react softly to a press and the mouse, and the docs require this for new ones. All seven games are playable, and were checked in Chrome only. The web version is published on the next push to `main`, once Pages is set to "GitHub Actions" in the repository settings. Before a store release, choose the app ids, add a contact, and try the games on a real Android phone and iPhone, above all dragging.
+Task 028 is done: Block Swap fills the screen with the new shared game layout. The other six games follow in Tasks 029 to 032.

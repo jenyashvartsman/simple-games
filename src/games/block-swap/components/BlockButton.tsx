@@ -7,12 +7,14 @@ import { grabbingCursor, grabCursor } from '@/shared/drag/dragCursor';
 
 import { blockSwapText } from '../blockSwapText';
 import type { BlockColor } from '../logic/board.types';
+import type { Cell } from './useBlockSwapLayout';
 
 type BlockButtonProps = {
   color: BlockColor;
   position: number;
   boardSize: number;
-  cellWidth: number;
+  cell: Cell;
+  cornerRadius: number;
   isPicked: boolean;
   isDisabled: boolean;
   /** Whether any Block is dragged. */
@@ -30,7 +32,8 @@ export const BlockButton = memo(function BlockButton({
   color,
   position,
   boardSize,
-  cellWidth,
+  cell,
+  cornerRadius,
   isPicked,
   isDisabled,
   isDragging,
@@ -53,11 +56,10 @@ export const BlockButton = memo(function BlockButton({
       style={[
         styles.button,
         {
-          top: row * cellWidth,
-          left: column * cellWidth,
-          width: cellWidth,
-          height: cellWidth,
-          borderRadius: cellWidth * 0.22,
+          top: row * cell.height,
+          left: column * cell.width,
+          ...cell,
+          borderRadius: cornerRadius,
         },
         focusRingStyle,
         !isDisabled && (isDragging ? grabbingCursor : grabCursor),

@@ -1,6 +1,5 @@
 import { Path } from 'react-native-svg';
 
-import { BlockBody } from './BlockBody';
 import { Eye } from './Eye';
 import { FaceLine } from './FaceLine';
 
@@ -8,7 +7,6 @@ import { FaceLine } from './FaceLine';
 export function BlueFace() {
   return (
     <>
-      <BlockBody color="Blue" />
       <Eye x={34} y={38} radius={12} />
       <Eye x={66} y={38} radius={12} />
       <FaceLine d="M30 64H70" />

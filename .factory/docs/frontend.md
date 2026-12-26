@@ -48,15 +48,13 @@ src/
 │   │   │   ├── blockSwapReducer.ts
 │   │   │   └── useBlockSwapSession.ts
 │   │   └── components/
-│   │       ├── BlockSwapPlay.tsx         ← the whole play area
+│   │       ├── BlockSwapPlay.tsx         ← the whole Game screen
 │   │       ├── Board.tsx
 │   │       ├── Block.tsx                 ← what a block looks like, and how it moves
 │   │       ├── BlockButton.tsx           ← invisible button over one place on the board, for taps
 │   │       ├── BlockFace.tsx             ← picks the face for a Block Color
 │   │       ├── faces/                    ← one SVG component per Block Color
-│   │       ├── useBlockSwapLayout.ts     ← board size and spacing for the window
-│   │       ├── PlayingPanel.tsx          ← title, hint, Start over
-│   │       ├── SolvedPanel.tsx           ← result, Next, Play again
+│   │       ├── useBlockSwapLayout.ts     ← Board and Block sizes for the window
 │   │       ├── BlockSwapPicture.tsx      ← picture for the card and details
 │   │       └── BlockSwapHowToPlay.tsx    ← rows and columns example
 │   ├── garden-maze/
@@ -290,6 +288,13 @@ src/
     │   ├── chosenState.ts                ← tells screen readers which button is chosen
     │   ├── isUsingKeyboard.ts            ← whether focus should follow the game, web only
     │   └── icons/                        ← Back, Stop, Start, Star
+    ├── game-layout/                      ← the Game screen of every game, see Game Layout in ux.md
+    │   ├── useGameLayout.ts              ← sizes for the window, and the room left for the play area
+    │   ├── GameLayout.tsx                ← places the top bar, message, play area and buttons
+    │   ├── PlayTopBar.tsx                ← Stop, game status, count and round buttons
+    │   ├── GameMessage.tsx               ← title and text
+    │   ├── GameButton.tsx                ← the large buttons, such as Start over and Done
+    │   └── EndButtons.tsx                ← Next and the smaller button below it
     ├── drag/                             ← dragging next to tapping, for games made of buttons
     │   ├── useDrag.ts                    ← tells a drag from a tap, and follows one finger
     │   ├── findCenter.ts                 ← the middle of a view, on the screen
@@ -352,7 +357,7 @@ Every game provides:
 1. Create `src/games/<new-game>/` that implements the contract.
 2. Add one line to `gamesDirectory.ts`.
 
-No changes to `screens` or `app` should be needed. Build its buttons as described under Buttons.
+No changes to `screens` or `app` should be needed. Its Game screen uses `GameLayout`, and its buttons are built as described under Buttons.
 
 ## State Management
 React only, no state library.
@@ -371,12 +376,13 @@ No automated tests: no test files, test libraries or test scripts. Each task is 
 ## Styling
 - React Native `StyleSheet`, declared at the bottom of the component file.
 - Colors, fonts, radii and durations come from `theme.ts`; no raw color values in components, except inside block faces and pictures.
-- Wide and stacked layouts use `useWideLayout`, not platform checks.
+- Wide and stacked layouts use `useWideLayout`, not platform checks. The Game screen uses `useGameLayout`, which looks at the shape of the window.
 
 ## Buttons
 Every visible button has the feedback described in ux.md. Never use a bare `Pressable` for one.
 
-- Use `PrimaryButton`, `PanelButton`, `PlayAgainButton` or `RoundIconButton` if one fits.
+- On the Game screen, use `GameButton`, `EndButtons` or `RoundIconButton`.
+- Elsewhere, and in games that have not moved to the Game Layout yet, use `PrimaryButton`, `PanelButton`, `PlayAgainButton` or `RoundIconButton` if one fits.
 - Otherwise build it on `AppButton`, which adds the feedback, color fades, focus ring and label. `style` is how it looks; `placeStyle` is its place among its neighbors, such as `flex`. A button with a fixed width needs that width in `placeStyle`, or it can be tapped across the whole row.
 - Tiles that can be dragged use `usePressFeedback` directly: `pressHandlers` on the `Pressable`, and `pressStyle` on an `Animated.View` inside it.
 - A bare `Pressable` with `useFocusRing` is only for invisible buttons over a drawing, such as `BlockButton`.

@@ -212,7 +212,7 @@ Today these families use free games that come with ads, subscriptions, purchases
 
 ## Design Sources
 - `mockups/app-shell.html` — app shell: directory, details, game and About screens
-- `mockups/block-swap.html` — Block Swap at all board sizes, including the solved state. Where the two differ, this one wins.
+- `mockups/block-swap.html` — Block Swap at all board sizes, including the solved state. Where the two differ, this one wins. The app differs: Blocks can be dragged as well as tapped, and six Blocks keep the faces and colors drawn for the app.
 - `mockups/garden-maze.html` — Garden Maze: directory, details and all levels, including the cheese found. The app differs: the cheese is hidden until it is reached, and it and the start are in random places. Phones keep two columns in the directory, although it shows one.
 - `mockups/word-mix.html` — Word Mix: directory, details and all levels, including the solved state. The app differs: it has 100 Words per level, not 5, and the Words and their Mixes are random. Phones keep two columns in the directory, although it shows one.
 - `mockups/make-the-number.html` — Make the Number: directory, details and all levels, including the wrong and solved states. The app differs: its Puzzles are random, not 5 fixed ones per level, and its levels have names, not numbers.

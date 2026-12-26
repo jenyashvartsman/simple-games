@@ -1,4 +1,3 @@
-import { BlockBody } from './BlockBody';
 import { Eye } from './Eye';
 import { FaceLine } from './FaceLine';
 
@@ -6,7 +5,6 @@ import { FaceLine } from './FaceLine';
 export function GreenFace() {
   return (
     <>
-      <BlockBody color="Green" />
       <Eye x={35} y={24} radius={10} />
       <Eye x={65} y={24} radius={10} />
       <Eye x={35} y={48} radius={10} />

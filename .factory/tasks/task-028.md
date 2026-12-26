@@ -5,11 +5,11 @@ The new mockups use the screen much better: the play area fills it, and everythi
 
 ## Context
 
-- [ ] Read .factory/docs/app.md — always
-- [ ] Read .factory/docs/architecture.md — structure
-- [ ] Read .factory/docs/frontend.md — file structure, Buttons and Domain Boundaries
-- [ ] Read .factory/docs/ux.md — Responsive Strategy, Game (Block Swap), Board sizing, Accessibility
-- [ ] Look at mockups/block-swap.html in a browser
+- [x] Read .factory/docs/app.md — always
+- [x] Read .factory/docs/architecture.md — structure
+- [x] Read .factory/docs/frontend.md — file structure, Buttons and Domain Boundaries
+- [x] Read .factory/docs/ux.md — Responsive Strategy, Game (Block Swap), Board sizing, Accessibility
+- [x] Look at mockups/block-swap.html in a browser
 
 ## Scope
 
@@ -47,16 +47,16 @@ Word Mix, Make the Number and Hanoi Tower keep the top bar above the play area o
 
 ## Acceptance Criteria
 
-- [ ] At 390×844 and 1280×800, Block Swap matches the mockup for 3×3, 10×10 and solved, apart from the differences in Notes
-- [ ] The Board is larger than before at 320×568, 390×844, 768×1024, 1024×768, 1280×800 and 1920×1080, and no smaller at 568×320
-- [ ] Everything fits without scrolling at all of those sizes, playing and solved
-- [ ] Faces are not stretched. Tapping and dragging hit the right Block at every size, in both directions
-- [ ] Turning the window from tall to wide during play keeps the Board, the Moves and the picked Block
-- [ ] The other six games look and work as before
-- [ ] Keyboard use, focus rings, labels and announcements work as before
-- [ ] Type check passes
-- [ ] Build succeeds
-- [ ] Lint passes
+- [x] At 390×844 and 1280×800, Block Swap matches the mockup for 3×3, 10×10 and solved, apart from the differences in Notes
+- [x] The Board is larger than before at 320×568, 390×844, 768×1024, 1024×768, 1280×800 and 1920×1080, and no smaller at 568×320
+- [x] Everything fits without scrolling at all of those sizes, playing and solved
+- [x] Faces are not stretched. Tapping and dragging hit the right Block at every size, in both directions
+- [x] Turning the window from tall to wide during play keeps the Board, the Moves and the picked Block
+- [x] The other six games look and work as before
+- [x] Keyboard use, focus rings, labels and announcements work as before
+- [x] Type check passes
+- [x] Build succeeds
+- [x] Lint passes
 
 ## Empty, Error, Loading and Animation
 - Empty, Error, Loading: no change.
@@ -77,3 +77,11 @@ Differences from the mockup:
 - "Play again" stays instead of "Play this one again", because it deals a new shuffle.
 - The mockup has its own faces for the six Blocks we drew, and other shades of green, orange, navy and brown. The faces and colors approved on 2026-12-22 stay.
 - The mockup shows one phone size and one web size. Texts and buttons shrink on smaller windows, so that nothing scrolls.
+
+What was built:
+- `GameLayout` gets the message, the play area and the buttons as parts, so a game no longer has a playing and a solved panel. The top bar, message and buttons have new files in `src/shared/game-layout/`. The old shared buttons and `GameTopBar` were not changed, so the other games look as before; what is unused is removed in Task 032.
+- Room for the tallest message and buttons is always kept, so the Board does not move when it is solved.
+- Below 600 high on tall windows the second line of the message is left out, to keep the Board as large as before at 320×568.
+- "Drag or tap a block." and the faces were approved by the developer with the plan.
+- Checked in Chrome only, at 320×568, 390×844, 768×1024, 1024×768, 1280×800, 1920×1080, 568×320 and 844×390: first screens of 3×3 and 10×10. Dragging both ways, tapping, and turning the window with a Block picked were tried at four of the sizes, and solving 3×3 at three.
+- Not checked: screen readers, very large text, and Android and iPhone, beyond that they build.

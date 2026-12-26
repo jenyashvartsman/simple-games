@@ -1,5 +1,5 @@
 import { memo, useEffect } from 'react';
-import { StyleSheet } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Animated, {
   Easing,
   useAnimatedStyle,
@@ -8,11 +8,13 @@ import Animated, {
 } from 'react-native-reanimated';
 
 import { useGameMotion } from '@/shared/motion/useGameMotion';
+import { blockColors } from '@/shared/theme/theme';
 
 import type { BlockColor } from '../logic/board.types';
 import { BlockFace } from './BlockFace';
+import type { BlockShape, Cell } from './useBlockSwapLayout';
 
-const pickedScale = 1.12;
+const pickedScale = 1.06;
 const fadedOpacity = 0.35;
 
 type BlockProps = {
@@ -20,9 +22,9 @@ type BlockProps = {
   /** Counted from 0. Between two places while it is dragged. */
   row: number;
   column: number;
-  /** Width of the Block and the gap around it. */
-  cellWidth: number;
-  gap: number;
+  /** Size of the Block with the gap around it. */
+  cell: Cell;
+  shape: BlockShape;
   isPicked: boolean;
   /** Follows the finger at once, instead of sliding. */
   isDragged: boolean;
@@ -35,13 +37,15 @@ export const Block = memo(function Block({
   color,
   row,
   column,
-  cellWidth,
-  gap,
+  cell,
+  shape,
   isPicked,
   isDragged,
   isFaded,
 }: BlockProps) {
   const { swap, pickUp } = useGameMotion();
+  const { gap, cornerRadius, edge, facePadding } = shape;
+  const blockColor = blockColors.find(({ name }) => name === color);
   const shownRow = useSharedValue(row);
   const shownColumn = useSharedValue(column);
   const scale = useSharedValue(1);
@@ -63,25 +67,42 @@ export const Block = memo(function Block({
   const motionStyle = useAnimatedStyle(() => ({
     opacity: opacity.get(),
     transform: [
-      { translateX: shownColumn.get() * cellWidth },
-      { translateY: shownRow.get() * cellWidth },
+      { translateX: shownColumn.get() * cell.width },
+      { translateY: shownRow.get() * cell.height },
       { scale: scale.get() },
     ],
   }));
 
   return (
     <Animated.View
-      style={[
-        styles.block,
-        { width: cellWidth, height: cellWidth, padding: gap, zIndex: isPicked ? 1 : 0 },
-        motionStyle,
-      ]}
+      style={[styles.block, { ...cell, padding: gap, zIndex: isPicked ? 1 : 0 }, motionStyle]}
     >
-      <BlockFace color={color} />
+      {/* The body fills the place, whatever its shape. The face keeps its own. */}
+      <View
+        style={[
+          styles.edge,
+          { borderRadius: cornerRadius, paddingBottom: edge, backgroundColor: blockColor?.edge },
+        ]}
+      >
+        <View
+          style={[
+            styles.body,
+            {
+              borderRadius: cornerRadius,
+              padding: facePadding,
+              backgroundColor: blockColor?.face,
+            },
+          ]}
+        >
+          <BlockFace color={color} />
+        </View>
+      </View>
     </Animated.View>
   );
 });
 
 const styles = StyleSheet.create({
   block: { position: 'absolute', top: 0, left: 0 },
+  edge: { flex: 1 },
+  body: { flex: 1 },
 });

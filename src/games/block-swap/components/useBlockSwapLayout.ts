@@ -1,65 +1,54 @@
-import { useWindowDimensions } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useMemo } from 'react';
 
-import { layout } from '@/shared/theme/theme';
-import { useFluidSize } from '@/shared/theme/useFluidSize';
-import { useWideLayout } from '@/shared/theme/useWideLayout';
+import { useGameLayout, type MessageSizes } from '@/shared/game-layout/useGameLayout';
 
-// Below this height, spacing shrinks to leave more room for the board.
-const roomyMinHeight = 700;
-const panelMinWidth = 280;
+/** Two lines each, but a message has room for its title only on the shortest phones. */
+const findMessageHeight = ({ titleLine, textLine, gap, isTitleOnly }: MessageSizes) =>
+  titleLine * 2 + (isTitleOnly ? 0 : gap + textLine * 2);
 
-/** Sizes of the Game screen. The board always fits fully on screen, below the top bar. */
-export function useBlockSwapLayout(boardSize: number) {
-  const window = useWindowDimensions();
-  const insets = useSafeAreaInsets();
-  const isWide = useWideLayout();
-  const fluidSize = useFluidSize();
-  const isRoomy = window.height >= roomyMinHeight;
+/** Wider Boards would stretch the Blocks too much. */
+const findMaxWideWidth = (windowHeight: number) => windowHeight * 1.28 - 60;
 
-  const sidePadding = isWide ? fluidSize(16, 0.025, 32) : boardSize >= 8 ? 8 : 16;
-  const columnGap = fluidSize(24, 0.06, 88);
-  const roomySpacing = isWide
-    ? { top: 28, belowTopBar: 24, bottom: 40 }
-    : { top: 20, belowTopBar: 36, bottom: 28 };
-  const spacing = isRoomy ? roomySpacing : { top: 12, belowTopBar: 12, bottom: 12 };
-
-  const contentWidth = Math.min(
-    layout.gameMaxWidth,
-    window.width - insets.left - insets.right - sidePadding * 2,
-  );
-  const heightBelowTopBar =
-    window.height -
-    insets.top -
-    insets.bottom -
-    spacing.top -
-    layout.minTouchTarget -
-    spacing.belowTopBar -
-    spacing.bottom;
-  const boardWidth = isWide
-    ? Math.min(
-        layout.boardMaxWidth,
-        window.height * layout.boardMaxHeightRatio,
-        contentWidth - columnGap - panelMinWidth,
-        heightBelowTopBar,
-      )
-    : Math.min(contentWidth, heightBelowTopBar);
-
-  return {
-    isWide,
-    isRoomy,
-    boardWidth,
-    columnGap,
-    topBarPadding: {
-      paddingTop: insets.top + spacing.top,
-      paddingLeft: insets.left + sidePadding,
-      paddingRight: insets.right + sidePadding,
-    },
-    contentPadding: {
-      paddingTop: spacing.belowTopBar,
-      paddingBottom: insets.bottom + spacing.bottom,
-      paddingLeft: insets.left + sidePadding,
-      paddingRight: insets.right + sidePadding,
-    },
-  };
+/** Read from the mockup, which has a Board of every size. */
+function findShapes(boardSize: number, isWide: boolean) {
+  const isLarge = boardSize <= 5;
+  if (isWide) {
+    return isLarge
+      ? { padding: 8, borderRadius: 38, gap: 6, cornerRadius: 30, edge: 10 }
+      : { padding: 8, borderRadius: 26, gap: 4, cornerRadius: 18, edge: 6 };
+  }
+  if (boardSize <= 4) return { padding: 5, borderRadius: 32, gap: 6, cornerRadius: 24, edge: 8 };
+  if (isLarge) return { padding: 5, borderRadius: 22, gap: 6, cornerRadius: 14, edge: 8 };
+  return boardSize <= 7
+    ? { padding: 5, borderRadius: 22, gap: 2, cornerRadius: 14, edge: 5 }
+    : { padding: 5, borderRadius: 18, gap: 2, cornerRadius: 10, edge: 5 };
 }
+
+/** Sizes of the Game screen. The Board fills the play area, so its Blocks are not square. */
+export function useBlockSwapLayout(boardSize: number) {
+  const layout = useGameLayout({ findMessageHeight, findMaxWideWidth });
+  const { width, height } = layout.area;
+  const { padding, borderRadius, gap, cornerRadius, edge } = findShapes(boardSize, layout.isWide);
+  const cellWidth = (width - padding * 2) / boardSize;
+  const cellHeight = (height - padding * 2) / boardSize;
+  const shortSide = Math.min(cellWidth, cellHeight) - gap * 2;
+
+  // The Blocks are drawn again only when these change.
+  const cell = useMemo(() => ({ width: cellWidth, height: cellHeight }), [cellWidth, cellHeight]);
+  const block = useMemo(
+    () => ({
+      gap,
+      // On small screens, Blocks keep their shape and their faces.
+      cornerRadius: Math.min(cornerRadius, shortSide * 0.32),
+      edge: Math.min(edge, Math.max(3, shortSide * 0.12)),
+      facePadding: boardSize <= 5 ? shortSide * 0.02 : 1,
+    }),
+    [boardSize, gap, cornerRadius, edge, shortSide],
+  );
+
+  return { layout, boardLayout: { width, height, padding, borderRadius, cell, block } };
+}
+
+export type BoardLayout = ReturnType<typeof useBlockSwapLayout>['boardLayout'];
+export type Cell = BoardLayout['cell'];
+export type BlockShape = BoardLayout['block'];

@@ -14,7 +14,9 @@ Fully responsive, based on window width, not device type.
 | Below 700 | Stacked: picture or board on top, text and buttons below |
 | 700 and up | Side by side: picture or board on the left, text and buttons on the right |
 
-- Page content is at most 1240 wide; the Game screen content is at most 1100.
+The Game screen depends on the shape of the window instead: see Game Layout below.
+
+- Page content is at most 1240 wide. The Game screen has no such limit.
 - Both orientations work. Respect safe areas (notches, home indicator).
 - If a screen is too short for its content, it scrolls. The board itself always fits fully on screen.
 
@@ -51,16 +53,47 @@ Fully responsive, based on window width, not device type.
 - **Connect the Dots:** how to play is text only, because the picture already shows dots being joined. The level buttons are as in Garden Maze, with "Easy" over "10 dots". A finished level shows a star and no number.
 - **Hanoi Tower:** how to play is text only, because the picture already shows a ring on its way to the star. The level buttons are as in Garden Maze, with "Easy" over "3 rings". A finished level shows a star and the fewest Moves so far.
 
+### Game Layout
+The play area fills the screen, and everything else takes as little room as it can.
+
+| | Tall: height at least the width | Wide: width more than the height |
+|---|---|---|
+| Top bar | Stop (X) on the left, status in the center | At the top of the panel: status on the left, Stop on the right |
+| Play area | Full width, at most 1.2 times as high as wide | Full height, everything beside the panel |
+| Message | Above the play area, centered | In the middle of the panel, on the left |
+| Buttons | Below the play area | At the bottom of the panel |
+| Space around | 16 above, 8 beside, 12 below | 2% of the width, from 16 to 28 |
+| Title / text | 38, up to 44 on tablets / 21 | 3.8% of the width, from 36 to 54 / 21 |
+| Buttons during play / Next | 64 / 68 high | 80 / 68 high |
+
+- The panel is 24% of the width, from 250 to 330, unless a game says otherwise.
+- The status is the level name, with a count such as "1/3" next to it if the game has one. It has no background.
+- The play area stays still when the message or the buttons change, also at the end of a level.
+- Below 700 high on tall windows and 480 on wide ones, texts, buttons and spaces shrink. Everything fits without scrolling from 320×568 and 568×320 up, unless the device uses very large text.
+- Below 600 high on tall windows, a message may leave out its text and keep its title.
+- Block Swap uses this layout. The other games move to it in Tasks 029 to 032; until then their own sections below apply.
+
 ### Game (Block Swap)
-- Top bar: Stop (X) on the left, "Moves N" in the center.
-- Playing: "Line up the colors", a hint, and Start over.
-  - Nothing picked: "Drag a block onto one that touches it." The mockup has tapping only.
+- Status: "Moves N".
+- Playing: a title that says what to do, "Make every row one color, or every column." and Start over.
+  - Nothing picked: "Drag or tap a block." The mockup has tapping only.
   - A block picked: "Now tap a block that touches it."
-- A picked or dragged block grows to 112%. Blocks it cannot swap with fade to 35%.
+- A picked or dragged block grows to 106%. Blocks it cannot swap with fade to 35%.
 - A dragged block follows the finger to the touching block, and no further. Past halfway, the other block moves over, to show what letting go does.
 - Solved: "You did it!", "Solved in N moves" ("1 move" for one), a large "Next: 4×4" button and a "Play again" button. After 10×10, the large button is "All games".
 - The mockup labels the second button "Play this one again". It is shortened because it deals a new shuffle.
 - No celebration effect and no sound in v1.
+- The Board fills the play area. On wide windows it is at most 1.28 times the window height minus 60 wide, and the panel gets the rest, at least 250.
+- Blocks are as high and wide as their place on the Board, so they are not square. The face of a Block keeps its shape.
+
+| | 3×3 and 4×4 | 5×5 | 6×6 and 7×7 | 8×8 and up |
+|---|---|---|---|---|
+| Tall: Board corners, Block corners | 32, 24 | 22, 14 | 22, 14 | 18, 10 |
+| Tall: gap around a Block, bottom edge | 6, 8 | 6, 8 | 2, 5 | 2, 5 |
+| Wide: Board corners, Block corners | 38, 30 | 38, 30 | 26, 18 | 26, 18 |
+| Wide: gap around a Block, bottom edge | 6, 10 | 6, 10 | 4, 6 | 4, 6 |
+
+The Board has a padding of 5 on tall windows and 8 on wide ones. Corners and edges shrink on small Blocks.
 
 ### Game (Garden Maze)
 - Top bar: Stop (X) on the left, the level name in the center, with no background behind it.
@@ -143,7 +176,7 @@ Fully responsive, based on window width, not device type.
 | Board padding | 10 at 3×3, down to 5 at 10×10 | 14 at 3×3, shrinking with size |
 | Gap around each block | 4 at 3×3, down to 1 at 10×10 | 6 at 3×3, shrinking with size |
 
-Read exact values for sizes in between from `mockups/block-swap.html`.
+These sizes are for the games that have not moved to the Game Layout yet.
 
 ## Color & Typography
 
@@ -252,15 +285,15 @@ Each block has a face color, a darker bottom edge, and its own face.
 | 1 | Red | #F0433A | #C22A22 | In mockup |
 | 2 | Yellow | #FFD23F | #E0A800 | In mockup |
 | 3 | Blue | #1B9AD6 | #0F76B3 | In mockup |
-| 4 | Green | #3DBE6C | #2A9650 | To draw |
+| 4 | Green | #3DBE6C | #2A9650 | Our own |
 | 5 | Purple | #A585FF | #7B55D9 | In mockup |
-| 6 | Pink | #FF9CC6 | #E0709F | To draw |
-| 7 | Orange | #FF8A2A | #D96A10 | To draw |
-| 8 | White | #FFFFFF | #D5CCDA | To draw |
-| 9 | Navy | #2F4A9E | #1F3375 | To draw |
-| 10 | Brown | #9A6240 | #744629 | To draw |
+| 6 | Pink | #FF9CC6 | #E0709F | Our own |
+| 7 | Orange | #FF8A2A | #D96A10 | Our own |
+| 8 | White | #FFFFFF | #D5CCDA | Our own |
+| 9 | Navy | #2F4A9E | #1F3375 | Our own |
+| 10 | Brown | #9A6240 | #744629 | Our own |
 
-Colors for the "To draw" blocks are proposals. Rules for the new faces:
+The mockup has other faces and shades for the "Our own" blocks. Ours were approved on 2026-12-22 and stay. Rules for faces:
 - Use the same 100×100 frame, 22 corner radius and line weights as the existing art.
 - Give each a clearly different expression or eye count, so blocks can be told apart without color and at 36 px.
 - Dark features do not show on Navy; use white or light ones there.
@@ -339,7 +372,7 @@ The app loads nothing from a network, so these are rare:
 
 ## References
 - `mockups/app-shell.html` — app shell with placeholder games, phone and web
-- `mockups/block-swap.html` — Block Swap, phone and web, all board sizes. Wins where the two differ.
+- `mockups/block-swap.html` — Block Swap, phone and web, all board sizes. Wins where the two differ. The app keeps its own faces and shades for green, pink, orange, white, navy and brown.
 - `mockups/garden-maze.html` — Garden Maze, phone and web, all levels
 - `mockups/word-mix.html` — Word Mix, phone and web, all levels
 - `mockups/make-the-number.html` — Make the Number, phone and web, all levels
@@ -347,7 +380,7 @@ The app loads nothing from a network, so these are rare:
 - `mockups/connect-the-dots.html` — Connect the Dots, phone and web, all levels
 - `mockups/hanoi-tower.html` — Hanoi Tower, phone and web, all levels
 
-All are bundled exports: open them in a browser to view. Six of the ten block faces are missing from the export.
+All are bundled exports: open them in a browser to view.
 
 ## Open Questions
 - [x] Review the six new block faces once drawn. Approved 2026-12-22.

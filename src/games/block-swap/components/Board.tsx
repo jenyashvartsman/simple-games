@@ -10,46 +10,35 @@ import type { Board as BoardState } from '../logic/board.types';
 import { findDragTarget, limitDrag, type DragDistance } from '../logic/findDragTarget';
 import { Block } from './Block';
 import { BlockButton } from './BlockButton';
+import type { BoardLayout } from './useBlockSwapLayout';
 
 type BoardProps = {
   board: BoardState;
   pickedPosition: number | null;
   isSolved: boolean;
-  width: number;
-  isWide: boolean;
+  layout: BoardLayout;
   onTapBlock: (position: number) => void;
   onStartDrag: () => void;
   onDragBlock: (from: number, to: number) => void;
   onHold: (isHeld: boolean) => void;
 };
 
-/** Measured in the mockup, which has a board of every size. */
-function boardSpacing(size: number, isWide: boolean) {
-  if (isWide) {
-    return { padding: 14, borderRadius: size <= 7 ? 40 : 28, gap: size <= 6 ? 6 : 3 };
-  }
-  if (size >= 8) return { padding: 5, borderRadius: 16, gap: 1 };
-  return { padding: 10, borderRadius: 30, gap: size <= 5 ? 4 : 2 };
-}
-
 export function Board({
   board,
   pickedPosition,
   isSolved,
-  width,
-  isWide,
+  layout,
   onTapBlock,
   onStartDrag,
   onDragBlock,
   onHold,
 }: BoardProps) {
   const { size, blocks } = board;
-  const { padding, borderRadius, gap } = boardSpacing(size, isWide);
-  const cellWidth = (width - padding * 2) / size;
+  const { width, height, padding, borderRadius, cell, block: blockShape } = layout;
 
   const inPlaces = ({ x, y }: { x: number; y: number }): DragDistance => ({
-    columns: x / cellWidth,
-    rows: y / cellWidth,
+    columns: x / cell.width,
+    rows: y / cell.height,
   });
   const { drag, grab, dragArea } = useDrag<number, number>({
     canDrag: !isSolved,
@@ -89,7 +78,7 @@ export function Board({
       {...dragArea}
       style={[
         styles.board,
-        { width, height: width, padding, borderRadius },
+        { width, height, padding, borderRadius },
         !isSolved && (drag ? grabbingCursor : grabCursor),
       ]}
     >
@@ -100,8 +89,8 @@ export function Board({
               key={id}
               color={color}
               {...findShownPlace(position)}
-              cellWidth={cellWidth}
-              gap={gap}
+              cell={cell}
+              shape={blockShape}
               isPicked={position === activePosition}
               isDragged={position === drag?.item}
               isFaded={!canSwapWithActive(position)}
@@ -114,7 +103,8 @@ export function Board({
             color={color}
             position={position}
             boardSize={size}
-            cellWidth={cellWidth}
+            cell={cell}
+            cornerRadius={blockShape.cornerRadius}
             isPicked={position === pickedPosition}
             isDisabled={isSolved}
             isDragging={drag !== null}

@@ -53,6 +53,24 @@ export const layout = {
   boardMaxWidth: 620,
   boardMaxHeightRatio: 0.76,
   minTouchTarget: 56,
+  gameTextSize: 21,
+} as const;
+
+/** The Game screen, on tall windows and on windows wider than they are high. */
+export const gameLayout = {
+  topBarHeight: 56,
+  playAgainHeight: 48,
+  tall: {
+    sidePadding: 8,
+    spaceBelowTopBar: 12,
+    /** Height of the play area divided by its width, at most. */
+    maxAreaRatio: 1.2,
+    /** Below this height, texts, buttons and spaces shrink. */
+    shortHeight: 700,
+    /** Below this height, there is room for the title of a message only. */
+    titleOnlyHeight: 600,
+  },
+  wide: { minPanelWidth: 250, maxPanelWidth: 520, shortHeight: 480 },
 } as const;
 
 /** For buttons that cannot be used yet. */

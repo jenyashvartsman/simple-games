@@ -1,13 +1,11 @@
 import { Circle, Path } from 'react-native-svg';
 
-import { BlockBody } from './BlockBody';
 import { FaceLine } from './FaceLine';
 
 /** Happy closed eyes, rosy cheeks and a tongue sticking out. */
 export function PinkFace() {
   return (
     <>
-      <BlockBody color="Pink" />
       <FaceLine d="M20 42Q31 26 42 42" />
       <FaceLine d="M58 42Q69 26 80 42" />
       <Circle cx={21} cy={57} r={8} fill="#F0609A" />

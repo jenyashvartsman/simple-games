@@ -3,6 +3,7 @@ import Svg, { G, Path, Rect } from 'react-native-svg';
 
 import { colors } from '@/shared/theme/theme';
 
+import { BlockBody } from './faces/BlockBody';
 import { BlueFace } from './faces/BlueFace';
 import { RedFace } from './faces/RedFace';
 import { YellowFace } from './faces/YellowFace';
@@ -18,30 +19,39 @@ export function BlockSwapPicture() {
       <Svg width="100%" height="100%" viewBox="0 0 400 300">
         <Rect x={66} y={16} width={268} height={268} rx={34} fill={colors.board} />
         <G transform={inPlace(116, 66)}>
+          <BlockBody color="Red" />
           <RedFace />
         </G>
         <G transform={inPlace(284, 66)}>
+          <BlockBody color="Red" />
           <RedFace />
         </G>
         <G transform={inPlace(116, 150)}>
+          <BlockBody color="Yellow" />
           <YellowFace />
         </G>
         <G transform={inPlace(284, 150)}>
+          <BlockBody color="Yellow" />
           <YellowFace />
         </G>
         <G transform={inPlace(116, 234)}>
+          <BlockBody color="Blue" />
           <BlueFace />
         </G>
         <G transform={inPlace(200, 234)}>
+          <BlockBody color="Blue" />
           <BlueFace />
         </G>
         <G transform={inPlace(284, 234)}>
+          <BlockBody color="Blue" />
           <BlueFace />
         </G>
         <G transform={swapping(186, 58, -9)}>
+          <BlockBody color="Yellow" />
           <YellowFace />
         </G>
         <G transform={swapping(214, 158, 9)}>
+          <BlockBody color="Red" />
           <RedFace />
         </G>
         <Path

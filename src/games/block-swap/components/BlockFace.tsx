@@ -26,12 +26,15 @@ const faces: Record<BlockColor, ComponentType> = {
   Brown: BrownFace,
 };
 
-/** Fills the space it is given. */
+/** The part of the 100 by 100 frame that has the eyes and the mouth. */
+const faceBox = '6 8 88 80';
+
+/** Fills the space it is given, and keeps its shape. */
 export function BlockFace({ color }: { color: BlockColor }) {
   const Face = faces[color];
 
   return (
-    <Svg width="100%" height="100%" viewBox="0 0 100 100">
+    <Svg width="100%" height="100%" viewBox={faceBox}>
       <Face />
     </Svg>
   );
