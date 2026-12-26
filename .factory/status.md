@@ -3,10 +3,10 @@
 ## Current Phase
 `BOOTSTRAP` → `FILL DOCS` → `DISCOVERY` → `SKILLS` → `TASKS` → `EXECUTE` → `EXTRACT`
 
-Current: **EXTRACT**
+Current: **EXECUTE**
 
 ## Current Task
-_None in progress. No tasks are pending_
+**024** — Block Swap: Drag Blocks
 
 ## Factory Phase (execution)
 `INIT` → `SCAFFOLD` → `CORE` → `FEATURES` → `POLISH`
@@ -48,6 +48,9 @@ Current: **POLISH**
 
 | Task | Title | Phase |
 |------|-------|-------|
+| 024 | Block Swap: Drag Blocks | POLISH |
+| 025 | Word Mix: Drag Letters | POLISH |
+| 026 | Make the Number: Drag Numbers and Signs | POLISH |
 
 ## Blockers
 _None_
