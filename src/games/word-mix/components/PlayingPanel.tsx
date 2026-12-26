@@ -1,8 +1,8 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { Body } from '@/shared/components/AppText';
-import { useFocusRing } from '@/shared/components/useFocusRing';
-import { colors, layout, spaceUnit } from '@/shared/theme/theme';
+import { PanelButton } from '@/shared/components/PanelButton';
+import { colors, spaceUnit } from '@/shared/theme/theme';
 
 import { wordMixColors } from '../wordMixColors';
 import { wordMixText } from '../wordMixText';
@@ -16,7 +16,6 @@ type PlayingPanelProps = {
 };
 
 export function PlayingPanel({ isWrong, gap, message, onHint }: PlayingPanelProps) {
-  const { focusRingStyle, focusHandlers } = useFocusRing(true);
   const { tapInOrder, notQuite, hint } = wordMixText.play;
 
   return (
@@ -24,17 +23,12 @@ export function PlayingPanel({ isWrong, gap, message, onHint }: PlayingPanelProp
       <Body weight="bold" style={[styles.message, message]}>
         {isWrong ? notQuite : tapInOrder}
       </Body>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={hint}
+      <PanelButton
+        label={hint}
+        backgroundColor={wordMixColors.place}
+        sidePadding={spaceUnit * 8}
         onPress={onHint}
-        {...focusHandlers}
-        style={[styles.hint, focusRingStyle]}
-      >
-        <Body weight="heavy" style={styles.hintLabel}>
-          {hint}
-        </Body>
-      </Pressable>
+      />
     </View>
   );
 }
@@ -42,12 +36,4 @@ export function PlayingPanel({ isWrong, gap, message, onHint }: PlayingPanelProp
 const styles = StyleSheet.create({
   panel: { alignItems: 'center' },
   message: { color: colors.textOnDark, textAlign: 'center' },
-  hint: {
-    minHeight: layout.minTouchTarget,
-    paddingHorizontal: spaceUnit * 8,
-    borderRadius: 24,
-    backgroundColor: wordMixColors.place,
-    justifyContent: 'center',
-  },
-  hintLabel: { fontSize: 19, color: colors.textOnDark },
 });

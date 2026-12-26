@@ -1,8 +1,8 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
-import { Body, Heading } from '@/shared/components/AppText';
+import { Heading } from '@/shared/components/AppText';
+import { PlayAgainButton } from '@/shared/components/PlayAgainButton';
 import { PrimaryButton } from '@/shared/components/PrimaryButton';
-import { useFocusRing } from '@/shared/components/useFocusRing';
 import { colors, spaceUnit } from '@/shared/theme/theme';
 import { useFluidSize } from '@/shared/theme/useFluidSize';
 import { useWideLayout } from '@/shared/theme/useWideLayout';
@@ -29,7 +29,6 @@ export function FoundPanel({
 }: FoundPanelProps) {
   const isWide = useWideLayout();
   const fluidSize = useFluidSize();
-  const { focusRingStyle, focusHandlers } = useFocusRing(true);
   const { title, nextLevel: nextLevelLabel, allGames, playAgain } = gardenMazeText.found;
   const titleSize = isWide ? fluidSize(40, 0.046, 60) : 38;
 
@@ -49,17 +48,7 @@ export function FoundPanel({
       ) : (
         <PrimaryButton label={allGames} onPress={onAllGames} onDark />
       )}
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={playAgain}
-        onPress={onPlayAgain}
-        {...focusHandlers}
-        style={[styles.playAgain, focusRingStyle]}
-      >
-        <Body weight="heavy" style={styles.playAgainLabel}>
-          {playAgain}
-        </Body>
-      </Pressable>
+      <PlayAgainButton label={playAgain} onPress={onPlayAgain} />
     </View>
   );
 }
@@ -69,11 +58,4 @@ const styles = StyleSheet.create({
   panelCompact: { gap: spaceUnit * 3 },
   title: { color: colors.primary, textAlign: 'center' },
   titleWide: { textAlign: 'left' },
-  playAgain: {
-    minHeight: 48,
-    borderRadius: 24,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  playAgainLabel: { color: colors.textOnDark },
 });

@@ -5,9 +5,9 @@ Move the parts that games have copied from each other into `src/shared/component
 
 ## Context
 
-- [ ] Read .factory/docs/app.md — always
-- [ ] Read .factory/docs/frontend.md — Domain Boundaries, file structure and naming
-- [ ] Read .factory/docs/ux.md — buttons, focus and touch sizes
+- [x] Read .factory/docs/app.md — always
+- [x] Read .factory/docs/frontend.md — Domain Boundaries, file structure and naming
+- [x] Read .factory/docs/ux.md — buttons, focus and touch sizes
 
 ## Scope
 
@@ -39,15 +39,15 @@ Leave these as they are:
 
 ## Acceptance Criteria
 
-- [ ] The three shared parts exist, and no game keeps its own copy of them
-- [ ] Every changed screen looks the same as before at 320, 390 and 1280 wide: Game Details, playing, and the end of a level. Compare screenshots from before and after
-- [ ] Block Swap's Start over button keeps its height of 60
-- [ ] Buttons keep their screen-reader labels and focus rings, and work with the keyboard
-- [ ] Hint, Start over and Play again work in every game that has them
-- [ ] No file in `src/shared` imports from `src/games`
-- [ ] Type check passes
-- [ ] Build succeeds
-- [ ] Lint passes
+- [x] The three shared parts exist, and no game keeps its own copy of them
+- [x] Every changed screen looks the same as before at 320, 390 and 1280 wide: Game Details, playing, and the end of a level. Compare screenshots from before and after
+- [x] Block Swap's Start over button keeps its height of 60
+- [x] Buttons keep their screen-reader labels and focus rings, and work with the keyboard
+- [x] Hint, Start over and Play again work in every game that has them
+- [x] No file in `src/shared` imports from `src/games`
+- [x] Type check passes
+- [x] Build succeeds
+- [x] Lint passes
 
 ## Dependencies
 - Task 022 — Keep Games Separate with Lint. It checks that the shared parts do not depend on a game
@@ -58,3 +58,9 @@ Leave these as they are:
 ## Notes
 
 Requested by the developer on 2026-12-25. The files were compared while planning, and the tables above are the result.
+
+- Hanoi Tower's Play again text is 19, and 18 in the other games. The task did not list this, so `PlayAgainButton` has an optional `textSize` to keep both. Drop it if the sizes are made the same.
+- `PanelButton` takes `backgroundColor`, and optional `sidePadding` and `minHeight`. Make the Number uses less padding on short screens, and Block Swap is 60 high.
+- `PlayAgainButton` also shows "Do it again" and "Draw it again".
+- Checked in Chrome only, by playing one level of every game before and after at 320×568, 390×844 and 1280×800, with the same random boards. All button sizes, places, colors, texts and labels are identical. Screenshots differ only by rendering noise, as two runs of the old code also do.
+- Every Hint, Start over and Play again was used by mouse and by keyboard, with its focus ring showing.

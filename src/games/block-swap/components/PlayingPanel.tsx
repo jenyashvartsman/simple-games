@@ -1,7 +1,7 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { Body, Heading } from '@/shared/components/AppText';
-import { useFocusRing } from '@/shared/components/useFocusRing';
+import { PanelButton } from '@/shared/components/PanelButton';
 import { colors, spaceUnit } from '@/shared/theme/theme';
 import { useFluidSize } from '@/shared/theme/useFluidSize';
 import { useWideLayout } from '@/shared/theme/useWideLayout';
@@ -16,7 +16,6 @@ type PlayingPanelProps = {
 export function PlayingPanel({ hint, onStartOver }: PlayingPanelProps) {
   const isWide = useWideLayout();
   const fluidSize = useFluidSize();
-  const { focusRingStyle, focusHandlers } = useFocusRing(true);
   const { title, startOver } = blockSwapText.play;
   const titleSize = isWide ? fluidSize(34, 0.038, 52) : 29;
 
@@ -36,17 +35,12 @@ export function PlayingPanel({ hint, onStartOver }: PlayingPanelProps) {
       >
         {hint}
       </Body>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={startOver}
+      <PanelButton
+        label={startOver}
+        backgroundColor={colors.board}
+        minHeight={60}
         onPress={onStartOver}
-        {...focusHandlers}
-        style={[styles.startOver, focusRingStyle]}
-      >
-        <Body weight="heavy" style={styles.startOverLabel}>
-          {startOver}
-        </Body>
-      </Pressable>
+      />
     </View>
   );
 }
@@ -58,12 +52,4 @@ const styles = StyleSheet.create({
   textWide: { textAlign: 'left' },
   hint: { fontSize: 19, lineHeight: 27 },
   hintWide: { fontSize: 22, lineHeight: 31 },
-  startOver: {
-    minHeight: 60,
-    paddingHorizontal: spaceUnit * 7,
-    borderRadius: 24,
-    backgroundColor: colors.board,
-    justifyContent: 'center',
-  },
-  startOverLabel: { fontSize: 19, color: colors.textOnDark },
 });

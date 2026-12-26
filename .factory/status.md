@@ -6,7 +6,7 @@
 Current: **EXTRACT**
 
 ## Current Task
-_None in progress. Next: Task 023_
+_None in progress. No tasks are pending_
 
 ## Factory Phase (execution)
 `INIT` → `SCAFFOLD` → `CORE` → `FEATURES` → `POLISH`
@@ -42,15 +42,15 @@ Current: **POLISH**
 | 020 | Hanoi Tower: Play | 2026-12-24 |
 | 021 | Hanoi Tower: Show Moves | 2026-12-24 |
 | 022 | Keep Games Separate with Lint | 2026-12-25 |
+| 023 | Share Repeated Panel Parts | 2026-12-25 |
 
 ## Pending Tasks
 
 | Task | Title | Phase |
 |------|-------|-------|
-| 023 | Share Repeated Panel Parts | POLISH |
 
 ## Blockers
 _None_
 
 ## Last Note
-Task 022 is done: lint fails when games import each other, or when shared code or screens import a game. All seven games are playable, and were checked in Chrome only. The web version is published on the next push to `main`, once Pages is set to "GitHub Actions" in the repository settings. Before a store release, choose the app ids, add a contact, and try the games on a real Android phone and iPhone.
+Task 023 is done: the how-to-play text, Play again button and Hint / Start over button are now shared by the games. All seven games are playable, and were checked in Chrome only. The web version is published on the next push to `main`, once Pages is set to "GitHub Actions" in the repository settings. Before a store release, choose the app ids, add a contact, and try the games on a real Android phone and iPhone.

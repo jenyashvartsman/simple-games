@@ -1,8 +1,8 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { Body, Heading } from '@/shared/components/AppText';
+import { PlayAgainButton } from '@/shared/components/PlayAgainButton';
 import { PrimaryButton } from '@/shared/components/PrimaryButton';
-import { useFocusRing } from '@/shared/components/useFocusRing';
 import { colors } from '@/shared/theme/theme';
 
 import type { Level } from '../../game.types';
@@ -29,7 +29,6 @@ export function MovedPanel({
   onPlayAgain,
 }: MovedPanelProps) {
   const { isSideBySide, titleSize, titleGap, resultTextSize, panelGap } = screen;
-  const { focusRingStyle, focusHandlers } = useFocusRing(true);
   const { title, nextLevel: nextLevelLabel, allGames, playAgain } = hanoiTowerText.moved;
   const textAlign = isSideBySide ? 'left' : 'center';
 
@@ -56,17 +55,7 @@ export function MovedPanel({
       ) : (
         <PrimaryButton label={allGames} onPress={onAllGames} onDark />
       )}
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={playAgain}
-        onPress={onPlayAgain}
-        {...focusHandlers}
-        style={[styles.playAgain, focusRingStyle]}
-      >
-        <Body weight="heavy" style={styles.playAgainLabel}>
-          {playAgain}
-        </Body>
-      </Pressable>
+      <PlayAgainButton label={playAgain} textSize={19} onPress={onPlayAgain} />
     </View>
   );
 }
@@ -74,6 +63,4 @@ export function MovedPanel({
 const styles = StyleSheet.create({
   title: { color: colors.primary },
   result: { color: colors.textOnDark },
-  playAgain: { minHeight: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center' },
-  playAgainLabel: { fontSize: 19, color: colors.textOnDark },
 });

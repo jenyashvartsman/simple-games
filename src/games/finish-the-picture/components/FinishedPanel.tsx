@@ -1,8 +1,8 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
-import { Body, Heading } from '@/shared/components/AppText';
+import { Heading } from '@/shared/components/AppText';
+import { PlayAgainButton } from '@/shared/components/PlayAgainButton';
 import { PrimaryButton } from '@/shared/components/PrimaryButton';
-import { useFocusRing } from '@/shared/components/useFocusRing';
 import { colors } from '@/shared/theme/theme';
 
 import type { Level } from '../../game.types';
@@ -37,7 +37,6 @@ export function FinishedPanel({
   onPlayAgain,
 }: FinishedPanelProps) {
   const { isSideBySide, titleSize, starSize, panelGap } = screen;
-  const { focusRingStyle, focusHandlers } = useFocusRing(true);
   const text = finishThePictureText.finished;
   const againLabel = isFinished ? text.playAgain : text.drawAgain;
 
@@ -63,17 +62,7 @@ export function FinishedPanel({
         {text.cheer(stars)}
       </Heading>
       {nextButton()}
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={againLabel}
-        onPress={isFinished ? onPlayAgain : onDrawAgain}
-        {...focusHandlers}
-        style={[styles.again, focusRingStyle]}
-      >
-        <Body weight="heavy" style={styles.againLabel}>
-          {againLabel}
-        </Body>
-      </Pressable>
+      <PlayAgainButton label={againLabel} onPress={isFinished ? onPlayAgain : onDrawAgain} />
     </View>
   );
 }
@@ -82,6 +71,4 @@ const styles = StyleSheet.create({
   centered: { alignItems: 'center' },
   cheer: { color: colors.primary },
   cheerCentered: { textAlign: 'center' },
-  again: { minHeight: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center' },
-  againLabel: { color: colors.textOnDark },
 });

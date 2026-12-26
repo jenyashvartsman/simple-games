@@ -274,6 +274,9 @@ src/
     │   ├── AppText.tsx                   ← Heading and Body text
     │   ├── RoundIconButton.tsx           ← Back and Stop
     │   ├── PrimaryButton.tsx             ← Start and Next
+    │   ├── PanelButton.tsx               ← Hint and Start over; each game gives its color
+    │   ├── PlayAgainButton.tsx           ← text only, below Next at the end of a level
+    │   ├── HowToPlayText.tsx             ← how to play, for games that need text only
     │   ├── GameTopBar.tsx                ← Stop button, game status and an optional count
     │   ├── chosenState.ts                ← tells screen readers which button is chosen
     │   ├── isUsingKeyboard.ts            ← whether focus should follow the game, web only

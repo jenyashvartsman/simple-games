@@ -1,8 +1,8 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
-import { Body, Heading } from '@/shared/components/AppText';
-import { useFocusRing } from '@/shared/components/useFocusRing';
-import { colors, layout, spaceUnit } from '@/shared/theme/theme';
+import { Heading } from '@/shared/components/AppText';
+import { PanelButton } from '@/shared/components/PanelButton';
+import { colors, spaceUnit } from '@/shared/theme/theme';
 import { useFluidSize } from '@/shared/theme/useFluidSize';
 import { useWideLayout } from '@/shared/theme/useWideLayout';
 
@@ -16,7 +16,6 @@ type PlayingPanelProps = {
 export function PlayingPanel({ onStartOver }: PlayingPanelProps) {
   const isWide = useWideLayout();
   const fluidSize = useFluidSize();
-  const { focusRingStyle, focusHandlers } = useFocusRing(true);
   const { title, startOver } = gardenMazeText.play;
   const titleSize = isWide ? fluidSize(40, 0.046, 60) : 38;
 
@@ -31,17 +30,11 @@ export function PlayingPanel({ onStartOver }: PlayingPanelProps) {
       >
         {title}
       </Heading>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={startOver}
+      <PanelButton
+        label={startOver}
+        backgroundColor={gardenMazeColors.startOverButton}
         onPress={onStartOver}
-        {...focusHandlers}
-        style={[styles.startOver, focusRingStyle]}
-      >
-        <Body weight="heavy" style={styles.startOverLabel}>
-          {startOver}
-        </Body>
-      </Pressable>
+      />
     </View>
   );
 }
@@ -51,12 +44,4 @@ const styles = StyleSheet.create({
   panelWide: { alignItems: 'flex-start' },
   title: { color: colors.textOnDark, textAlign: 'center' },
   titleWide: { textAlign: 'left' },
-  startOver: {
-    minHeight: layout.minTouchTarget,
-    paddingHorizontal: spaceUnit * 7,
-    borderRadius: 24,
-    backgroundColor: gardenMazeColors.startOverButton,
-    justifyContent: 'center',
-  },
-  startOverLabel: { fontSize: 19, color: colors.textOnDark },
 });

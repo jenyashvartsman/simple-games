@@ -1,8 +1,8 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { Body, Heading } from '@/shared/components/AppText';
-import { useFocusRing } from '@/shared/components/useFocusRing';
-import { colors, layout, spaceUnit } from '@/shared/theme/theme';
+import { PanelButton } from '@/shared/components/PanelButton';
+import { colors, spaceUnit } from '@/shared/theme/theme';
 
 import { connectTheDotsColors } from '../connectTheDotsColors';
 import { connectTheDotsText } from '../connectTheDotsText';
@@ -18,7 +18,6 @@ type PlayingPanelProps = {
 
 export function PlayingPanel({ title, message, screen, onHint }: PlayingPanelProps) {
   const { isWide, isSideBySide, isRoomy, titleSize } = screen;
-  const { focusRingStyle, focusHandlers } = useFocusRing(true);
   const { hint } = connectTheDotsText.play;
   const textAlign = isSideBySide ? 'left' : 'center';
 
@@ -40,17 +39,12 @@ export function PlayingPanel({ title, message, screen, onHint }: PlayingPanelPro
         </Body>
       </View>
       {onHint && (
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={hint}
+        <PanelButton
+          label={hint}
+          backgroundColor={connectTheDotsColors.hintButton}
+          sidePadding={spaceUnit * 8}
           onPress={onHint}
-          {...focusHandlers}
-          style={[styles.hint, focusRingStyle]}
-        >
-          <Body weight="heavy" style={styles.hintLabel}>
-            {hint}
-          </Body>
-        </Pressable>
+        />
       )}
     </View>
   );
@@ -62,12 +56,4 @@ const styles = StyleSheet.create({
   title: { color: colors.textOnDark },
   message: { fontSize: 17, lineHeight: 24, color: colors.textOnDark },
   messageWide: { fontSize: 22, lineHeight: 31 },
-  hint: {
-    minHeight: layout.minTouchTarget,
-    paddingHorizontal: spaceUnit * 8,
-    borderRadius: 24,
-    backgroundColor: connectTheDotsColors.hintButton,
-    justifyContent: 'center',
-  },
-  hintLabel: { fontSize: 19, color: colors.textOnDark },
 });

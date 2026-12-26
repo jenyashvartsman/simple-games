@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { Body } from '@/shared/components/AppText';
-import { useFocusRing } from '@/shared/components/useFocusRing';
-import { colors, layout, spaceUnit } from '@/shared/theme/theme';
+import { PanelButton } from '@/shared/components/PanelButton';
+import { colors, spaceUnit } from '@/shared/theme/theme';
 
 import { makeTheNumberColors } from '../makeTheNumberColors';
 import { makeTheNumberText } from '../makeTheNumberText';
@@ -29,21 +29,15 @@ export function PlayingPanel({
   signButtons,
   onHint,
 }: PlayingPanelProps) {
-  const { focusRingStyle, focusHandlers } = useFocusRing(true);
   const { hint } = makeTheNumberText.play;
 
   const hintButton = (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={hint}
+    <PanelButton
+      label={hint}
+      backgroundColor={makeTheNumberColors.place}
+      sidePadding={spaceUnit * (isRoomy ? 8 : 4)}
       onPress={onHint}
-      {...focusHandlers}
-      style={[styles.hint, !isRoomy && styles.hintCompact, focusRingStyle]}
-    >
-      <Body weight="heavy" style={styles.hintLabel}>
-        {hint}
-      </Body>
-    </Pressable>
+    />
   );
   const messageText = (
     <Body weight="bold" style={[styles.message, messageLayout]}>
@@ -76,13 +70,4 @@ const styles = StyleSheet.create({
   panel: { alignItems: 'center' },
   signsAndHint: { flexDirection: 'row', alignItems: 'center', gap: spaceUnit },
   message: { color: colors.textOnDark, textAlign: 'center' },
-  hint: {
-    minHeight: layout.minTouchTarget,
-    paddingHorizontal: spaceUnit * 8,
-    borderRadius: 24,
-    backgroundColor: makeTheNumberColors.place,
-    justifyContent: 'center',
-  },
-  hintCompact: { paddingHorizontal: spaceUnit * 4 },
-  hintLabel: { fontSize: 19, color: colors.textOnDark },
 });
