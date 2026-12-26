@@ -6,7 +6,7 @@
 Current: **EXECUTE**
 
 ## Current Task
-**024** — Block Swap: Drag Blocks
+**025** — Word Mix: Drag Letters
 
 ## Factory Phase (execution)
 `INIT` → `SCAFFOLD` → `CORE` → `FEATURES` → `POLISH`
@@ -43,12 +43,12 @@ Current: **POLISH**
 | 021 | Hanoi Tower: Show Moves | 2026-12-24 |
 | 022 | Keep Games Separate with Lint | 2026-12-25 |
 | 023 | Share Repeated Panel Parts | 2026-12-25 |
+| 024 | Block Swap: Drag Blocks | 2026-12-25 |
 
 ## Pending Tasks
 
 | Task | Title | Phase |
 |------|-------|-------|
-| 024 | Block Swap: Drag Blocks | POLISH |
 | 025 | Word Mix: Drag Letters | POLISH |
 | 026 | Make the Number: Drag Numbers and Signs | POLISH |
 
@@ -56,4 +56,4 @@ Current: **POLISH**
 _None_
 
 ## Last Note
-Task 023 is done: the how-to-play text, Play again button and Hint / Start over button are now shared by the games. All seven games are playable, and were checked in Chrome only. The web version is published on the next push to `main`, once Pages is set to "GitHub Actions" in the repository settings. Before a store release, choose the app ids, add a contact, and try the games on a real Android phone and iPhone.
+Task 024 is done: Block Swap blocks can be dragged or tapped. Dragging was checked in Chrome only, so try it on a real Android phone and iPhone.

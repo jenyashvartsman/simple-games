@@ -20,8 +20,20 @@ export function useBlockSwapSession(boardSize: number, onFinish: (result: Result
   }, [isSolved]);
 
   const tapBlock = useCallback((position: number) => dispatch({ type: 'tapBlock', position }), []);
+  const putDownBlock = () => dispatch({ type: 'putDownBlock' });
+  const dragBlock = (from: number, to: number) => dispatch({ type: 'dragBlock', from, to });
   const startOver = () => dispatch({ type: 'startOver' });
   const playAgain = () => dispatch({ type: 'playAgain', shuffledBoard: shuffleBoard(boardSize) });
 
-  return { board, pickedPosition, moves, isSolved, tapBlock, startOver, playAgain };
+  return {
+    board,
+    pickedPosition,
+    moves,
+    isSolved,
+    tapBlock,
+    putDownBlock,
+    dragBlock,
+    startOver,
+    playAgain,
+  };
 }

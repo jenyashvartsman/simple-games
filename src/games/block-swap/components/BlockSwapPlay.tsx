@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ComponentRef } from 'react';
+import { useEffect, useRef, useState, type ComponentRef } from 'react';
 import { AccessibilityInfo, Platform, ScrollView, StyleSheet, View } from 'react-native';
 
 import { GameTopBar } from '@/shared/components/GameTopBar';
@@ -23,15 +23,16 @@ export function BlockSwapPlay({
   onAllGames,
 }: PlayProps) {
   const boardSize = findBoardSize(level);
-  const { board, pickedPosition, moves, isSolved, tapBlock, startOver, playAgain } =
-    useBlockSwapSession(boardSize, onFinish);
+  const session = useBlockSwapSession(boardSize, onFinish);
+  const { board, pickedPosition, moves, isSolved } = session;
+  const [isBlockHeld, setIsBlockHeld] = useState(false);
   const { isWide, isRoomy, boardWidth, columnGap, topBarPadding, contentPadding } =
     useBlockSwapLayout(boardSize);
   const { enter } = useGameMotion();
   const scrollArea = useRef<ComponentRef<typeof ScrollView>>(null);
 
   const { play, solved } = blockSwapText;
-  const hint = pickedPosition === null ? play.pickUpHint : play.swapHint;
+  const hint = pickedPosition === null ? play.dragHint : play.swapHint;
   const announcement = isSolved ? `${solved.title} ${solved.result(moves)}` : hint;
 
   // Android and browsers announce the live region below; iPhones have no live regions.
@@ -55,6 +56,7 @@ export function BlockSwapPlay({
       <ScrollView
         ref={scrollArea}
         alwaysBounceVertical={false}
+        scrollEnabled={!isBlockHeld}
         contentContainerStyle={[
           styles.content,
           contentPadding,
@@ -67,7 +69,10 @@ export function BlockSwapPlay({
           isSolved={isSolved}
           width={boardWidth}
           isWide={isWide}
-          onTapBlock={tapBlock}
+          onTapBlock={session.tapBlock}
+          onStartDrag={session.putDownBlock}
+          onDragBlock={session.dragBlock}
+          onHold={setIsBlockHeld}
         />
         <View
           accessibilityLiveRegion="polite"
@@ -80,10 +85,10 @@ export function BlockSwapPlay({
               nextLevel={nextLevel}
               onNextLevel={onNextLevel}
               onAllGames={onAllGames}
-              onPlayAgain={playAgain}
+              onPlayAgain={session.playAgain}
             />
           ) : (
-            <PlayingPanel hint={hint} onStartOver={startOver} />
+            <PlayingPanel hint={hint} onStartOver={session.startOver} />
           )}
         </View>
       </ScrollView>

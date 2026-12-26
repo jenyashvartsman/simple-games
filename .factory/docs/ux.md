@@ -54,9 +54,10 @@ Fully responsive, based on window width, not device type.
 ### Game (Block Swap)
 - Top bar: Stop (X) on the left, "Moves N" in the center.
 - Playing: "Line up the colors", a hint, and Start over.
-  - Nothing picked: "Tap a block to pick it up."
+  - Nothing picked: "Drag a block onto one that touches it." The mockup has tapping only.
   - A block picked: "Now tap a block that touches it."
-- A picked block grows to 112%. Blocks it cannot swap with fade to 35%.
+- A picked or dragged block grows to 112%. Blocks it cannot swap with fade to 35%.
+- A dragged block follows the finger to the touching block, and no further. Past halfway, the other block moves over, to show what letting go does.
 - Solved: "You did it!", "Solved in N moves" ("1 move" for one), a large "Next: 4×4" button and a "Play again" button. After 10×10, the large button is "All games".
 - The mockup labels the second button "Play this one again". It is shortened because it deals a new shuffle.
 - No celebration effect and no sound in v1.
@@ -284,7 +285,7 @@ Main sizes, phone / wide: page title 42 / 64, details title 42 / 68, win title 4
 - Blocks are the exception: at 10×10 on a phone they are about 36 wide. The whole cell is tappable, including the gap.
 
 ## Motion
-- Block swap: 220 ms ease. Pick up and fade: 150 ms ease.
+- Block swap: 220 ms ease. Pick up and fade: 150 ms ease. A dragged block follows the finger at once.
 - Garden Maze: the Mouse moves one Square in 180 ms, always along its path, also when the child taps quickly. Start over puts it back at once. Its other screens use only the fade below.
 - Word Mix: the row of Places shakes for 400 ms when the Word is wrong. Letters move at once. Its other screens use only the fade below.
 - Make the Number: the Answer shakes for 400 ms when it is wrong. Numbers and Signs move at once. Its other screens use only the fade below.

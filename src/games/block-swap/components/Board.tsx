@@ -1,10 +1,13 @@
 import { StyleSheet, View } from 'react-native';
 
+import { grabbingCursor, grabCursor } from '@/shared/drag/dragCursor';
+import { useDrag } from '@/shared/drag/useDrag';
 import { colors } from '@/shared/theme/theme';
 
 import { blockSwapText } from '../blockSwapText';
 import { areTouching } from '../logic/areTouching';
 import type { Board as BoardState } from '../logic/board.types';
+import { findDragTarget, limitDrag, type DragDistance } from '../logic/findDragTarget';
 import { Block } from './Block';
 import { BlockButton } from './BlockButton';
 
@@ -15,6 +18,9 @@ type BoardProps = {
   width: number;
   isWide: boolean;
   onTapBlock: (position: number) => void;
+  onStartDrag: () => void;
+  onDragBlock: (from: number, to: number) => void;
+  onHold: (isHeld: boolean) => void;
 };
 
 /** Measured in the mockup, which has a board of every size. */
@@ -26,15 +32,50 @@ function boardSpacing(size: number, isWide: boolean) {
   return { padding: 10, borderRadius: 30, gap: size <= 5 ? 4 : 2 };
 }
 
-export function Board({ board, pickedPosition, isSolved, width, isWide, onTapBlock }: BoardProps) {
+export function Board({
+  board,
+  pickedPosition,
+  isSolved,
+  width,
+  isWide,
+  onTapBlock,
+  onStartDrag,
+  onDragBlock,
+  onHold,
+}: BoardProps) {
   const { size, blocks } = board;
   const { padding, borderRadius, gap } = boardSpacing(size, isWide);
   const cellWidth = (width - padding * 2) / size;
 
-  const canSwapWithPicked = (position: number) =>
-    pickedPosition === null ||
-    pickedPosition === position ||
-    areTouching(board, pickedPosition, position);
+  const inPlaces = ({ x, y }: { x: number; y: number }): DragDistance => ({
+    columns: x / cellWidth,
+    rows: y / cellWidth,
+  });
+  const { drag, grab, dragArea } = useDrag<number, number>({
+    canDrag: !isSolved,
+    findTarget: ({ item: position, by }) => findDragTarget(board, position, inPlaces(by)),
+    onStart: onStartDrag,
+    onDrop: (from, to) => {
+      if (to !== null) onDragBlock(from, to);
+    },
+    onHold,
+  });
+
+  const activePosition = drag ? drag.item : pickedPosition;
+  const canSwapWithActive = (position: number) =>
+    activePosition === null ||
+    activePosition === position ||
+    areTouching(board, activePosition, position);
+
+  const findShownPlace = (position: number) => {
+    // The Block that would be swapped already moves over, to show what letting go does.
+    const shownPosition = drag?.target === position ? drag.item : position;
+    const row = Math.floor(shownPosition / size);
+    const column = shownPosition % size;
+    if (drag?.item !== position) return { row, column };
+    const { rows, columns } = limitDrag(board, position, inPlaces(drag.by));
+    return { row: row + rows, column: column + columns };
+  };
 
   // Always drawn in the same order, so a Block that moves keeps its place in the list and can slide.
   const blocksById = blocks
@@ -45,7 +86,12 @@ export function Board({ board, pickedPosition, isSolved, width, isWide, onTapBlo
     <View
       role="group"
       aria-label={blockSwapText.play.board(size)}
-      style={[styles.board, { width, height: width, padding, borderRadius }]}
+      {...dragArea}
+      style={[
+        styles.board,
+        { width, height: width, padding, borderRadius },
+        !isSolved && (drag ? grabbingCursor : grabCursor),
+      ]}
     >
       <View style={styles.grid}>
         <View aria-hidden style={[StyleSheet.absoluteFill, styles.blocks]}>
@@ -53,12 +99,12 @@ export function Board({ board, pickedPosition, isSolved, width, isWide, onTapBlo
             <Block
               key={id}
               color={color}
-              row={Math.floor(position / size)}
-              column={position % size}
+              {...findShownPlace(position)}
               cellWidth={cellWidth}
               gap={gap}
-              isPicked={position === pickedPosition}
-              isFaded={!canSwapWithPicked(position)}
+              isPicked={position === activePosition}
+              isDragged={position === drag?.item}
+              isFaded={!canSwapWithActive(position)}
             />
           ))}
         </View>
@@ -71,7 +117,9 @@ export function Board({ board, pickedPosition, isSolved, width, isWide, onTapBlo
             cellWidth={cellWidth}
             isPicked={position === pickedPosition}
             isDisabled={isSolved}
+            isDragging={drag !== null}
             onTap={onTapBlock}
+            onGrab={grab}
           />
         ))}
       </View>

@@ -42,6 +42,7 @@ src/
 │   │   │   ├── shuffleBoard.ts
 │   │   │   ├── swapBlocks.ts
 │   │   │   ├── areTouching.ts
+│   │   │   ├── findDragTarget.ts         ← how far a Block can be dragged, and what it swaps with
 │   │   │   └── isBoardSolved.ts
 │   │   ├── state/
 │   │   │   ├── blockSwapReducer.ts
@@ -50,7 +51,7 @@ src/
 │   │       ├── BlockSwapPlay.tsx         ← the whole play area
 │   │       ├── Board.tsx
 │   │       ├── Block.tsx                 ← what a block looks like, and how it moves
-│   │       ├── BlockButton.tsx           ← invisible button over one place on the board
+│   │       ├── BlockButton.tsx           ← invisible button over one place on the board, for taps
 │   │       ├── BlockFace.tsx             ← picks the face for a Block Color
 │   │       ├── faces/                    ← one SVG component per Block Color
 │   │       ├── useBlockSwapLayout.ts     ← board size and spacing for the window
@@ -281,6 +282,12 @@ src/
     │   ├── chosenState.ts                ← tells screen readers which button is chosen
     │   ├── isUsingKeyboard.ts            ← whether focus should follow the game, web only
     │   └── icons/                        ← Back, Stop, Start, Star
+    ├── drag/                             ← dragging next to tapping, for games made of buttons
+    │   ├── useDrag.ts                    ← tells a drag from a tap, and follows one finger
+    │   ├── findCenter.ts                 ← the middle of a view, on the screen
+    │   ├── findClosest.ts                ← which place is closest to what is dragged
+    │   ├── DraggedItem.tsx               ← what the finger drags, in front of everything
+    │   └── dragCursor.ts                 ← mouse cursors, web only
     ├── motion/
     │   ├── FadeIn.tsx                    ← fades a screen in
     │   ├── useShake.ts                   ← shakes a wrong answer

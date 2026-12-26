@@ -5,11 +5,11 @@ Let the child drag a Block onto a touching one to swap them. Tapping keeps worki
 
 ## Context
 
-- [ ] Read .factory/docs/app.md — Block Swap rules
-- [ ] Read .factory/docs/architecture.md — no new libraries are needed
-- [ ] Read .factory/docs/frontend.md — folder structure and domain boundaries
-- [ ] Read .factory/docs/ux.md — Game (Block Swap), Motion, Accessibility
-- [ ] Read src/games/hanoi-tower/components/Stand.tsx — how Hanoi Tower drags Rings
+- [x] Read .factory/docs/app.md — Block Swap rules
+- [x] Read .factory/docs/architecture.md — no new libraries are needed
+- [x] Read .factory/docs/frontend.md — folder structure and domain boundaries
+- [x] Read .factory/docs/ux.md — Game (Block Swap), Motion, Accessibility
+- [x] Read src/games/hanoi-tower/components/Stand.tsx — how Hanoi Tower drags Rings
 
 ## Rules
 
@@ -34,19 +34,19 @@ Let the child drag a Block onto a touching one to swap them. Tapping keeps worki
 
 ## Acceptance Criteria
 
-- [ ] Dragging a Block past halfway onto a touching one swaps them and adds one Move
-- [ ] Letting go before halfway puts the Block back and adds no Move
-- [ ] A Block at the edge cannot be dragged off the Board, and no Drag moves a Block more than one place
-- [ ] The Block that would be swapped is clearly marked during the Drag
-- [ ] A Drag never also counts as a tap, wherever it ends
-- [ ] Tapping, Tab and Enter work as before
-- [ ] A second finger does not disturb a Drag
-- [ ] A Drag can solve the Board, and the result is saved once with the right number of Moves
-- [ ] The page does not scroll and no text is selected during a Drag
-- [ ] Dragging works at 3×3 and 10×10, at 390 and 1280 wide
-- [ ] Type check passes
-- [ ] Build succeeds
-- [ ] Lint passes
+- [x] Dragging a Block past halfway onto a touching one swaps them and adds one Move
+- [x] Letting go before halfway puts the Block back and adds no Move
+- [x] A Block at the edge cannot be dragged off the Board, and no Drag moves a Block more than one place
+- [x] The Block that would be swapped is clearly marked during the Drag
+- [x] A Drag never also counts as a tap, wherever it ends
+- [x] Tapping, Tab and Enter work as before
+- [x] A second finger does not disturb a Drag
+- [x] A Drag can solve the Board, and the result is saved once with the right number of Moves
+- [x] The page does not scroll and no text is selected during a Drag
+- [x] Dragging works at 3×3 and 10×10, at 390 and 1280 wide
+- [x] Type check passes
+- [x] Build succeeds
+- [x] Lint passes
 
 ## Empty, Error, Loading and Animation
 - **Empty, Error, Loading:** nothing new.
@@ -73,3 +73,12 @@ Things to watch:
 - The buttons on the Board stay, for taps, keyboard and screen readers. The Board takes a touch over from them once the finger has moved 10 px.
 - In browsers, a mouse drag that ends on the button it started on also sends a click.
 - On phones, the ScrollView must not take over a Drag.
+
+**Completed 2026-12-25.** Checked in Chrome only, with an emulated touch screen at 390×844 and a mouse at 1280×800, at 3×3 and 10×10. Not checked on Android or iPhone.
+
+- The Block that would be swapped moves over to the free place during the Drag. This shows the result before letting go.
+- `BlockButton.tsx` had to change: each button tells the Board which Block was touched.
+- The click a browser sends after a drag is ignored for up to 300 ms, or until the next touch or key.
+- Browsers on touch screens treat about the first 15 px as a tap. At 10×10 on a phone, a very short drag therefore picks the Block up.
+- On phones, touching the Board no longer scrolls the page, as in Hanoi Tower.
+- `findClosest.ts`, `findCenter.ts` and `DraggedItem.tsx` are for Tasks 025 and 026.

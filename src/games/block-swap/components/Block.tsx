@@ -17,13 +17,15 @@ const fadedOpacity = 0.35;
 
 type BlockProps = {
   color: BlockColor;
-  /** Counted from 0. */
+  /** Counted from 0. Between two places while it is dragged. */
   row: number;
   column: number;
   /** Width of the Block and the gap around it. */
   cellWidth: number;
   gap: number;
   isPicked: boolean;
+  /** Follows the finger at once, instead of sliding. */
+  isDragged: boolean;
   /** Whether the picked Block cannot swap with this one. */
   isFaded: boolean;
 };
@@ -36,6 +38,7 @@ export const Block = memo(function Block({
   cellWidth,
   gap,
   isPicked,
+  isDragged,
   isFaded,
 }: BlockProps) {
   const { swap, pickUp } = useGameMotion();
@@ -46,9 +49,9 @@ export const Block = memo(function Block({
 
   useEffect(() => {
     const timing = { duration: swap, easing: Easing.inOut(Easing.ease) };
-    shownRow.set(withTiming(row, timing));
-    shownColumn.set(withTiming(column, timing));
-  }, [row, column, swap, shownRow, shownColumn]);
+    shownRow.set(isDragged ? row : withTiming(row, timing));
+    shownColumn.set(isDragged ? column : withTiming(column, timing));
+  }, [row, column, isDragged, swap, shownRow, shownColumn]);
 
   useEffect(() => {
     const timing = { duration: pickUp, easing: Easing.inOut(Easing.ease) };

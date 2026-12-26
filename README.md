@@ -8,7 +8,7 @@ All seven games are playable at every level. The app is not released yet, and ha
 
 - **Games Directory:** one large card for a single game, a grid for two or more
 - **Game Details:** picture, how to play, and a level picker that remembers the last level
-- **Block Swap:** swap touching blocks until every row, or every column, is one color. Start over keeps the board; Play again deals a new one
+- **Block Swap:** swap touching blocks, by dragging or tapping, until every row, or every column, is one color. Start over keeps the board; Play again deals a new one
 - **Garden Maze:** find the hidden cheese in a dark maze, at Easy, Medium or Hard. On the web, the arrow keys work too. Start over keeps the maze; Play again makes a new one
 - **Word Mix:** put the letters of 5 random words back in order, at Easy, Medium or Hard, with free hints. Play again picks new words
 - **Make the Number:** make the big number from a few numbers and signs, at five levels from Easy to Master, with free hints. Play again makes new puzzles

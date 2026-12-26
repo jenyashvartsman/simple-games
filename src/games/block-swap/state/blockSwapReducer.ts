@@ -14,6 +14,8 @@ export type BlockSwapSession = {
 
 export type BlockSwapAction =
   | { type: 'tapBlock'; position: number }
+  | { type: 'putDownBlock' }
+  | { type: 'dragBlock'; from: number; to: number }
   | { type: 'startOver' }
   | { type: 'playAgain'; shuffledBoard: Board };
 
@@ -28,6 +30,10 @@ export function blockSwapReducer(
   switch (action.type) {
     case 'tapBlock':
       return tapBlock(session, action.position);
+    case 'putDownBlock':
+      return { ...session, pickedPosition: null };
+    case 'dragBlock':
+      return swapTouching(session, action.from, action.to);
     case 'startOver':
       return startSession(session.startingBoard);
     case 'playAgain':
@@ -36,7 +42,7 @@ export function blockSwapReducer(
 }
 
 function tapBlock(session: BlockSwapSession, position: number): BlockSwapSession {
-  const { board, pickedPosition, moves } = session;
+  const { board, pickedPosition } = session;
   // A quick extra tap must not change a finished board.
   if (isBoardSolved(board)) return session;
 
@@ -44,10 +50,12 @@ function tapBlock(session: BlockSwapSession, position: number): BlockSwapSession
   if (pickedPosition === null || !areTouching(board, pickedPosition, position)) {
     return { ...session, pickedPosition: position };
   }
-  return {
-    ...session,
-    board: swapBlocks(board, pickedPosition, position),
-    pickedPosition: null,
-    moves: moves + 1,
-  };
+  return swapTouching(session, pickedPosition, position);
+}
+
+/** One Swap, which is one Move. Does nothing if the Blocks do not touch or the Board is solved. */
+function swapTouching(session: BlockSwapSession, from: number, to: number): BlockSwapSession {
+  const { board, moves } = session;
+  if (isBoardSolved(board) || !areTouching(board, from, to)) return session;
+  return { ...session, board: swapBlocks(board, from, to), pickedPosition: null, moves: moves + 1 };
 }

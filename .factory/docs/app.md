@@ -37,7 +37,8 @@ Today these families use free games that come with ads, subscriptions, purchases
 - A board of size N uses N **Block Colors**, with N Blocks of each. Each color has its own face, so colors can be told apart without color vision.
 - Color order: Red, Yellow, Blue, Green, Purple, Pink, Orange, White, Navy, Brown. Size N uses the first N.
 - A **Swap** exchanges two Blocks that touch horizontally or vertically. Each Swap counts as one **Move**.
-- Tap a Block to pick it up; tap it again to put it down. Tapping a touching Block swaps them. Tapping a Block that does not touch picks up that one instead.
+- The child can drag a Block onto a touching one to swap them. A dragged Block moves along its row or column, at most one place. Let go more than halfway and it is a Swap; earlier, the Block goes back and it is not a Move.
+- Tapping works too. Tap a Block to pick it up; tap it again to put it down. Tapping a touching Block swaps them. Tapping a Block that does not touch picks up that one instead.
 - Each new Board is **shuffled** at random. It must never start solved. Any arrangement can be solved, because swapping touching Blocks can reach every other arrangement.
 - **Start over** returns the current Board to its starting arrangement. **Play again** and opening a level both create a new shuffle.
 - The Board is **solved** when every row is a single color, or every column is a single color.

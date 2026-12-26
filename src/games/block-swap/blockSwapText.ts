@@ -14,7 +14,7 @@ export const blockSwapText = {
     board: (size: number) => `${size} by ${size} board`,
     block: (color: string, row: number, column: number) => `${color}, row ${row}, column ${column}`,
     title: 'Line up the colors',
-    pickUpHint: 'Tap a block to pick it up.',
+    dragHint: 'Drag a block onto one that touches it.',
     swapHint: 'Now tap a block that touches it.',
     startOver: 'Start over',
   },

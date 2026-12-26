@@ -1,8 +1,9 @@
 import { memo } from 'react';
-import { Pressable, StyleSheet } from 'react-native';
+import { Pressable, StyleSheet, type GestureResponderEvent } from 'react-native';
 
 import { chosenState } from '@/shared/components/chosenState';
 import { useFocusRing } from '@/shared/components/useFocusRing';
+import { grabbingCursor, grabCursor } from '@/shared/drag/dragCursor';
 
 import { blockSwapText } from '../blockSwapText';
 import type { BlockColor } from '../logic/board.types';
@@ -14,11 +15,15 @@ type BlockButtonProps = {
   cellWidth: number;
   isPicked: boolean;
   isDisabled: boolean;
+  /** Whether any Block is dragged. */
+  isDragging: boolean;
   onTap: (position: number) => void;
+  /** A finger touched it, and may start to drag. */
+  onGrab: (position: number, event: GestureResponderEvent) => boolean;
 };
 
 /**
- * The invisible button over one place on the Board. It stays still while Blocks slide below it, so
+ * The invisible button over one place on the Board, for taps, keyboard and screen readers. It stays still while Blocks slide below it, so
  * quick taps land where the Block is going, and screen readers go through the Board row by row.
  */
 export const BlockButton = memo(function BlockButton({
@@ -28,7 +33,9 @@ export const BlockButton = memo(function BlockButton({
   cellWidth,
   isPicked,
   isDisabled,
+  isDragging,
   onTap,
+  onGrab,
 }: BlockButtonProps) {
   const { focusRingStyle, focusHandlers } = useFocusRing(true);
   const row = Math.floor(position / boardSize);
@@ -41,6 +48,7 @@ export const BlockButton = memo(function BlockButton({
       {...chosenState(isPicked)}
       disabled={isDisabled}
       onPress={() => onTap(position)}
+      onStartShouldSetResponderCapture={(event) => onGrab(position, event)}
       {...focusHandlers}
       style={[
         styles.button,
@@ -52,6 +60,7 @@ export const BlockButton = memo(function BlockButton({
           borderRadius: cellWidth * 0.22,
         },
         focusRingStyle,
+        !isDisabled && (isDragging ? grabbingCursor : grabCursor),
       ]}
     />
   );
