@@ -3,10 +3,10 @@
 ## Current Phase
 `BOOTSTRAP` → `FILL DOCS` → `DISCOVERY` → `SKILLS` → `TASKS` → `EXECUTE` → `EXTRACT`
 
-Current: **EXTRACT**
+Current: **EXECUTE**
 
 ## Current Task
-_None in progress. No tasks are pending_
+Task 028 — Full-Screen Game Layout, and Block Swap
 
 ## Factory Phase (execution)
 `INIT` → `SCAFFOLD` → `CORE` → `FEATURES` → `POLISH`
@@ -52,6 +52,11 @@ Current: **POLISH**
 
 | Task | Title | Phase |
 |------|-------|-------|
+| 028 | Full-Screen Game Layout, and Block Swap | POLISH |
+| 029 | Garden Maze: Bigger Maze | POLISH |
+| 030 | Finish the Picture and Connect the Dots: Bigger Sheet | POLISH |
+| 031 | Hanoi Tower: Bigger Stand | POLISH |
+| 032 | Word Mix and Make the Number: Bigger Tiles | POLISH |
 
 ## Blockers
 _None_
